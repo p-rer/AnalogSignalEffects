@@ -46,8 +46,8 @@
 
 ## 6. 2026-12-29のCI実行記録
 
-- Workflow run #14 は `failure` で終了した。
-- GitHub Actionsのジョブ情報ではrunner IDが0、runner名が空、stepsが空であり、ジョブは実行ステップ開始前に終了している。
+- Workflow run #14 と #20 は `failure` で終了した。
+- 両ジョブともGitHub Actionsのジョブ情報ではrunner IDが0、runner名が空、stepsが空であり、実行ステップ開始前に終了している。
 - ジョブログも取得できず、FXCによるコンパイルが開始された証拠はない。
 - したがって、この失敗をHLSLのコンパイルエラーと断定しない。CI実行基盤側の問題として保留し、コンパイル結果は未確認のままとする。
 

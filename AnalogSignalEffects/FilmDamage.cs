@@ -63,9 +63,9 @@ public sealed class FilmDamage : VideoEffectBase
     protected override IEnumerable<IAnimatable> GetAnimatables() => [ScratchDensity, DustDensity, ScratchContrast, FrameJitter, ScratchWidth, DustSize, ExposureFlicker, Speed, Seed];
 }
 
-internal sealed class FilmDamageShader : SignalShaderBase
+internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.EffectImpl>
 {
-    public FilmDamageShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+    public FilmDamageShader(IGraphicsDevicesAndContext devices) : base(devices) { }
 
     [CustomEffect(1)]
     private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>

@@ -55,6 +55,16 @@ for type_name, source_path in shared_type_files.items():
         fail(f"shared C# type '{type_name}' is not declared in {source_path.relative_to(ROOT)}")
 
 
+shader_base_path = ROOT / "AnalogSignalEffects" / "SignalShaderBase.cs"
+if shader_base_path.exists():
+    shader_base = shader_base_path.read_text(encoding="utf-8-sig")
+    if "D2D1CustomShaderEffectBase, ISignalShader" not in shader_base:
+        fail("SignalShaderBase must derive from D2D1CustomShaderEffectBase and implement ISignalShader")
+    for required in ("Create<T>(devices)", "base.SetInput(0, input, true)", "SetValue(index, values[index])"):
+        if required not in shader_base:
+            fail(f"SignalShaderBase is missing required adapter operation: {required}")
+
+
 for name in NAMES:
     cs_path = ROOT / "AnalogSignalEffects" / f"{name}.cs"
     hlsl_path = ROOT / "AnalogSignalEffects.Shader" / f"{name}.hlsl"

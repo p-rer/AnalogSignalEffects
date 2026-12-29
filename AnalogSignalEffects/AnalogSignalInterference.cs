@@ -46,7 +46,7 @@ public sealed class AnalogSignalInterference : VideoEffectBase
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
 
     public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
-        new SignalEffectProcessor(devices, new AnalogSignalInterferenceShader(devices), (frame, duration, fps) =>
+        new SignalEffectProcessor(new AnalogSignalInterferenceShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
             return [V(Strength) / 100f, V(Frequency), V(VerticalDrift), V(Bandwidth) / 100f, V(ChromaInterference) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];

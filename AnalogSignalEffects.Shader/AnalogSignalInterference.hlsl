@@ -15,18 +15,18 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  if (Strength <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds*max(Speed,0.0);
  float x=uv0.x/max(uv0.z,1.0e-7);
- float line=floor(uv0.y/max(uv0.w,1.0e-7));
- float phase=x*Frequency*0.035-line*VerticalDrift*0.07+t*7.0;
+ float lineIndex=floor(uv0.y/max(uv0.w,1.0e-7));
+ float phase=x*Frequency*0.035-lineIndex*VerticalDrift*0.07+t*7.0;
  float low=sin(phase);
  float mid=sin(phase*2.13+1.7);
  float high=sin(phase*4.71+0.4);
- float lineNoise=(ASE_Noise1(line*0.09+floor(t*3.0),Seed)-0.5)*2.0;
+ float lineNoise=(ASE_Noise1(lineIndex*0.09+floor(t*3.0),Seed)-0.5)*2.0;
  float carrier=low*(1.0-0.35*Bandwidth)+mid*(0.2+0.25*Bandwidth)+high*(0.05+0.3*Bandwidth);
  float bandNoise=carrier+lineNoise*Bandwidth*0.22;
  float4 src=ASE_Unpremultiply(InputTexture.Sample(InputSampler,uv0.xy));
  float3 yiq=ASE_RGBToYIQ(src.rgb);
  yiq.x+=Strength*bandNoise*0.13;
- yiq.y+=ChromaInterference*Strength*sin(phase+line*0.3)*0.08;
- yiq.z+=ChromaInterference*Strength*cos(phase*0.93-line*0.2)*0.08;
+ yiq.y+=ChromaInterference*Strength*sin(phase+lineIndex*0.3)*0.08;
+ yiq.z+=ChromaInterference*Strength*cos(phase*0.93-lineIndex*0.2)*0.08;
  return ASE_Premultiply(ASE_YIQToRGB(yiq),src.a);
 }

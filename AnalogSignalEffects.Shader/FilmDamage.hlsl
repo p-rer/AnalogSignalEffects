@@ -29,19 +29,23 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  [unroll] for(int i=0;i<8;i++) {
   float fi=(float)i;
   float r=ASE_Hash(float2(fi,scratchFrame),Seed+13.0);
-  float xx=r*(1.0/max(uv0.z,1.0e-7));
-  float width=max(ScratchWidth,0.1)*(0.5+ASE_Hash(float2(fi+9.0,scratchFrame),Seed+21.0));
-  float wobble=(ASE_Noise1(ypix*0.015+fi+t*0.05,Seed+fi)-0.5)*0.8;
-  float line=1.0-smoothstep(width,width+0.8,abs(xpix-(xx+wobble)));
-  damage=max(damage,line*step(r,ScratchDensity));
+  if(r<ScratchDensity) {
+   float xx=r*(1.0/max(uv0.z,1.0e-7));
+   float width=max(ScratchWidth,0.1)*(0.5+ASE_Hash(float2(fi+9.0,scratchFrame),Seed+21.0));
+   float wobble=(ASE_Noise1(ypix*0.015+fi+t*0.05,Seed+fi)-0.5)*0.8;
+   float line=1.0-smoothstep(width,width+0.8,abs(xpix-(xx+wobble)));
+   damage=max(damage,line);
+  }
  }
  [unroll] for(int k=0;k<8;k++) {
   float fk=(float)k;
   float dx=ASE_Hash(float2(fk+33.0,dustFrame),Seed+31.0);
-  float dy=ASE_Hash(float2(fk+57.0,dustFrame),Seed+37.0);
-  float radius=max(DustSize,0.1)*(0.5+0.5*ASE_Hash(float2(fk+81.0,dustFrame),Seed+41.0));
-  float dist=length(float2((uv0.x-dx)/max(uv0.z,1.0e-7),(uv0.y-dy)/max(uv0.w,1.0e-7)));
-  damage=max(damage,(1.0-smoothstep(radius,radius+0.8,dist))*step(dx,DustDensity));
+  if(dx<DustDensity) {
+   float dy=ASE_Hash(float2(fk+57.0,dustFrame),Seed+37.0);
+   float radius=max(DustSize,0.1)*(0.5+0.5*ASE_Hash(float2(fk+81.0,dustFrame),Seed+41.0));
+   float dist=length(float2((uv0.x-dx)/max(uv0.z,1.0e-7),(uv0.y-dy)/max(uv0.w,1.0e-7)));
+   damage=max(damage,1.0-smoothstep(radius,radius+0.8,dist));
+  }
  }
  float exposure=1.0+ExposureFlicker*(ASE_Noise1(exposureFrame*0.7,Seed+51.0)-0.5)*0.24;
  float3 rgb=src.rgb*exposure;

@@ -12,9 +12,9 @@ cbuffer constants : register(b0)
 uint HashLine(uint value)
 {
     value ^= value >> 16;
-    value *= 0x7feb352d;
+    value *= 0x7feb352du;
     value ^= value >> 15;
-    value *= 0x846ca68b;
+    value *= 0x846ca68bu;
     value ^= value >> 16;
     return value;
 }

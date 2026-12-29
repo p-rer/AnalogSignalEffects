@@ -104,8 +104,7 @@ internal sealed class FilmDamageShader : SignalShaderBase
 
         public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
         {
-            var margin = (int)MathF.Ceiling(MathF.Abs(constants.FrameJitter));
-            inputRects[0] = new RawRect(outputRect.Left - margin, outputRect.Top - margin, outputRect.Right + margin, outputRect.Bottom + margin);
+            inputRects[0] = SignalRect.Expand(outputRect, constants.FrameJitter, constants.FrameJitter);
         }
 
         protected override void UpdateConstants() => drawInformation?.SetPixelShaderConstantBuffer(constants);

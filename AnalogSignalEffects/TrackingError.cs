@@ -86,7 +86,8 @@ internal sealed class TrackingErrorShader : SignalShaderBase
 
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
         {
-            base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
+            outputRect = inputRects[0];
+            outputOpaqueSubRect = default;
         }
 
         public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)

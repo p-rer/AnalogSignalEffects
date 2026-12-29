@@ -16,10 +16,10 @@ internal interface ISignalShader : IDisposable
 internal sealed class SignalEffectProcessor : IVideoEffectProcessor
 {
     private readonly ISignalShader shader;
-    private readonly Func<int, int, double, float[]> evaluate;
+    private readonly Func<long, long, double, float[] evaluate;
 
     public SignalEffectProcessor(IGraphicsDevicesAndContext devices, ISignalShader shader,
-        Func<int, int, double, float[]> evaluate)
+        Func<long, long, double, float[]> evaluate)
     {
         this.shader = shader;
         this.evaluate = evaluate;

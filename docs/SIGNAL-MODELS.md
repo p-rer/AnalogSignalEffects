@@ -135,7 +135,7 @@ Q = 0.211R' - 0.523G' + 0.312B'
 
 1. Canadian Conservation Institute, *The Digitization of VHS Videotapes – Technical Bulletin 31*. Tracking error、head switching noise、time-base error等のVHS劣化現象。https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/digitization-vhs-video-tapes.html
 2. Keith Jack, *Video Demystified*. NTSCの色副搬送波、色相と位相、彩度と振幅、Yと変調色信号の合成。
-3. Texas Instruments, *SLOA040 – NTSC/PAL Video Decoder*. 色バースト、直交復調、色信号抽出の回路背景。https://www.ti.com/lit/an/sloa040/sloa040.pdf
+3. Texas Instruments, *SLOA040 – Measuring Differential Gain and Phase*, Appendix A “A Primer for the Composite Video Signal”. 色バースト、色副搬送波、直交復調の回路背景。https://www.ti.com/lit/an/sloa040/sloa040.pdf
 4. Ken A. Nishimura, University of California, Berkeley, *Optimum Partitioning of Analog and Digital Circuitry in Mixed-Signal Circuits for Signal Processing*, Chapter 3 “Overview of NTSC System”. ラスター走査とNTSC色信号の基礎。https://www2.eecs.berkeley.edu/Pubs/TechRpts/1993/Archive/ERL-93-67.pdf
 5. BAVC, *Head Switching Noise*. VHS再生時の画面下端の切替ノイズ。https://github.com/bavc/avaa/blob/master/_artifacts/head_switching_noise.md
 6. *Reconstruction of degraded image sequences. Application to film restoration*. フィルムの埃・汚れ・擦過傷の空間・時間的特徴。https://www.sciencedirect.com/science/article/pii/S0262885600000913

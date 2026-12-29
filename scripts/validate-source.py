@@ -144,7 +144,7 @@ for name in NAMES:
 csproj = (ROOT / "AnalogSignalEffects" / "AnalogSignalEffects.csproj").read_text(encoding="utf-8-sig")
 vcxproj = (ROOT / "AnalogSignalEffects.Shader" / "AnalogSignalEffects.Shader.vcxproj").read_text(encoding="utf-8-sig")
 for name in NAMES:
-    expected_output = f'<ObjectFileOutput>$(ProjectDir)..\\\\$(Configuration)\\\\{name}.cso</ObjectFileOutput>'
+    expected_output = f'<ObjectFileOutput>$(ProjectDir)..\\$(Configuration)\\{name}.cso</ObjectFileOutput>'
     if expected_output not in vcxproj:
         fail(f"{name}: HLSL output path does not match the C# embedded-resource path")
 if 'Name="CreateShaderOutputDirectory"' not in vcxproj:

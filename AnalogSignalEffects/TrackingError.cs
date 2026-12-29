@@ -55,9 +55,9 @@ public sealed class TrackingError : VideoEffectBase
     protected override IEnumerable<IAnimatable> GetAnimatables() => [BandPosition, BandHeight, Displacement, LumaNoise, ChromaNoise, Speed, Seed];
 }
 
-internal sealed class TrackingErrorShader : SignalShaderBase
+internal sealed class TrackingErrorShader : SignalShaderBase<TrackingErrorShader.EffectImpl>
 {
-    public TrackingErrorShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+    public TrackingErrorShader(IGraphicsDevicesAndContext devices) : base(devices) { }
 
     [CustomEffect(1)]
     private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>

@@ -56,9 +56,11 @@ internal abstract class SignalShaderBase : D2D1CustomShaderEffectBase, ISignalSh
 
     public void SetConstants(float[] values)
     {
-        previousValues ??= new float[values.Length];
-        if (previousValues.Length != values.Length)
+        if (previousValues is null || previousValues.Length != values.Length)
+        {
             previousValues = new float[values.Length];
+            Array.Fill(previousValues, float.NaN);
+        }
 
         for (var i = 0; i < values.Length; i++)
         {

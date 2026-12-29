@@ -40,6 +40,8 @@
 
 ## 未実施の検証
 
+現在の作業環境には .NET SDK / MSBuild / FXC がなく、外部ネットワークへの名前解決もできない。GitHub Actionsは複数回起動したが、source-checkが実行ステップ・ログなしで失敗し、Windowsビルドへ進んでいない。このため、ソースが揃っていてもコンパイル成功とは判断しない。
+
 - Windows / Visual Studio / Windows SDKによるC#・HLSLビルド
 - `.ymme`パッケージ生成スクリプトの実行とインストーラー構造の確認
 - GitHub Actions run #14・#20はrunner割り当て前に終了し、#25・#58・#87・#102・#103・run ID 52523003954はログ未取得のままsource-check失敗・後続ジョブskip。新しいワークフローではYMM4アーカイブ取得から全体ビルド・`.ymme`生成まで行う構成にしたが、実行結果は未確認

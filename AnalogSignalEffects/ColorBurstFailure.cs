@@ -55,9 +55,9 @@ public sealed class ColorBurstFailure : VideoEffectBase
     protected override IEnumerable<IAnimatable> GetAnimatables() => [PhaseOffset, PhaseWobble, ChromaGain, AmplitudeInstability, BurstDropout, Speed, Seed];
 }
 
-internal sealed class ColorBurstFailureShader : SignalShaderBase
+internal sealed class ColorBurstFailureShader : SignalShaderBase<ColorBurstFailureShader.EffectImpl>
 {
-    public ColorBurstFailureShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+    public ColorBurstFailureShader(IGraphicsDevicesAndContext devices) : base(devices) { }
 
     [CustomEffect(1)]
     private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>

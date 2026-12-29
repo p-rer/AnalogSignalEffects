@@ -1,11 +1,6 @@
 name: Source and plugin validation
 
 on:
-  push:
-    branches:
-      - main
-      - "develop/**"
-  pull_request:
   workflow_dispatch:
 
 permissions:

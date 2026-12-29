@@ -49,54 +49,21 @@ public sealed class SignalGhosting : VideoEffectBase
 
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
 
-    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) => new Processor(devices, this);
+    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
+        new SignalEffectProcessor(new SignalGhostingShader(devices), (frame, duration, fps) =>
+        [
+            (float)Echo1X.GetValue(frame, duration, fps),
+            (float)Echo1Y.GetValue(frame, duration, fps),
+            (float)Echo1Gain.GetValue(frame, duration, fps) / 100f,
+            (float)Echo1Phase.GetValue(frame, duration, fps) * (MathF.PI / 180f),
+            (float)Echo2X.GetValue(frame, duration, fps),
+            (float)Echo2Y.GetValue(frame, duration, fps),
+            (float)Echo2Gain.GetValue(frame, duration, fps) / 100f,
+            (float)Echo2Phase.GetValue(frame, duration, fps) * (MathF.PI / 180f)
+        ]);
 
     protected override IEnumerable<IAnimatable> GetAnimatables() =>
         [Echo1X, Echo1Y, Echo1Gain, Echo1Phase, Echo2X, Echo2Y, Echo2Gain, Echo2Phase];
-
-    private sealed class Processor : IVideoEffectProcessor
-    {
-        private readonly SignalGhostingShader shader;
-        private readonly SignalGhosting item;
-
-        public Processor(IGraphicsDevicesAndContext devices, SignalGhosting item)
-        {
-            this.item = item;
-            shader = new SignalGhostingShader(devices);
-        }
-
-        public ID2D1Image Output => shader.Output;
-
-        public void SetInput(ID2D1Image? input)
-        {
-            shader.SetInput(input);
-        }
-
-        public void ClearInput()
-        {
-            shader.SetInput(null);
-        }
-
-        public DrawDescription Update(EffectDescription description)
-        {
-            var frame = description.ItemPosition.Frame;
-            var duration = description.ItemDuration.Frame;
-            var fps = description.FPS;
-            shader.SetConstants(
-                Value(item.Echo1X), Value(item.Echo1Y), Value(item.Echo1Gain) / 100f, Value(item.Echo1Phase) * (MathF.PI / 180f),
-                Value(item.Echo2X), Value(item.Echo2Y), Value(item.Echo2Gain) / 100f, Value(item.Echo2Phase) * (MathF.PI / 180f));
-
-            float Value(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return description.DrawDescription;
-        }
-
-        public void Dispose()
-        {
-            shader.SetInput(null);
-            shader.Output.Dispose();
-            shader.Dispose();
-        }
-    }
 
     private sealed class SignalGhostingShader : SignalShaderBase
     {

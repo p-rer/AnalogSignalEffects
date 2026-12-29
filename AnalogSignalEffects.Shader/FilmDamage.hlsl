@@ -37,7 +37,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
   float dx=ASE_Hash(float2(fk+33.0,frame),Seed+31.0);
   float dy=ASE_Hash(float2(fk+57.0,frame),Seed+37.0);
   float radius=max(DustSize,0.1)*(0.5+0.5*ASE_Hash(float2(fk+81.0,frame),Seed+41.0));
-  float dist=length(float2((uv0.x-dx)/uv0.z,(uv0.y-dy)/uv0.w));
+  float dist=length(float2((uv0.x-dx)/max(uv0.z,1.0e-7),(uv0.y-dy)/max(uv0.w,1.0e-7)));
   damage=max(damage,(1.0-smoothstep(radius,radius+0.8,dist))*step(dx,DustDensity));
  }
  float exposure=1.0+ExposureFlicker*(ASE_Noise1(frame*0.7,Seed+51.0)-0.5)*0.24;

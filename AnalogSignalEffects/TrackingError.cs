@@ -46,7 +46,7 @@ public sealed class TrackingError : VideoEffectBase
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
 
     public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
-        new SignalEffectProcessor(devices, new TrackingErrorShader(devices), (frame, duration, fps) =>
+        new SignalEffectProcessor(new TrackingErrorShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
             return [V(BandPosition) / 100f, V(BandHeight) / 100f, V(Displacement), V(LumaNoise) / 100f, V(ChromaNoise) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];

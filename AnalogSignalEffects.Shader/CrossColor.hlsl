@@ -22,7 +22,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float edge=saturate(abs(high)*4.0);
  float xPixels=uv0.x/px.x;
  float line=floor(uv0.y/px.y);
- float carrier=6.2831853*xPixels/max(SpatialScale*2.0,1.0)+line*3.14159265+LinePhase+TimeSeconds*0.15;
+ float carrier=6.2831853*xPixels/max(SpatialScale*2.0,1.0)+line*3.14159265+LinePhase*0.0174532925+TimeSeconds*0.15;
  float2 falseChroma=high*float2(cos(carrier),sin(carrier));
  float3 yiq=ASE_RGBToYIQ(center.rgb);
  float s,c; sincos(Hue*0.0174532925,s,c);

@@ -17,7 +17,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float y=uv0.y/max(uv0.w,1.0e-7);
  float bucket=floor(TimeSeconds*max(Speed,0.0)/max(HoldTime,0.05));
  float mask=0.0; float tone=0.0;
- int eventCount=clamp((int)round(Count),0,16);
+ int eventCount=(int)clamp(round(Count),0.0,16.0);
  [loop] for(int i=0;i<eventCount;i++) {
   float fi=(float)i;
   float active=1.0;

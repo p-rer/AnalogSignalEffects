@@ -1,0 +1,102 @@
+using System.ComponentModel.DataAnnotations;
+using System.Runtime.InteropServices;
+using Vortice;
+using Vortice.Direct2D1;
+using YukkuriMovieMaker.Commons;
+using YukkuriMovieMaker.Controls;
+using YukkuriMovieMaker.Exo;
+using YukkuriMovieMaker.Player.Video;
+using YukkuriMovieMaker.Plugin.Effects;
+
+namespace AnalogSignalEffects;
+
+[VideoEffect("Tape Dropout", [VideoEffectCategories.Filtering], [])]
+public sealed class TapeDropout : VideoEffectBase
+{
+    public override string Label => "Tape Dropout";
+
+    [Display(Name = "欠落の数", Description = "画面内に発生する線状の信号欠落の数です。")]
+    [AnimationSlider("F0", "本", 0, 16)]
+    public Animation Count { get; set; } = new(5, 0, 16);
+
+    [Display(Name = "欠落の長さ", Description = "線状欠落の水平方向の長さです。")]
+    [AnimationSlider("F0", "px", 2, 800)]
+    public Animation LengthPixels { get; set; } = new(110, 2, 800);
+
+    [Display(Name = "欠落の太さ", Description = "線状欠落の垂直方向の太さです。")]
+    [AnimationSlider("F0", "px", 0.5, 8)]
+    public Animation ThicknessPixels { get; set; } = new(1.5, 0.5, 8);
+
+    [Display(Name = "欠落の明暗", Description = "欠落部分が黒または白に近づく度合いです。")]
+    [AnimationSlider("F0", "%", 0, 100)]
+    public Animation Contrast { get; set; } = new(90, 0, 100);
+
+    [Display(Name = "発生パターンの速度", Description = "欠落位置が切り替わる速度です。")]
+    [AnimationSlider("F1", "x", 0, 5)]
+    public Animation Speed { get; set; } = new(1, 0, 5);
+
+    [Display(Name = "模様の種", Description = "欠落位置と白黒の傾向を決める値です。")]
+    [AnimationSlider("F0", "", 0, 9999)]
+    public Animation Seed { get; set; } = new(41, 0, 9999);
+
+    public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
+
+    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
+        new SignalEffectProcessor(devices, new TapeDropoutShader(devices), (frame, duration, fps) =>
+        {
+            float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
+            return [V(item.Count), V(item.LengthPixels), V(item.ThicknessPixels), V(item.Contrast), V(item.Speed), V(item.Seed), (float)(frame / Math.Max(fps, 1.0))];
+        });
+
+    protected override IEnumerable<IAnimatable> GetAnimatables() => [Count, LengthPixels, ThicknessPixels, Contrast, Speed, Seed];
+}
+
+internal sealed class TapeDropoutShader : SignalShaderBase
+{
+    public TapeDropoutShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+
+    [CustomEffect(1)]
+    private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
+    {
+        private Constants constants;
+
+        public EffectImpl() : base(SignalShaderResources.Load("TapeDropout")) { }
+
+            [CustomEffectProperty(PropertyType.Float, 0)]
+            public float Count { get => constants.Count; set { constants.Count = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 1)]
+            public float LengthPixels { get => constants.LengthPixels; set { constants.LengthPixels = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 2)]
+            public float ThicknessPixels { get => constants.ThicknessPixels; set { constants.ThicknessPixels = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 3)]
+            public float Contrast { get => constants.Contrast; set { constants.Contrast = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 4)]
+            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 5)]
+            public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
+
+        public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
+        {
+            base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
+        }
+
+        public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
+        {
+            base.MapOutputRectToInputRects(outputRect, inputRects);
+        }
+
+        protected override void UpdateConstants() => drawInformation?.SetPixelShaderConstantBuffer(constants);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct Constants
+        {
+                public float Count;
+                public float LengthPixels;
+                public float ThicknessPixels;
+                public float Contrast;
+                public float Speed;
+                public float Seed;
+            public float TimeSeconds;
+        }
+    }
+}

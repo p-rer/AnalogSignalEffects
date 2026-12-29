@@ -48,14 +48,27 @@ internal sealed class SignalEffectProcessor : IVideoEffectProcessor
 
 internal abstract class SignalShaderBase : D2D1CustomShaderEffectBase, ISignalShader
 {
+    private float[]? previousValues;
+
     protected SignalShaderBase(ID2D1Effect effect) : base(effect) { }
 
     public void SetInput(ID2D1Image? input) => base.SetInput(0, input, true);
 
     public void SetConstants(float[] values)
     {
+        previousValues ??= new float[values.Length];
+        if (previousValues.Length != values.Length)
+            previousValues = new float[values.Length];
+
         for (var i = 0; i < values.Length; i++)
-            SetValue(i, float.IsFinite(values[i]) ? values[i] : 0f);
+        {
+            var value = float.IsFinite(values[i]) ? values[i] : 0f;
+            if (previousValues[i].Equals(value))
+                continue;
+
+            previousValues[i] = value;
+            SetValue(i, value);
+        }
     }
 }
 

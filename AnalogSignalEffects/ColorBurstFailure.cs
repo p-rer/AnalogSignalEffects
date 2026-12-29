@@ -46,7 +46,7 @@ public sealed class ColorBurstFailure : VideoEffectBase
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
 
     public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
-        new SignalEffectProcessor(devices, new ColorBurstFailureShader(devices), (frame, duration, fps) =>
+        new SignalEffectProcessor(new ColorBurstFailureShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
             return [V(PhaseOffset), V(PhaseWobble), V(ChromaGain) / 100f, V(BurstDropout) / 100f, V(AmplitudeInstability) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];

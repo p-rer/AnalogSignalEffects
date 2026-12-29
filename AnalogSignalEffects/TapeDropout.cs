@@ -31,6 +31,14 @@ public sealed class TapeDropout : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation Contrast { get; set; } = new(90, 0, 100);
 
+    [Display(Name = "白い欠落の割合", Description = "欠落部分を白く表示する割合です。0で黒、100で白になります。")]
+    [AnimationSlider("F0", "%", 0, 100)]
+    public Animation WhiteBias { get; set; } = new(50, 0, 100);
+
+    [Display(Name = "欠落の継続時間", Description = "同じ欠落パターンが維持される時間です。")]
+    [AnimationSlider("F1", "秒", 0.05, 2)]
+    public Animation HoldTime { get; set; } = new(0.25, 0.05, 2);
+
     [Display(Name = "発生パターンの速度", Description = "欠落位置が切り替わる速度です。")]
     [AnimationSlider("F1", "x", 0, 5)]
     public Animation Speed { get; set; } = new(1, 0, 5);
@@ -45,10 +53,10 @@ public sealed class TapeDropout : VideoEffectBase
         new SignalEffectProcessor(devices, new TapeDropoutShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(Count), V(LengthPixels), V(ThicknessPixels), V(Contrast) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(Count), V(LengthPixels), V(ThicknessPixels), V(Contrast) / 100f, V(WhiteBias) / 100f, V(HoldTime), V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
-    protected override IEnumerable<IAnimatable> GetAnimatables() => [Count, LengthPixels, ThicknessPixels, Contrast, Speed, Seed];
+    protected override IEnumerable<IAnimatable> GetAnimatables() => [Count, LengthPixels, ThicknessPixels, Contrast, WhiteBias, HoldTime, Speed, Seed];
 }
 
 internal sealed class TapeDropoutShader : SignalShaderBase
@@ -71,11 +79,15 @@ internal sealed class TapeDropoutShader : SignalShaderBase
             [CustomEffectProperty(PropertyType.Float, 3)]
             public float Contrast { get => constants.Contrast; set { constants.Contrast = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 4)]
-            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            public float WhiteBias { get => constants.WhiteBias; set { constants.WhiteBias = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 5)]
+            public float HoldTime { get => constants.HoldTime; set { constants.HoldTime = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 6)]
+            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 7)]
             public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
 
-        [CustomEffectProperty(PropertyType.Float, 6)]
+        [CustomEffectProperty(PropertyType.Float, 8)]
         public float TimeSeconds { get => constants.TimeSeconds; set { constants.TimeSeconds = value; UpdateConstants(); } }
 
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
@@ -97,10 +109,14 @@ internal sealed class TapeDropoutShader : SignalShaderBase
                 public float LengthPixels;
                 public float ThicknessPixels;
                 public float Contrast;
+                public float WhiteBias;
+                public float HoldTime;
                 public float Speed;
                 public float Seed;
             public float TimeSeconds;
             public float Padding0;
+            public float Padding1;
+            public float Padding2;
         }
     }
 }

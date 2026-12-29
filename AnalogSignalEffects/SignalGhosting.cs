@@ -19,11 +19,11 @@ public sealed class SignalGhosting : VideoEffectBase
 
     [Display(Name = "反射像1の水平ずれ", Description = "主映像から反射像までの水平距離です。")]
     [AnimationSlider("F0", "px", -80, 80)]
-    public Animation Echo1X { get; set; } = new(8, -1000, 1000);
+    public Animation Echo1X { get; set; } = new(8, -80, 80);
 
     [Display(Name = "反射像1の垂直ずれ", Description = "反射像の垂直方向のずれです。")]
     [AnimationSlider("F0", "px", -20, 20)]
-    public Animation Echo1Y { get; set; } = new(0, -1000, 1000);
+    public Animation Echo1Y { get; set; } = new(0, -20, 20);
 
     [Display(Name = "反射像1の強さ", Description = "遅延した複製信号の混ざり具合です。")]
     [AnimationSlider("F0", "%", 0, 75)]
@@ -39,7 +39,7 @@ public sealed class SignalGhosting : VideoEffectBase
 
     [Display(Name = "反射像2の垂直ずれ", Description = "2つ目の反射像の垂直方向のずれです。")]
     [AnimationSlider("F0", "px", -20, 20)]
-    public Animation Echo2Y { get; set; } = new(0, -1000, 1000);
+    public Animation Echo2Y { get; set; } = new(0, -80, 80);
 
     [Display(Name = "反射像2の強さ", Description = "2つ目の遅延複製信号の混ざり具合です。")]
     [AnimationSlider("F0", "%", 0, 40)]

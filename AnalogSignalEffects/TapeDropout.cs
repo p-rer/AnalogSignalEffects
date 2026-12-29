@@ -59,9 +59,9 @@ public sealed class TapeDropout : VideoEffectBase
     protected override IEnumerable<IAnimatable> GetAnimatables() => [Count, LengthPixels, ThicknessPixels, Contrast, WhiteBias, HoldTime, Speed, Seed];
 }
 
-internal sealed class TapeDropoutShader : SignalShaderBase
+internal sealed class TapeDropoutShader : SignalShaderBase<TapeDropoutShader.EffectImpl>
 {
-    public TapeDropoutShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+    public TapeDropoutShader(IGraphicsDevicesAndContext devices) : base(devices) { }
 
     [CustomEffect(1)]
     private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>

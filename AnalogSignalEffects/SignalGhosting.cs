@@ -39,7 +39,7 @@ public sealed class SignalGhosting : VideoEffectBase
 
     [Display(Name = "反射像2の垂直ずれ", Description = "2つ目の反射像の垂直方向のずれです。")]
     [AnimationSlider("F0", "px", -20, 20)]
-    public Animation Echo2Y { get; set; } = new(0, -80, 80);
+    public Animation Echo2Y { get; set; } = new(0, -20, 20);
 
     [Display(Name = "反射像2の強さ", Description = "2つ目の遅延複製信号の混ざり具合です。")]
     [AnimationSlider("F0", "%", 0, 40)]

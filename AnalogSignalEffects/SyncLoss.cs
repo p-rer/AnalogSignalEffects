@@ -79,14 +79,11 @@ public sealed class SyncLoss : VideoEffectBase
         }
     }
 
-    private sealed class SyncLossShader : D2D1CustomShaderEffectBase
+    private sealed class SyncLossShader : SignalShaderBase
     {
         public SyncLossShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
-        public void SetInput(ID2D1Image? input) => base.SetInput(0, input, true);
-        public void SetConstants(float horizontal, float vertical, float tear, float time, float verticalInstability, float recoveryWobble)
-        {
-            SetValue(0, horizontal); SetValue(1, vertical); SetValue(2, tear); SetValue(3, time); SetValue(4, verticalInstability); SetValue(5, recoveryWobble);
-        }
+        public void SetConstants(float horizontal, float vertical, float tear, float time, float verticalInstability, float recoveryWobble) =>
+            base.SetConstants([horizontal, vertical, tear, time, verticalInstability, recoveryWobble]);
 
         [CustomEffect(1)]
         private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>

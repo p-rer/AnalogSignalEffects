@@ -70,8 +70,7 @@ public sealed class SyncLoss : VideoEffectBase
 
             public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
             {
-                outputRect = inputRects[0];
-                outputOpaqueSubRect = default;
+                base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
             }
 
             public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)

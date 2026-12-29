@@ -51,7 +51,7 @@ for type_name, source_path in shared_type_files.items():
         fail(f"missing shared C# source: {source_path.relative_to(ROOT)}")
         continue
     source = source_path.read_text(encoding="utf-8-sig")
-    if not re.search(rf"\\b(?:class|interface|struct)\\s+{re.escape(type_name)}\\b", source):
+    if not re.search(rf"\b(?:class|interface|struct)\s+{re.escape(type_name)}\b", source):
         fail(f"shared C# type '{type_name}' is not declared in {source_path.relative_to(ROOT)}")
 
 

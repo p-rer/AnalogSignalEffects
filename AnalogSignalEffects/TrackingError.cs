@@ -91,7 +91,8 @@ internal sealed class TrackingErrorShader : SignalShaderBase
 
         public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
         {
-            base.MapOutputRectToInputRects(outputRect, inputRects);
+            var margin = (int)MathF.Ceiling(MathF.Abs(constants.Displacement));
+            inputRects[0] = new RawRect(outputRect.Left - margin, outputRect.Top, outputRect.Right + margin, outputRect.Bottom);
         }
 
         protected override void UpdateConstants() => drawInformation?.SetPixelShaderConstantBuffer(constants);

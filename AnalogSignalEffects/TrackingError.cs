@@ -49,7 +49,7 @@ public sealed class TrackingError : VideoEffectBase
         new SignalEffectProcessor(devices, new TrackingErrorShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(BandPosition), V(BandHeight), V(Displacement), V(LumaNoise), V(ChromaNoise), V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(BandPosition) / 100f, V(BandHeight) / 100f, V(Displacement), V(LumaNoise) / 100f, V(ChromaNoise) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [BandPosition, BandHeight, Displacement, LumaNoise, ChromaNoise, Speed, Seed];
@@ -107,6 +107,8 @@ internal sealed class TrackingErrorShader : SignalShaderBase
                 public float Speed;
                 public float Seed;
             public float TimeSeconds;
+            public float Padding0;
+            public float Padding1;
         }
     }
 }

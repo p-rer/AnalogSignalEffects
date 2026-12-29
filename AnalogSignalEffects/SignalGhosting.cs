@@ -18,7 +18,7 @@ public sealed class SignalGhosting : VideoEffectBase
     public override string Label => "Signal Ghosting";
 
     [Display(Name = "反射像1の水平ずれ", Description = "主映像から反射像までの水平距離です。")]
-    [AnimationSlider("F0", "px", 0, 80)]
+    [AnimationSlider("F0", "px", -80, 80)]
     public Animation Echo1X { get; set; } = new(8, -1000, 1000);
 
     [Display(Name = "反射像1の垂直ずれ", Description = "反射像の垂直方向のずれです。")]
@@ -34,7 +34,7 @@ public sealed class SignalGhosting : VideoEffectBase
     public Animation Echo1Phase { get; set; } = new(0, -180, 180);
 
     [Display(Name = "反射像2の水平ずれ", Description = "2つ目の反射像の水平距離です。")]
-    [AnimationSlider("F0", "px", 0, 80)]
+    [AnimationSlider("F0", "px", -80, 80)]
     public Animation Echo2X { get; set; } = new(16, -1000, 1000);
 
     [Display(Name = "反射像2の垂直ずれ", Description = "2つ目の反射像の垂直方向のずれです。")]

@@ -45,7 +45,7 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
         new SignalEffectProcessor(devices, new HeadSwitchingNoiseShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(BandHeight), V(HorizontalJitter), V(NoiseAmount), V(EdgeIrregularity), V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(BandHeight) / 100f, V(HorizontalJitter), V(NoiseAmount) / 100f, V(EdgeIrregularity) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [BandHeight, HorizontalJitter, NoiseAmount, EdgeIrregularity, Speed, Seed];
@@ -100,6 +100,7 @@ internal sealed class HeadSwitchingNoiseShader : SignalShaderBase
                 public float Speed;
                 public float Seed;
             public float TimeSeconds;
+            public float Padding0;
         }
     }
 }

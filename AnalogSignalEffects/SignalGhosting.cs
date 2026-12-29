@@ -60,7 +60,6 @@ public sealed class SignalGhosting : VideoEffectBase
     {
         private readonly SignalGhostingShader shader;
         private readonly SignalGhosting item;
-        private ID2D1Image? input;
 
         public Processor(IGraphicsDevicesAndContext devices, SignalGhosting item)
         {
@@ -72,13 +71,11 @@ public sealed class SignalGhosting : VideoEffectBase
 
         public void SetInput(ID2D1Image? input)
         {
-            this.input = input;
             shader.SetInput(input);
         }
 
         public void ClearInput()
         {
-            input = null;
             shader.SetInput(null);
         }
 
@@ -103,15 +100,11 @@ public sealed class SignalGhosting : VideoEffectBase
         }
     }
 
-    private sealed class SignalGhostingShader : D2D1CustomShaderEffectBase
+    private sealed class SignalGhostingShader : SignalShaderBase
     {
         public SignalGhostingShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
-        public void SetInput(ID2D1Image? input) => base.SetInput(0, input, true);
-        public void SetConstants(float x1, float y1, float gain1, float phase1, float x2, float y2, float gain2, float phase2)
-        {
-            SetValue(0, x1); SetValue(1, y1); SetValue(2, gain1); SetValue(3, phase1);
-            SetValue(4, x2); SetValue(5, y2); SetValue(6, gain2); SetValue(7, phase2);
-        }
+        public void SetConstants(float x1, float y1, float gain1, float phase1, float x2, float y2, float gain2, float phase2) =>
+            base.SetConstants([x1, y1, gain1, phase1, x2, y2, gain2, phase2]);
 
         [CustomEffect(1)]
         private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>

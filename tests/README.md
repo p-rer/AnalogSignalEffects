@@ -25,3 +25,6 @@
 | Analog Signal Interference | fine_detail、smooth_gradient_noise | 周期成分と色信号干渉が確認できるか |
 
 これらは信号処理の反応を観察するための合成画像であり、自然映像に対する品質検査を代替しない。最終視覚検証では自然映像も別途使用する。
+
+
+詳細な無効・標準・強・極端設定の数値と共通試験条件は [視覚検証マトリクス](VALIDATION-MATRIX.md) を参照する。

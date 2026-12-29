@@ -5,11 +5,14 @@ param(
 
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$project = Join-Path $repoRoot "AnalogSignalEffects\AnalogSignalEffects.csproj"
 $targetFramework = "net10.0-windows10.0.19041.0"
 $pluginDll = Join-Path $repoRoot "AnalogSignalEffects\bin\$Configuration\$targetFramework\AnalogSignalEffects.dll"
 $stage = Join-Path $repoRoot "artifacts\package-stage"
-$version = "0.1.0"
+$projectFile = Join-Path $repoRoot "AnalogSignalEffects\AnalogSignalEffects.csproj"
+$projectText = Get-Content $projectFile -Raw
+$versionMatch = [regex]::Match($projectText, '<Version>([^<]+)</Version>')
+if (-not $versionMatch.Success) { throw "Project version was not found in $projectFile." }
+$version = $versionMatch.Groups[1].Value
 $output = Join-Path $repoRoot "artifacts\AnalogSignalEffects-$version.ymme"
 
 if (-not (Test-Path $pluginDll)) {
@@ -21,7 +24,6 @@ if (Test-Path $stage) {
 }
 New-Item -ItemType Directory -Path $stage -Force | Out-Null
 Copy-Item $pluginDll (Join-Path $stage "AnalogSignalEffects.dll")
-Copy-Item (Join-Path $repoRoot "README.md") (Join-Path $stage "README.md")
 
 New-Item -ItemType Directory -Path (Split-Path -Parent $output) -Force | Out-Null
 if (Test-Path $output) {

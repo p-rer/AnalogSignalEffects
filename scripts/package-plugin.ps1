@@ -6,7 +6,11 @@ param(
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $targetFramework = "net10.0-windows10.0.19041.0"
-$pluginDll = Join-Path $repoRoot "AnalogSignalEffects\bin\$Configuration\$targetFramework\AnalogSignalEffects.dll"
+$candidateDlls = @(
+    (Join-Path $repoRoot "AnalogSignalEffects\bin\$Configuration\$targetFramework\AnalogSignalEffects.dll"),
+    (Join-Path $repoRoot "AnalogSignalEffects\bin\x64\$Configuration\$targetFramework\AnalogSignalEffects.dll")
+)
+$pluginDll = $candidateDlls | Where-Object { Test-Path $_ } | Select-Object -First 1
 $stage = Join-Path $repoRoot "artifacts\package-stage"
 $projectFile = Join-Path $repoRoot "AnalogSignalEffects\AnalogSignalEffects.csproj"
 $projectText = Get-Content $projectFile -Raw

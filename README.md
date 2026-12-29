@@ -53,6 +53,14 @@ msbuild ./AnalogSignalEffects.sln /p:Configuration=Release /p:Platform=x64 /p:YM
 
 シェーダー単体のビルドスクリプトは `.cso` を `Release` または `Debug` ディレクトリへ出力します。プラグイン全体のビルドはシェーダープロジェクトを先に処理し、生成された `.cso` をアセンブリのWPFリソースへ埋め込みます。
 
+ビルド済みDLLからYMM4インストーラー形式を作成する場合:
+
+```powershell
+pwsh ./scripts/package-plugin.ps1 -Configuration Release
+```
+
+生成物は `artifacts/AnalogSignalEffects-<Version>.ymme` です。`.ymme` はプラグインDLLを含むZIPアーカイブとして作成します。
+
 ## 使用方法
 
 リリース版の `.ymme` を実行し、YMM4を再起動した後、映像エフェクト一覧から追加します。現在は開発中であり、配布用 `.ymme` はまだ作成していません。

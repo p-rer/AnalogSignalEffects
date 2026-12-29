@@ -19,7 +19,7 @@ if (-not $versionMatch.Success) { throw "Project version was not found in $proje
 $version = $versionMatch.Groups[1].Value
 $output = Join-Path $repoRoot "artifacts\AnalogSignalEffects-$version.ymme"
 
-if (-not (Test-Path $pluginDll)) {
+if ([string]::IsNullOrWhiteSpace($pluginDll) -or -not (Test-Path $pluginDll)) {
     throw "Plugin assembly was not found: $pluginDll. Build the solution before packaging."
 }
 

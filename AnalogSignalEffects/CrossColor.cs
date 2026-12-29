@@ -41,7 +41,7 @@ public sealed class CrossColor : VideoEffectBase
         new SignalEffectProcessor(devices, new CrossColorShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(item.Sensitivity), V(item.Hue), V(item.Saturation), V(item.SpatialScale), V(item.LinePhase), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(Sensitivity), V(Hue), V(Saturation), V(SpatialScale), V(LinePhase), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [Sensitivity, Hue, Saturation, SpatialScale, LinePhase];
@@ -68,6 +68,9 @@ internal sealed class CrossColorShader : SignalShaderBase
             public float SpatialScale { get => constants.SpatialScale; set { constants.SpatialScale = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 4)]
             public float LinePhase { get => constants.LinePhase; set { constants.LinePhase = value; UpdateConstants(); } }
+
+        [CustomEffectProperty(PropertyType.Float, 5)]
+        public float TimeSeconds { get => constants.TimeSeconds; set { constants.TimeSeconds = value; UpdateConstants(); } }
 
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
         {

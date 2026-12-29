@@ -37,8 +37,7 @@ internal sealed class SignalEffectProcessor : IVideoEffectProcessor
         filteredOutput = shader.Output;
     }
 
-    public ID2D1Image Output =>
-        filteredOutput ?? input ?? throw new InvalidOperationException("No input image has been assigned.");
+    public ID2D1Image Output => filteredOutput ?? input!;
 
     public void SetInput(ID2D1Image? inputImage)
     {

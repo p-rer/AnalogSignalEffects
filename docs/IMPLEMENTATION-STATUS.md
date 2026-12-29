@@ -22,7 +22,7 @@
 ## 共通基盤
 
 - 10種類すべてをDirect2Dカスタムシェーダーとして実装。
-- 8種類は共通の `SignalEffectProcessor` を使用し、Signal GhostingとSync Lossは専用プロセッサを維持しつつ共通の `SignalShaderBase` を使用。
+- 10種類すべてが共通の `SignalEffectProcessor` と `SignalShaderBase` を使用し、シェーダー非対応時は入力画像へフォールバックする。
 - HLSL 10ファイルと共通YIQ／乱数includeを登録。
 - C#定数バッファのプロパティID、HLSLのpackoffset順、16-byte境界をソース上で照合。
 - 変位・近傍サンプリングを行うエフェクトのDirect2D入力矩形を拡張。

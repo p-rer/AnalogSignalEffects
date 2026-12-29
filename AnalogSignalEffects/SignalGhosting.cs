@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Signal Ghosting", [VideoEffectCategories.Filtering], [])]
+[VideoEffect("Signal Ghosting", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class SignalGhosting : VideoEffectBase
 {
     public override string Label => "Signal Ghosting";

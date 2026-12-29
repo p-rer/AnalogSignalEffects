@@ -107,7 +107,6 @@ internal sealed class ColorBurstFailureShader : SignalShaderBase
                 public float Speed;
                 public float Seed;
             public float TimeSeconds;
-            public float Padding0;
         }
     }
 }

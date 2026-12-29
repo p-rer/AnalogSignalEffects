@@ -43,6 +43,6 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float exposure=1.0+ExposureFlicker*(ASE_Noise1(frame*0.7,Seed+51.0)-0.5)*0.24;
  float3 rgb=src.rgb*exposure;
  rgb=lerp(rgb,rgb*(1.0-ScratchContrast),damage);
- rgb=lerp(rgb,1.0.xxx,damage*ScratchContrast*0.35);
+ rgb=lerp(rgb,float3(1.0,1.0,1.0),damage*ScratchContrast*0.35);
  return ASE_Premultiply(rgb,src.a);
 }

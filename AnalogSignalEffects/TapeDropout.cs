@@ -45,7 +45,7 @@ public sealed class TapeDropout : VideoEffectBase
         new SignalEffectProcessor(devices, new TapeDropoutShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(Count), V(LengthPixels), V(ThicknessPixels), V(Contrast), V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(Count), V(LengthPixels), V(ThicknessPixels), V(Contrast) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [Count, LengthPixels, ThicknessPixels, Contrast, Speed, Seed];
@@ -100,6 +100,7 @@ internal sealed class TapeDropoutShader : SignalShaderBase
                 public float Speed;
                 public float Seed;
             public float TimeSeconds;
+            public float Padding0;
         }
     }
 }

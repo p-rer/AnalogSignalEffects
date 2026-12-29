@@ -11,6 +11,7 @@ cbuffer constants : register(b0) {
  float TimeSeconds : packoffset(c1.z);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
+ if (HorizontalJitter <= 0.0 && NoiseAmount <= 0.0 && EdgeIrregularity <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds*max(Speed,0.0);
  float xpix=uv0.x/max(uv0.z,1.0e-7);
  float line=floor(uv0.y/max(uv0.w,1.0e-7));

@@ -87,3 +87,19 @@ internal static class SignalShaderResources
         return memory.ToArray();
     }
 }
+
+internal static class SignalRect
+{
+    public static RawRect Expand(RawRect rect, float horizontal, float vertical)
+    {
+        static int Margin(float value)
+        {
+            var finite = float.IsFinite(value) ? MathF.Abs(value) : 0f;
+            return (int)MathF.Ceiling(Math.Clamp(finite, 0f, 8192f));
+        }
+
+        var x = Margin(horizontal);
+        var y = Margin(vertical);
+        return new RawRect(rect.Left - x, rect.Top - y, rect.Right + x, rect.Bottom + y);
+    }
+}

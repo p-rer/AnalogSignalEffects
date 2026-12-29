@@ -81,7 +81,7 @@ jobs:
         shell: pwsh
         run: |
           $ymm4Dir = Join-Path $env:GITHUB_WORKSPACE "ymm4_sdk"
-          msbuild ./AnalogSignalEffects.sln /m /p:Configuration=Release /p:Platform=x64 /p:YMM4DirPath="$ymm4Dir"
+          msbuild ./AnalogSignalEffects.sln /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:YMM4DirPath="$ymm4Dir"
       - name: Create YMM4 installer package
         shell: pwsh
         run: ./scripts/package-plugin.ps1 -Configuration Release

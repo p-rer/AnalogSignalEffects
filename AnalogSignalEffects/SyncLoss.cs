@@ -40,42 +40,17 @@ public sealed class SyncLoss : VideoEffectBase
     public Animation Speed { get; set; } = new(1, 0, 4);
 
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
-    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) => new Processor(devices, this);
+    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
+        new SignalEffectProcessor(new SyncLossShader(devices), (frame, duration, fps) =>
+        [
+            (float)HorizontalInstability.GetValue(frame, duration, fps),
+            (float)VerticalHold.GetValue(frame, duration, fps),
+            (float)TearStrength.GetValue(frame, duration, fps),
+            (float)(frame / Math.Max(fps, 1.0) * Speed.GetValue(frame, duration, fps)),
+            (float)VerticalInstability.GetValue(frame, duration, fps),
+            (float)RecoveryWobble.GetValue(frame, duration, fps)
+        ]);
     protected override IEnumerable<IAnimatable> GetAnimatables() => [HorizontalInstability, VerticalHold, VerticalInstability, RecoveryWobble, TearStrength, Speed];
-
-    private sealed class Processor : IVideoEffectProcessor
-    {
-        private readonly SyncLoss item;
-        private readonly SyncLossShader shader;
-
-        public Processor(IGraphicsDevicesAndContext devices, SyncLoss item)
-        {
-            this.item = item;
-            shader = new SyncLossShader(devices);
-        }
-
-        public ID2D1Image Output => shader.Output;
-        public void SetInput(ID2D1Image? input) => shader.SetInput(input);
-        public void ClearInput() => shader.SetInput(null);
-
-        public DrawDescription Update(EffectDescription description)
-        {
-            var frame = description.ItemPosition.Frame;
-            var duration = description.ItemDuration.Frame;
-            var fps = description.FPS;
-            float V(Animation a) => (float)a.GetValue(frame, duration, fps);
-            shader.SetConstants(V(item.HorizontalInstability), V(item.VerticalHold), V(item.TearStrength),
-                (float)(frame / Math.Max(fps, 1.0) * V(item.Speed)), V(item.VerticalInstability), V(item.RecoveryWobble));
-            return description.DrawDescription;
-        }
-
-        public void Dispose()
-        {
-            shader.SetInput(null);
-            shader.Output.Dispose();
-            shader.Dispose();
-        }
-    }
 
     private sealed class SyncLossShader : SignalShaderBase
     {

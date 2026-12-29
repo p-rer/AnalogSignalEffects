@@ -14,6 +14,7 @@ cbuffer constants : register(b0) {
  float TimeSeconds : packoffset(c2.y);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
+ if (ScratchDensity <= 0.0 && DustDensity <= 0.0 && FrameJitter <= 0.0 && ExposureFlicker <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds*max(Speed,0.0);
  float scratchFrame=floor(t*1.5);
  float dustFrame=floor(t*12.0);

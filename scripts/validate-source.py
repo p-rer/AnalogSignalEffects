@@ -16,6 +16,23 @@ NAMES = [
     "AnalogSignalInterference",
 ]
 
+HLSL_RESERVED_IDENTIFIERS = {
+    "asm", "asm_fragment", "bool", "break", "buffer", "byteaddressbuffer",
+    "case", "cbuffer", "centroid", "class", "column_major", "compile",
+    "compile_fragment", "const", "continue", "default", "discard", "do",
+    "double", "else", "extern", "false", "for", "groupshared", "half",
+    "if", "in", "inline", "inout", "int", "interface", "line", "lineadj",
+    "matrix", "namespace", "nointerpolation", "noperspective", "NULL",
+    "out", "packoffset", "pass", "pixelfragment", "point", "pointstream",
+    "precise", "return", "row_major", "sampler", "shared", "snorm",
+    "stateblock", "stateblock_state", "static", "string", "struct",
+    "switch", "tbuffer", "technique", "technique10", "texture",
+    "texture1D", "texture1DArray", "texture2D", "texture2DArray",
+    "texture3D", "textureCube", "true", "typedef", "uint", "uniform",
+    "unorm", "unsigned", "vector", "vertexfragment", "void", "volatile",
+    "while",
+}
+
 errors = []
 
 def fail(message: str) -> None:
@@ -62,6 +79,16 @@ for name in NAMES:
         fail(f"{name}: C# constant buffer has {len(struct_fields)} floats; expected a 16-byte aligned size")
     if "float4 main(" not in hlsl:
         fail(f"{name}: HLSL pixel shader entry point 'main' is missing")
+
+    # Catch reserved words accidentally used as declared identifiers before FXC is invoked.
+    declaration_pattern = (
+        r"\b(?:float(?:[1-4](?:x[1-4])?)?|half(?:[1-4](?:x[1-4])?)?|"
+        r"int[1-4]?|uint[1-4]?|bool|double[1-4]?)\s+([A-Za-z_]\w*)"
+    )
+    for match in re.finditer(declaration_pattern, hlsl):
+        identifier = match.group(1)
+        if identifier in HLSL_RESERVED_IDENTIFIERS:
+            fail(f"{name}: HLSL reserved identifier used as a declaration name: {identifier}")
 
     neutral_bypass_markers = {
         "SyncLoss": "HorizontalInstability <= 0.0",

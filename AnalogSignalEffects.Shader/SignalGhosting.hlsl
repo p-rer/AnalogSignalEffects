@@ -23,8 +23,8 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
 
     float gain1 = clamp(Echo1Gain, 0.0, 0.75);
     float gain2 = clamp(Echo2Gain, 0.0, 0.75);
-    float4 echo1 = 0.0;
-    float4 echo2 = 0.0;
+    float4 echo1 = float4(0.0, 0.0, 0.0, 0.0);
+    float4 echo2 = float4(0.0, 0.0, 0.0, 0.0);
     if (gain1 > 0.0)
         echo1 = InputTexture.Sample(InputSampler, uv0.xy - offset1);
     if (gain2 > 0.0)

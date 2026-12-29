@@ -28,6 +28,9 @@ float Random01(uint value)
 
 float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION, float4 uv0 : TEXCOORD0) : SV_Target
 {
+    if (HorizontalInstability <= 0.0 && abs(VerticalHold) <= 1.0e-6 && TearStrength <= 0.0 && VerticalInstability <= 0.0 && RecoveryWobble <= 0.0)
+        return InputTexture.Sample(InputSampler, uv0.xy);
+
     float2 uv = uv0.xy;
     float line = floor(uv.y / max(uv0.w, 1.0e-7));
     uint lineId = (uint)max(line, 0.0);

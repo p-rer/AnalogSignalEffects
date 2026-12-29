@@ -1,5 +1,6 @@
 using System.IO;
 using System.Windows;
+using Vortice;
 using Vortice.Direct2D1;
 using YukkuriMovieMaker.Commons;
 using YukkuriMovieMaker.Player.Video;

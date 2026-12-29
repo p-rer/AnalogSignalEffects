@@ -48,7 +48,7 @@ pwsh ./scripts/build-shaders.ps1 -Configuration Release
 プラグイン全体をビルドする場合:
 
 ```powershell
-msbuild ./AnalogSignalEffects.sln /p:Configuration=Release /p:Platform=x64 /p:YMM4DirPath="C:\path\to\YMM4\"
+msbuild ./AnalogSignalEffects.sln /p:Configuration=Release /p:Platform=x64 /p:YMM4DirPath="C:\path\to\YMM4"
 ```
 
 シェーダー単体のビルドスクリプトは `.cso` を `Release` または `Debug` ディレクトリへ出力します。プラグイン全体のビルドはシェーダープロジェクトを先に処理し、生成された `.cso` をアセンブリのWPFリソースへ埋め込みます。

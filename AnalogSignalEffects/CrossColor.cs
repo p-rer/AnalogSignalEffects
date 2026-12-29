@@ -47,9 +47,9 @@ public sealed class CrossColor : VideoEffectBase
     protected override IEnumerable<IAnimatable> GetAnimatables() => [Sensitivity, Hue, Saturation, SpatialScale, LinePhase];
 }
 
-internal sealed class CrossColorShader : SignalShaderBase
+internal sealed class CrossColorShader : SignalShaderBase<CrossColorShader.EffectImpl>
 {
-    public CrossColorShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+    public CrossColorShader(IGraphicsDevicesAndContext devices) : base(devices) { }
 
     [CustomEffect(1)]
     private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>

@@ -50,7 +50,7 @@ public sealed class TapeDropout : VideoEffectBase
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
 
     public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
-        new SignalEffectProcessor(devices, new TapeDropoutShader(devices), (frame, duration, fps) =>
+        new SignalEffectProcessor(new TapeDropoutShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
             return [V(Count), V(LengthPixels), V(ThicknessPixels), V(Contrast) / 100f, V(WhiteBias) / 100f, V(HoldTime), V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];

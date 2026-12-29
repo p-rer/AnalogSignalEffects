@@ -1,0 +1,30 @@
+name: Shader validation
+
+on:
+  push:
+    branches:
+      - main
+      - "develop/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-shaders:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Compile all HLSL shaders
+        shell: pwsh
+        run: ./scripts/build-shaders.ps1 -Configuration Release
+      - name: Upload compiled shader bytecode
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnalogSignalEffects-shaders
+          path: Release/*.cso
+          if-no-files-found: error

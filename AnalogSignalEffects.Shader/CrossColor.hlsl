@@ -10,6 +10,7 @@ cbuffer constants : register(b0) {
  float TimeSeconds : packoffset(c1.y);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
+ if (Sensitivity <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float2 px=max(uv0.zw,1.0e-7);
  float2 d=float2(px.x*max(SpatialScale,1.0),0.0);
  float4 center=ASE_Unpremultiply(InputTexture.Sample(InputSampler,uv0.xy));

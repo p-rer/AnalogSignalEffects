@@ -21,6 +21,14 @@
     <AdditionalFiles Include="**/*.csv" />
     <Resource Include="..\$(Configuration)\SignalGhosting.cso" Link="Resources\Shader\SignalGhosting.cso" />
     <Resource Include="..\$(Configuration)\SyncLoss.cso" Link="Resources\Shader\SyncLoss.cso" />
+    <Resource Include="..\$(Configuration)\TrackingError.cso" Link="Resources\Shader\TrackingError.cso" />
+    <Resource Include="..\$(Configuration)\CrossColor.cso" Link="Resources\Shader\CrossColor.cso" />
+    <Resource Include="..\$(Configuration)\ColorBurstFailure.cso" Link="Resources\Shader\ColorBurstFailure.cso" />
+    <Resource Include="..\$(Configuration)\TapeDropout.cso" Link="Resources\Shader\TapeDropout.cso" />
+    <Resource Include="..\$(Configuration)\HeadSwitchingNoise.cso" Link="Resources\Shader\HeadSwitchingNoise.cso" />
+    <Resource Include="..\$(Configuration)\FilmDamage.cso" Link="Resources\Shader\FilmDamage.cso" />
+    <Resource Include="..\$(Configuration)\ColorPhaseDistortion.cso" Link="Resources\Shader\ColorPhaseDistortion.cso" />
+    <Resource Include="..\$(Configuration)\AnalogSignalInterference.cso" Link="Resources\Shader\AnalogSignalInterference.cso" />
   </ItemGroup>
   <Target Condition="'$(YMM4Proj)' == ''" Name="PostBuild" AfterTargets="PostBuildEvent">
     <MakeDir Directories="$(YMM4DirPath)user\plugin\$(ProjectName)" />

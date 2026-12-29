@@ -63,6 +63,13 @@ for name in NAMES:
     if "float4 main(" not in hlsl:
         fail(f"{name}: HLSL pixel shader entry point 'main' is missing")
 
+    if "[VideoEffect(" not in cs or "isAviUtlSupported: false" not in cs:
+        fail(f"{name}: VideoEffect registration or EXO support declaration is missing")
+    if "new SignalEffectProcessor(" not in cs:
+        fail(f"{name}: shared YMM4 effect processor is not used")
+    if "base.MapInputRectsToOutputRect" not in cs or "base.MapOutputRectToInputRects" not in cs:
+        fail(f"{name}: Direct2D base rectangle mapping is not preserved")
+
     if name != "SyncLoss" and '#include "AnalogSignalCommon.hlsli"' not in hlsl:
         fail(f"{name}: shared signal helper include is missing")
 

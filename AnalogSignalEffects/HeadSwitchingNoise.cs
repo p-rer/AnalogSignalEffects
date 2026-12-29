@@ -42,7 +42,7 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
 
     public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
-        new SignalEffectProcessor(devices, new HeadSwitchingNoiseShader(devices), (frame, duration, fps) =>
+        new SignalEffectProcessor(new HeadSwitchingNoiseShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
             return [V(BandHeight) / 100f, V(HorizontalJitter), V(NoiseAmount) / 100f, V(EdgeIrregularity) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];

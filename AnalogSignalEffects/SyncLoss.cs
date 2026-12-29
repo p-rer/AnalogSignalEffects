@@ -1,7 +1,5 @@
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.InteropServices;
-using System.IO;
-using System.Windows;
 using Vortice;
 using Vortice.Direct2D1;
 using YukkuriMovieMaker.Commons;
@@ -89,17 +87,7 @@ public sealed class SyncLoss : VideoEffectBase
         private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
         {
             private Constants constants;
-            public EffectImpl() : base(LoadShader()) { }
-
-            private static byte[] LoadShader()
-            {
-                var uri = new Uri("pack://application:,,,/AnalogSignalEffects;component/Resources/Shader/SyncLoss.cso", UriKind.Absolute);
-                var resource = Application.GetResourceStream(uri) ?? throw new FileNotFoundException("SyncLoss shader not found.");
-                using var stream = resource.Stream;
-                using var memory = new MemoryStream();
-                stream.CopyTo(memory);
-                return memory.ToArray();
-            }
+            public EffectImpl() : base(SignalShaderResources.Load("SyncLoss")) { }
 
             [CustomEffectProperty(PropertyType.Float, 0)] public float HorizontalInstability { get => constants.HorizontalInstability; set { constants.HorizontalInstability = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 1)] public float VerticalHold { get => constants.VerticalHold; set { constants.VerticalHold = value; UpdateConstants(); } }

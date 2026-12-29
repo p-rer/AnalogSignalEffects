@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Sync Loss", [VideoEffectCategories.Filtering], [])]
+[VideoEffect("Sync Loss", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class SyncLoss : VideoEffectBase
 {
     public override string Label => "Sync Loss";

@@ -1,0 +1,47 @@
+Texture2D InputTexture : register(t0);
+SamplerState InputSampler : register(s0);
+
+cbuffer constants : register(b0)
+{
+    float HorizontalInstability : packoffset(c0.x);
+    float VerticalHold : packoffset(c0.y);
+    float TearStrength : packoffset(c0.z);
+    float TimeSeconds : packoffset(c0.w);
+};
+
+uint HashLine(uint value)
+{
+    value ^= value >> 16;
+    value *= 0x7feb352d;
+    value ^= value >> 15;
+    value *= 0x846ca68b;
+    value ^= value >> 16;
+    return value;
+}
+
+float Random01(uint value)
+{
+    return (HashLine(value) & 0x00ffffff) / 16777215.0;
+}
+
+float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION, float4 uv0 : TEXCOORD0) : SV_Target
+{
+    float2 uv = uv0.xy;
+    float line = floor(uv.y / max(uv0.w, 1.0e-7));
+    uint lineId = (uint)max(line, 0.0);
+    float wave = sin(TimeSeconds * 2.1 + line * 0.071) * 0.35
+               + sin(TimeSeconds * 0.63 + line * 0.013) * 0.65;
+    float lineNoise = (Random01(lineId ^ 0x91e10da5) - 0.5) * 2.0;
+    float horizontal = HorizontalInstability * (wave + lineNoise * 0.18);
+
+    uint groupId = (uint)floor(line / 7.0);
+    float eventValue = Random01(groupId ^ (uint)(TimeSeconds * 12.0) ^ 0x6d2b79f5);
+    float tearStart = Random01(groupId ^ 0xa511e9b3) * 0.72;
+    float tearWidth = 0.12 + Random01(groupId ^ 0x63d83595) * 0.35;
+    float inTear = step(tearStart, uv.x) * step(uv.x, tearStart + tearWidth);
+    float tear = (eventValue > 0.91 ? TearStrength * (Random01(groupId ^ 0x1b56c4e9) - 0.5) * 2.0 : 0.0) * inTear;
+
+    uv.x += (horizontal + tear) * uv0.z;
+    uv.y += VerticalHold * uv0.w;
+    return InputTexture.Sample(InputSampler, uv);
+}

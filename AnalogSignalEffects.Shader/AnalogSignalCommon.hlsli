@@ -40,7 +40,9 @@ float ASE_Noise1(float x, float seed)
 
 float4 ASE_Unpremultiply(float4 c)
 {
-    return float4(c.a > 1.0e-5 ? c.rgb / c.a : 0.0, c.a);
+    float3 straight = c.rgb / max(c.a, 1.0e-5);
+    straight *= step(1.0e-5, c.a);
+    return float4(straight, c.a);
 }
 
 float4 ASE_Premultiply(float3 rgb, float alpha)

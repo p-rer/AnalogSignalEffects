@@ -69,6 +69,7 @@ msbuild ./AnalogSignalEffects.sln /p:Configuration=Release /p:Platform=x64 /p:YM
 - [パラメーター仕様](docs/PARAMETERS.md)
 - [実装状況](docs/IMPLEMENTATION-STATUS.md)
 - [検証計画](docs/VALIDATION.md)
+- [テスト画像の生成方法](tests/README.md) (`python scripts/generate-test-patterns.py`)
 
 ## 参考資料
 

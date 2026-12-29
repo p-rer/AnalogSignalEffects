@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Tape Dropout", [VideoEffectCategories.Filtering], [])]
+[VideoEffect("Tape Dropout", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class TapeDropout : VideoEffectBase
 {
     public override string Label => "Tape Dropout";

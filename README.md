@@ -75,6 +75,6 @@ msbuild ./AnalogSignalEffects.sln /p:Configuration=Release /p:Platform=x64 /p:YM
 - Canadian Conservation Institute, [The Digitization of VHS Videotapes – Technical Bulletin 31](https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/digitization-vhs-video-tapes.html)
 - Keith Jack, *Video Demystified*（NTSC複合信号、色副搬送波、I/Q変調の説明）
 - Texas Instruments, [SLOA040 – NTSC/PAL Video Decoder Application Report](https://www.ti.com/lit/an/sloa040/sloa040.pdf)
-- University of California, Berkeley, [The NTSC Color Video Signal](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1993/Archive/ERL-93-67.pdf)
+- University of California, Berkeley, [Optimum Partitioning of Analog and Digital Circuitry in Mixed-Signal Circuits for Signal Processing](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1993/Archive/ERL-93-67.pdf)
 - YMM4公式サンプル実装: [YukkuriMovieMaker4PluginSamples](https://github.com/manju-summoner/YukkuriMovieMaker4PluginSamples)
 - 既存実装例: [p-rer/BlurEffectsBox](https://github.com/p-rer/BlurEffectsBox)

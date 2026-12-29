@@ -126,6 +126,15 @@ for name in NAMES:
         fail(f"{name}: VideoEffect registration or EXO support declaration is missing")
     if "new SignalEffectProcessor(" not in cs:
         fail(f"{name}: shared YMM4 effect processor is not used")
+
+    shader_type = f"{name}Shader"
+    expected_base = rf"\\bclass\\s+{shader_type}\\s*:\\s*SignalShaderBase<{shader_type}\\.EffectImpl>"
+    if not re.search(expected_base, cs):
+        fail(f"{name}: shader wrapper does not inherit the typed SignalShaderBase")
+    if "public sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>" not in cs:
+        fail(f"{name}: Direct2D EffectImpl declaration or accessibility is invalid")
+    if "public EffectImpl()" not in cs:
+        fail(f"{name}: Direct2D EffectImpl parameterless constructor is missing")
     if "base.MapInputRectsToOutputRect" not in cs or "base.MapOutputRectToInputRects" not in cs:
         fail(f"{name}: Direct2D base rectangle mapping is not preserved")
 

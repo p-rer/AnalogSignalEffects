@@ -128,7 +128,7 @@ for name in NAMES:
         fail(f"{name}: shared YMM4 effect processor is not used")
 
     shader_type = f"{name}Shader"
-    expected_base = rf"\\bclass\\s+{shader_type}\\s*:\\s*SignalShaderBase<{shader_type}\\.EffectImpl>"
+    expected_base = rf"\bclass\s+{shader_type}\s*:\s*SignalShaderBase<{shader_type}\.EffectImpl>"
     if not re.search(expected_base, cs):
         fail(f"{name}: shader wrapper does not inherit the typed SignalShaderBase")
     if "public sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>" not in cs:

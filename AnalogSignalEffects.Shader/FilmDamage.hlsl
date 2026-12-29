@@ -6,10 +6,12 @@ cbuffer constants : register(b0) {
  float DustDensity : packoffset(c0.y);
  float ScratchContrast : packoffset(c0.z);
  float FrameJitter : packoffset(c0.w);
- float ExposureFlicker : packoffset(c1.x);
- float Speed : packoffset(c1.y);
- float Seed : packoffset(c1.z);
- float TimeSeconds : packoffset(c1.w);
+ float ScratchWidth : packoffset(c1.x);
+ float DustSize : packoffset(c1.y);
+ float ExposureFlicker : packoffset(c1.z);
+ float Speed : packoffset(c1.w);
+ float Seed : packoffset(c2.x);
+ float TimeSeconds : packoffset(c2.y);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  float t=TimeSeconds*max(Speed,0.0);
@@ -25,7 +27,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
   float fi=(float)i;
   float r=ASE_Hash(float2(fi,frame),Seed+13.0);
   float xx=r*(1.0/max(uv0.z,1.0e-7));
-  float width=0.35+ASE_Hash(float2(fi+9.0,frame),Seed+21.0)*1.4;
+  float width=max(ScratchWidth,0.1)*(0.5+ASE_Hash(float2(fi+9.0,frame),Seed+21.0));
   float wobble=(ASE_Noise1(ypix*0.015+fi,Seed+fi)-0.5)*0.8;
   float line=1.0-smoothstep(width,width+0.8,abs(xpix-(xx+wobble)));
   damage=max(damage,line*step(r,ScratchDensity));
@@ -34,7 +36,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
   float fk=(float)k;
   float dx=ASE_Hash(float2(fk+33.0,frame),Seed+31.0);
   float dy=ASE_Hash(float2(fk+57.0,frame),Seed+37.0);
-  float radius=0.4+ASE_Hash(float2(fk+81.0,frame),Seed+41.0)*1.8;
+  float radius=max(DustSize,0.1)*(0.5+0.5*ASE_Hash(float2(fk+81.0,frame),Seed+41.0));
   float dist=length(float2((uv0.x-dx)/uv0.z,(uv0.y-dy)/uv0.w));
   damage=max(damage,(1.0-smoothstep(radius,radius+0.8,dist))*step(dx,DustDensity));
  }

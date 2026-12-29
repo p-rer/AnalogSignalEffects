@@ -1,0 +1,102 @@
+using System.ComponentModel.DataAnnotations;
+using System.Runtime.InteropServices;
+using Vortice;
+using Vortice.Direct2D1;
+using YukkuriMovieMaker.Commons;
+using YukkuriMovieMaker.Controls;
+using YukkuriMovieMaker.Exo;
+using YukkuriMovieMaker.Player.Video;
+using YukkuriMovieMaker.Plugin.Effects;
+
+namespace AnalogSignalEffects;
+
+[VideoEffect("Color Phase Distortion", [VideoEffectCategories.Filtering], [])]
+public sealed class ColorPhaseDistortion : VideoEffectBase
+{
+    public override string Label => "Color Phase Distortion";
+
+    [Display(Name = "横方向の色相勾配", Description = "画面の左右で色相が変化する量です。")]
+    [AnimationSlider("F0", "°", -180, 180)]
+    public Animation HorizontalPhase { get; set; } = new(28, -180, 180);
+
+    [Display(Name = "走査線ごとの色相差", Description = "走査線ごとに生じる色相のばらつきです。")]
+    [AnimationSlider("F0", "°", 0, 180)]
+    public Animation LinePhase { get; set; } = new(18, 0, 180);
+
+    [Display(Name = "周期的な色相歪み", Description = "波状に変化する色相歪みの大きさです。")]
+    [AnimationSlider("F0", "°", 0, 180)]
+    public Animation WaveAmount { get; set; } = new(16, 0, 180);
+
+    [Display(Name = "歪みの細かさ", Description = "画面内に現れる色相変化の周期です。")]
+    [AnimationSlider("F0", "", 0.1, 20)]
+    public Animation WaveScale { get; set; } = new(3, 0.1, 20);
+
+    [Display(Name = "変化速度", Description = "色相歪みの時間変化の速度です。")]
+    [AnimationSlider("F1", "x", 0, 5)]
+    public Animation Speed { get; set; } = new(1, 0, 5);
+
+    [Display(Name = "模様の種", Description = "走査線ごとの色相変化を決める値です。")]
+    [AnimationSlider("F0", "", 0, 9999)]
+    public Animation Seed { get; set; } = new(79, 0, 9999);
+
+    public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
+
+    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
+        new SignalEffectProcessor(devices, new ColorPhaseDistortionShader(devices), (frame, duration, fps) =>
+        {
+            float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
+            return [V(item.HorizontalPhase), V(item.LinePhase), V(item.WaveAmount), V(item.WaveScale), V(item.Speed), V(item.Seed), (float)(frame / Math.Max(fps, 1.0))];
+        });
+
+    protected override IEnumerable<IAnimatable> GetAnimatables() => [HorizontalPhase, LinePhase, WaveAmount, WaveScale, Speed, Seed];
+}
+
+internal sealed class ColorPhaseDistortionShader : SignalShaderBase
+{
+    public ColorPhaseDistortionShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+
+    [CustomEffect(1)]
+    private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
+    {
+        private Constants constants;
+
+        public EffectImpl() : base(SignalShaderResources.Load("ColorPhaseDistortion")) { }
+
+            [CustomEffectProperty(PropertyType.Float, 0)]
+            public float HorizontalPhase { get => constants.HorizontalPhase; set { constants.HorizontalPhase = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 1)]
+            public float LinePhase { get => constants.LinePhase; set { constants.LinePhase = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 2)]
+            public float WaveAmount { get => constants.WaveAmount; set { constants.WaveAmount = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 3)]
+            public float WaveScale { get => constants.WaveScale; set { constants.WaveScale = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 4)]
+            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 5)]
+            public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
+
+        public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
+        {
+            base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
+        }
+
+        public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
+        {
+            base.MapOutputRectToInputRects(outputRect, inputRects);
+        }
+
+        protected override void UpdateConstants() => drawInformation?.SetPixelShaderConstantBuffer(constants);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct Constants
+        {
+                public float HorizontalPhase;
+                public float LinePhase;
+                public float WaveAmount;
+                public float WaveScale;
+                public float Speed;
+                public float Seed;
+            public float TimeSeconds;
+        }
+    }
+}

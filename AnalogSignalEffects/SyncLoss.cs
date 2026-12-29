@@ -52,9 +52,9 @@ public sealed class SyncLoss : VideoEffectBase
         ]);
     protected override IEnumerable<IAnimatable> GetAnimatables() => [HorizontalInstability, VerticalHold, VerticalInstability, RecoveryWobble, TearStrength, Speed];
 
-    private sealed class SyncLossShader : SignalShaderBase
+    private sealed class SyncLossShader : SignalShaderBase<SyncLossShader.EffectImpl>
     {
-        public SyncLossShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+        public SyncLossShader(IGraphicsDevicesAndContext devices) : base(devices) { }
         [CustomEffect(1)]
         private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
         {

@@ -41,7 +41,7 @@ public sealed class CrossColor : VideoEffectBase
         new SignalEffectProcessor(devices, new CrossColorShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(Sensitivity), V(Hue), V(Saturation), V(SpatialScale), V(LinePhase), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(Sensitivity) / 100f, V(Hue), V(Saturation) / 100f, V(SpatialScale), V(LinePhase), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [Sensitivity, Hue, Saturation, SpatialScale, LinePhase];
@@ -93,6 +93,8 @@ internal sealed class CrossColorShader : SignalShaderBase
                 public float SpatialScale;
                 public float LinePhase;
             public float TimeSeconds;
+            public float Padding0;
+            public float Padding1;
         }
     }
 }

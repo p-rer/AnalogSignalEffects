@@ -65,9 +65,9 @@ public sealed class SignalGhosting : VideoEffectBase
     protected override IEnumerable<IAnimatable> GetAnimatables() =>
         [Echo1X, Echo1Y, Echo1Gain, Echo1Phase, Echo2X, Echo2Y, Echo2Gain, Echo2Phase];
 
-    private sealed class SignalGhostingShader : SignalShaderBase
+    private sealed class SignalGhostingShader : SignalShaderBase<SignalGhostingShader.EffectImpl>
     {
-        public SignalGhostingShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+        public SignalGhostingShader(IGraphicsDevicesAndContext devices) : base(devices) { }
         [CustomEffect(1)]
         private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
         {

@@ -49,7 +49,7 @@ public sealed class FilmDamage : VideoEffectBase
         new SignalEffectProcessor(devices, new FilmDamageShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(item.ScratchDensity), V(item.DustDensity), V(item.ScratchContrast), V(item.FrameJitter), V(item.ExposureFlicker), V(item.Speed), V(item.Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(ScratchDensity), V(DustDensity), V(ScratchContrast), V(FrameJitter), V(ExposureFlicker), V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [ScratchDensity, DustDensity, ScratchContrast, FrameJitter, ExposureFlicker, Speed, Seed];
@@ -80,6 +80,9 @@ internal sealed class FilmDamageShader : SignalShaderBase
             public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 6)]
             public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
+
+        [CustomEffectProperty(PropertyType.Float, 7)]
+        public float TimeSeconds { get => constants.TimeSeconds; set { constants.TimeSeconds = value; UpdateConstants(); } }
 
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
         {

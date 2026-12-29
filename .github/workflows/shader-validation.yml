@@ -1,4 +1,4 @@
-name: Shader and plugin validation
+name: Source and plugin validation
 
 on:
   push:
@@ -22,26 +22,8 @@ jobs:
       - name: Validate C# and HLSL source consistency
         run: python3 ./scripts/validate-source.py
 
-  compile-shaders:
-    needs: source-check
-    runs-on: windows-latest
-    steps:
-      - name: Checkout repository and submodules
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
-      - name: Compile all HLSL shaders
-        shell: pwsh
-        run: ./scripts/build-shaders.ps1 -Configuration Release
-      - name: Upload compiled shader bytecode
-        uses: actions/upload-artifact@v4
-        with:
-          name: AnalogSignalEffects-shaders
-          path: Release/*.cso
-          if-no-files-found: error
-
   build-plugin:
-    needs: compile-shaders
+    needs: source-check
     runs-on: windows-latest
     steps:
       - name: Checkout repository and submodules
@@ -52,26 +34,53 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Download latest YMM4 development assemblies
-        id: ymm4
+      - name: Read latest YMM4 release metadata
+        id: ymm4-release
         shell: pwsh
         run: |
           $release = Invoke-RestMethod -Uri "https://api.github.com/repos/manju-summoner/YukkuriMovieMaker4/releases/latest" -Headers @{ "User-Agent" = "AnalogSignalEffects-CI" }
           $asset = $release.assets | Where-Object { $_.name -like "*_Lite.zip" } | Select-Object -First 1
-          if (-not $asset) {
-              $asset = $release.assets | Where-Object { $_.name -like "*.zip" } | Select-Object -First 1
-          }
-          if (-not $asset) { throw "No YMM4 zip asset was found in the latest release." }
-          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "ymm4.zip"
-          Expand-Archive -Path "ymm4.zip" -DestinationPath "ymm4_extracted" -Force
-          $pluginAssembly = Get-ChildItem -Path "ymm4_extracted" -Recurse -Filter "YukkuriMovieMaker.Plugin.dll" | Select-Object -First 1
-          if (-not $pluginAssembly) { throw "YukkuriMovieMaker.Plugin.dll was not found in the YMM4 archive." }
-          $ymm4Dir = $pluginAssembly.DirectoryName
-          "YMM4_DIR=$ymm4Dir" >> $env:GITHUB_OUTPUT
-      - name: Build plugin and embedded shaders
+          if (-not $asset) { throw "No YMM4 Lite archive was found in the latest release." }
+          "tag=$($release.tag_name)" >> $env:GITHUB_OUTPUT
+          "url=$($asset.browser_download_url)" >> $env:GITHUB_OUTPUT
+      - name: Restore cached YMM4 reference assemblies
+        id: ymm4-cache
+        uses: actions/cache@v4
+        with:
+          path: ymm4_sdk
+          key: ymm4-sdk-${{ steps.ymm4-release.outputs.tag }}
+      - name: Download and extract required YMM4 reference assemblies
+        if: steps.ymm4-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
-          msbuild ./AnalogSignalEffects.sln /m /p:Configuration=Release /p:Platform=x64 /p:YMM4DirPath="${{ steps.ymm4.outputs.YMM4_DIR }}"
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          Invoke-WebRequest -Uri "${{ steps.ymm4-release.outputs.url }}" -OutFile "ymm4.zip"
+          New-Item -ItemType Directory -Path "ymm4_sdk" -Force | Out-Null
+          $required = @(
+              "SharpGen.Runtime.dll",
+              "SharpGen.Runtime.COM.dll",
+              "Vortice.Direct2D1.dll",
+              "Vortice.DirectX.dll",
+              "Vortice.Mathematics.dll",
+              "YukkuriMovieMaker.Controls.dll",
+              "YukkuriMovieMaker.Plugin.dll"
+          )
+          $archive = [System.IO.Compression.ZipFile]::OpenRead("ymm4.zip")
+          try {
+              foreach ($name in $required) {
+                  $entry = $archive.Entries | Where-Object { [System.IO.Path]::GetFileName($_.FullName) -eq $name } | Select-Object -First 1
+                  if (-not $entry) { throw "Required YMM4 assembly was not found: $name" }
+                  $destination = Join-Path "ymm4_sdk" $name
+                  [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $destination, $true)
+              }
+          }
+          finally {
+              $archive.Dispose()
+          }
+      - name: Build plugin and HLSL shaders
+        shell: pwsh
+        run: |
+          msbuild ./AnalogSignalEffects.sln /m /p:Configuration=Release /p:Platform=x64 /p:YMM4DirPath="ymm4_sdk"
       - name: Create YMM4 installer package
         shell: pwsh
         run: ./scripts/package-plugin.ps1 -Configuration Release

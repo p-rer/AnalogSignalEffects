@@ -6,14 +6,16 @@ cbuffer constants : register(b0) {
  float LengthPixels : packoffset(c0.y);
  float ThicknessPixels : packoffset(c0.z);
  float Contrast : packoffset(c0.w);
- float Speed : packoffset(c1.x);
- float Seed : packoffset(c1.y);
- float TimeSeconds : packoffset(c1.z);
+ float WhiteBias : packoffset(c1.x);
+ float HoldTime : packoffset(c1.y);
+ float Speed : packoffset(c1.z);
+ float Seed : packoffset(c1.w);
+ float TimeSeconds : packoffset(c2.x);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  float x=uv0.x/max(uv0.z,1.0e-7);
  float y=uv0.y/max(uv0.w,1.0e-7);
- float bucket=floor(TimeSeconds*max(Speed,0.0)*4.0);
+ float bucket=floor(TimeSeconds*max(Speed,0.0)/max(HoldTime,0.05));
  float mask=0.0; float tone=0.0;
  [unroll] for(int i=0;i<16;i++) {
   float fi=(float)i;
@@ -28,7 +30,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
   float vertical=1.0-smoothstep(ThicknessPixels*0.5,ThicknessPixels*0.5+1.0,abs(y-yy));
   float horizontal=step(start,x)*step(x,start+len);
   float m=vertical*horizontal*active;
-  if(m>mask){mask=m;tone=step(0.5,ASE_Hash(float2(fi+101.0,bucket),Seed+17.0));}
+  if(m>mask){mask=m;tone=step(1.0-saturate(WhiteBias),ASE_Hash(float2(fi+101.0,bucket),Seed+17.0));}
  }
  float4 src=InputTexture.Sample(InputSampler,uv0.xy);
  float value=lerp(0.0,1.0,tone)*Contrast+(1.0-Contrast)*0.5;

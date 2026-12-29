@@ -26,7 +26,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float xpix=uv0.x/max(uv0.z,1.0e-7);
  float ypix=uv0.y/max(uv0.w,1.0e-7);
  float damage=0.0;
- [unroll] for(int i=0;i<12;i++) {
+ [unroll] for(int i=0;i<8;i++) {
   float fi=(float)i;
   float r=ASE_Hash(float2(fi,scratchFrame),Seed+13.0);
   float xx=r*(1.0/max(uv0.z,1.0e-7));
@@ -35,7 +35,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
   float line=1.0-smoothstep(width,width+0.8,abs(xpix-(xx+wobble)));
   damage=max(damage,line*step(r,ScratchDensity));
  }
- [unroll] for(int k=0;k<12;k++) {
+ [unroll] for(int k=0;k<8;k++) {
   float fk=(float)k;
   float dx=ASE_Hash(float2(fk+33.0,dustFrame),Seed+31.0);
   float dy=ASE_Hash(float2(fk+57.0,dustFrame),Seed+37.0);

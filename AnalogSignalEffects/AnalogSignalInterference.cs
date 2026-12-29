@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Analog Signal Interference", [VideoEffectCategories.Filtering], [])]
+[VideoEffect("Analog Signal Interference", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class AnalogSignalInterference : VideoEffectBase
 {
     public override string Label => "Analog Signal Interference";

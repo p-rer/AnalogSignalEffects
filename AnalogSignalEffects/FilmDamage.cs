@@ -49,7 +49,7 @@ public sealed class FilmDamage : VideoEffectBase
         new SignalEffectProcessor(devices, new FilmDamageShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(ScratchDensity), V(DustDensity), V(ScratchContrast), V(FrameJitter), V(ExposureFlicker), V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(ScratchDensity) / 100f, V(DustDensity) / 100f, V(ScratchContrast) / 100f, V(FrameJitter), V(ExposureFlicker) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [ScratchDensity, DustDensity, ScratchContrast, FrameJitter, ExposureFlicker, Speed, Seed];

@@ -12,6 +12,7 @@ cbuffer constants : register(b0) {
  float TimeSeconds : packoffset(c1.w);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
+ if (Displacement <= 0.0 && LumaNoise <= 0.0 && ChromaNoise <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds*max(Speed,0.0);
  float line=floor(uv0.y/max(uv0.w,1.0e-7));
  float bandCenter=saturate(BandPosition+0.035*sin(t*0.73));

@@ -142,11 +142,7 @@ public sealed class SignalGhosting : VideoEffectBase
             {
                 var x = MathF.Max(MathF.Abs(constants.Echo1X), MathF.Abs(constants.Echo2X));
                 var y = MathF.Max(MathF.Abs(constants.Echo1Y), MathF.Abs(constants.Echo2Y));
-                inputRects[0] = new RawRect(
-                    outputRect.Left - (int)MathF.Ceiling(x),
-                    outputRect.Top - (int)MathF.Ceiling(y),
-                    outputRect.Right + (int)MathF.Ceiling(x),
-                    outputRect.Bottom + (int)MathF.Ceiling(y));
+                inputRects[0] = SignalRect.Expand(outputRect, x, y);
             }
 
             protected override void UpdateConstants() => drawInformation?.SetPixelShaderConstantBuffer(constants);

@@ -54,7 +54,7 @@ public sealed class FilmDamage : VideoEffectBase
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
 
     public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
-        new SignalEffectProcessor(devices, new FilmDamageShader(devices), (frame, duration, fps) =>
+        new SignalEffectProcessor(new FilmDamageShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
             return [V(ScratchDensity) / 100f, V(DustDensity) / 100f, V(ScratchContrast) / 100f, V(FrameJitter), V(ScratchWidth), V(DustSize), V(ExposureFlicker) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];

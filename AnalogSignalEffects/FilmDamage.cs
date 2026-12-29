@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Film Damage", [VideoEffectCategories.Filtering], [])]
+[VideoEffect("Film Damage", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class FilmDamage : VideoEffectBase
 {
     public override string Label => "Film Damage";

@@ -5,24 +5,20 @@ using YukkuriMovieMaker.Player.Video;
 namespace AnalogSignalEffects;
 
 /// <summary>
-/// 共通のDirect2Dカスタムシェーダー実装を、各エフェクトから利用する薄いアダプターです。
+/// 各エフェクト固有のEffectImplをDirect2Dカスタムシェーダーとして生成し、
+/// 共通の定数バッファ設定インターフェースを提供します。
 /// </summary>
-internal abstract class SignalShaderBase : ISignalShader
+internal abstract class SignalShaderBase<T> : D2D1CustomShaderEffectBase, ISignalShader
+    where T : D2D1CustomShaderEffectImplBase<T>, new()
 {
-    private readonly D2D1CustomShaderEffectBase effect;
-
-    protected SignalShaderBase(D2D1CustomShaderEffectBase effect)
+    protected SignalShaderBase(IGraphicsDevicesAndContext devices)
+        : base(Create<T>(devices))
     {
-        this.effect = effect ?? throw new ArgumentNullException(nameof(effect));
     }
-
-    public bool IsEnabled => effect.IsEnabled;
-
-    public ID2D1Image Output => effect.Output;
 
     public void SetInput(ID2D1Image? input)
     {
-        effect.SetInput(0, input, true);
+        base.SetInput(0, input, true);
     }
 
     public void SetConstants(float[] values)
@@ -31,12 +27,7 @@ internal abstract class SignalShaderBase : ISignalShader
 
         for (var index = 0; index < values.Length; index++)
         {
-            effect.SetValue(index, values[index]);
+            SetValue(index, values[index]);
         }
-    }
-
-    public void Dispose()
-    {
-        effect.Dispose();
     }
 }

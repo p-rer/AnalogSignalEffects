@@ -24,7 +24,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  [unroll] for(int i=0;i<12;i++) {
   float fi=(float)i;
   float r=ASE_Hash(float2(fi,frame),Seed+13.0);
-  float xx=r*xpix*0.0+r*(1.0/max(uv0.z,1.0e-7));
+  float xx=r*(1.0/max(uv0.z,1.0e-7));
   float width=0.35+ASE_Hash(float2(fi+9.0,frame),Seed+21.0)*1.4;
   float wobble=(ASE_Noise1(ypix*0.015+fi,Seed+fi)-0.5)*0.8;
   float line=1.0-smoothstep(width,width+0.8,abs(xpix-(xx+wobble)));

@@ -60,7 +60,7 @@ internal sealed class ColorBurstFailureShader : SignalShaderBase<ColorBurstFailu
     public ColorBurstFailureShader(IGraphicsDevicesAndContext devices) : base(devices) { }
 
     [CustomEffect(1)]
-    private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
+    public sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
     {
         private Constants constants;
 

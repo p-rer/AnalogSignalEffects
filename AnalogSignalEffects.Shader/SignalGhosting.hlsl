@@ -23,8 +23,10 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
 
     float4 echo1 = InputTexture.Sample(InputSampler, uv0.xy - offset1);
     float4 echo2 = InputTexture.Sample(InputSampler, uv0.xy - offset2);
-    float3 straight1 = echo1.a > 1.0e-5 ? echo1.rgb / echo1.a : 0.0;
-    float3 straight2 = echo2.a > 1.0e-5 ? echo2.rgb / echo2.a : 0.0;
+    float3 straight1 = echo1.rgb / max(echo1.a, 1.0e-5);
+    float3 straight2 = echo2.rgb / max(echo2.a, 1.0e-5);
+    straight1 *= step(1.0e-5, echo1.a);
+    straight2 *= step(1.0e-5, echo2.a);
     float3 rotated1 = ASE_RotateChroma(straight1, Echo1Phase, 1.0);
     float3 rotated2 = ASE_RotateChroma(straight2, Echo2Phase, 1.0);
 

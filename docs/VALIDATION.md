@@ -45,7 +45,7 @@
 ## 6. 自動検証環境
 
 - `scripts/build-shaders.ps1` はWindows SDKのFXCを検出し、10個のHLSLをPixel Shader Model 4.1で個別にコンパイルする。
-- `.github/workflows/shader-validation.yml` はWindows runner上で上記スクリプトを実行し、生成されたCSOをArtifactとして保存する。
+- `.github/workflows/shader-validation.yml` はUbuntu runner上でC# / HLSLのソース整合性を検査し、Windows runner上でFXCコンパイル、最新YMM4 Liteアーカイブの取得、ソリューション全体のビルド、`.ymme`パッケージ生成まで行う。生成物はArtifactとして保存する。
 - C#定数バッファのプロパティID、HLSLのpackoffset順、構造体サイズの16-byte整列はソース上で照合した。ただし、これはコンパイラによる検証の代替ではない。
 
 ## 7. 2026-12-29のCI実行記録

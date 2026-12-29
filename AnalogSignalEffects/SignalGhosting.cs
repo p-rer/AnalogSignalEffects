@@ -1,7 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using System.IO;
 using System.Runtime.InteropServices;
-using System.Windows;
 using Vortice;
 using Vortice.Direct2D1;
 using YukkuriMovieMaker.Commons;
@@ -111,17 +109,7 @@ public sealed class SignalGhosting : VideoEffectBase
         {
             private Constants constants;
 
-            public EffectImpl() : base(LoadShader()) { }
-
-            private static byte[] LoadShader()
-            {
-                var uri = new Uri("pack://application:,,,/AnalogSignalEffects;component/Resources/Shader/SignalGhosting.cso", UriKind.Absolute);
-                var resource = Application.GetResourceStream(uri) ?? throw new FileNotFoundException("SignalGhosting shader not found.");
-                using var stream = resource.Stream;
-                using var memory = new MemoryStream();
-                stream.CopyTo(memory);
-                return memory.ToArray();
-            }
+            public EffectImpl() : base(SignalShaderResources.Load("SignalGhosting")) { }
 
             [CustomEffectProperty(PropertyType.Float, 0)] public float Echo1X { get => constants.Echo1X; set { constants.Echo1X = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 1)] public float Echo1Y { get => constants.Echo1Y; set { constants.Echo1Y = value; UpdateConstants(); } }

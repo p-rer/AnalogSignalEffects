@@ -32,14 +32,14 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
         return InputTexture.Sample(InputSampler, uv0.xy);
 
     float2 uv = uv0.xy;
-    float line = floor(uv.y / max(uv0.w, 1.0e-7));
-    uint lineId = (uint)max(line, 0.0);
-    float wave = sin(TimeSeconds * 2.1 + line * 0.071) * 0.35
-               + sin(TimeSeconds * 0.63 + line * 0.013) * 0.65;
+    float lineIndex = floor(uv.y / max(uv0.w, 1.0e-7));
+    uint lineId = (uint)max(lineIndex, 0.0);
+    float wave = sin(TimeSeconds * 2.1 + lineIndex * 0.071) * 0.35
+               + sin(TimeSeconds * 0.63 + lineIndex * 0.013) * 0.65;
     float lineNoise = (Random01(lineId ^ 0x91e10da5u) - 0.5) * 2.0;
     float horizontal = HorizontalInstability * (wave + lineNoise * 0.18);
 
-    uint groupId = (uint)floor(line / 7.0);
+    uint groupId = (uint)floor(lineIndex / 7.0);
     float eventValue = Random01(groupId ^ (uint)(TimeSeconds * 12.0) ^ 0x6d2b79f5u);
     float tearStart = Random01(groupId ^ 0xa511e9b3u) * 0.72;
     float tearWidth = 0.06 + Random01(groupId ^ 0x63d83595u) * 0.25;

@@ -25,6 +25,15 @@
   <ItemGroup>
     <FxCompile Include="SignalGhosting.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
     <FxCompile Include="SyncLoss.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+    <FxCompile Include="TrackingError.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+    <FxCompile Include="CrossColor.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+    <FxCompile Include="ColorBurstFailure.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+    <FxCompile Include="TapeDropout.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+    <FxCompile Include="HeadSwitchingNoise.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+    <FxCompile Include="FilmDamage.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+    <FxCompile Include="ColorPhaseDistortion.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+    <FxCompile Include="AnalogSignalInterference.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
   </ItemGroup>
+  <ItemGroup><None Include="AnalogSignalCommon.hlsli" /></ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

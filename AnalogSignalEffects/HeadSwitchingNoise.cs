@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Head Switching Noise", [VideoEffectCategories.Filtering], [])]
+[VideoEffect("Head Switching Noise", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class HeadSwitchingNoise : VideoEffectBase
 {
     public override string Label => "Head Switching Noise";

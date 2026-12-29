@@ -49,7 +49,7 @@ public sealed class AnalogSignalInterference : VideoEffectBase
         new SignalEffectProcessor(devices, new AnalogSignalInterferenceShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(item.Strength), V(item.Frequency), V(item.VerticalDrift), V(item.Bandwidth), V(item.ChromaInterference), V(item.Speed), V(item.Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(Strength), V(Frequency), V(VerticalDrift), V(Bandwidth), V(ChromaInterference), V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [Strength, Frequency, VerticalDrift, Bandwidth, ChromaInterference, Speed, Seed];
@@ -80,6 +80,9 @@ internal sealed class AnalogSignalInterferenceShader : SignalShaderBase
             public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 6)]
             public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
+
+        [CustomEffectProperty(PropertyType.Float, 7)]
+        public float TimeSeconds { get => constants.TimeSeconds; set { constants.TimeSeconds = value; UpdateConstants(); } }
 
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
         {

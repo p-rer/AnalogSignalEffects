@@ -27,11 +27,6 @@
     <ConfigurationType>Application</ConfigurationType><UseDebugLibraries>false</UseDebugLibraries><PlatformToolset>v145</PlatformToolset><WholeProgramOptimization>true</WholeProgramOptimization><CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-  <ItemDefinitionGroup>
-    <FxCompile>
-      <ObjectFileOutput>$(ProjectDir)..\$(Configuration)\%(Filename).cso</ObjectFileOutput>
-    </FxCompile>
-  </ItemDefinitionGroup>
   <Target Name="CreateShaderOutputDirectory" BeforeTargets="PrepareForBuild">
     <MakeDir Directories="$(ProjectDir)..\$(Configuration)" />
   </Target>
@@ -61,16 +56,16 @@
     <FxCompile><ShaderModel>4.1</ShaderModel></FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <FxCompile Include="SignalGhosting.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
-    <FxCompile Include="SyncLoss.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
-    <FxCompile Include="TrackingError.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
-    <FxCompile Include="CrossColor.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
-    <FxCompile Include="ColorBurstFailure.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
-    <FxCompile Include="TapeDropout.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
-    <FxCompile Include="HeadSwitchingNoise.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
-    <FxCompile Include="FilmDamage.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
-    <FxCompile Include="ColorPhaseDistortion.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
-    <FxCompile Include="AnalogSignalInterference.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+    <FxCompile Include="SignalGhosting.hlsl"><ShaderType>Pixel</ShaderType><ObjectFileOutput>$(ProjectDir)..\$(Configuration)\SignalGhosting.cso</ObjectFileOutput></FxCompile>
+    <FxCompile Include="SyncLoss.hlsl"><ShaderType>Pixel</ShaderType><ObjectFileOutput>$(ProjectDir)..\$(Configuration)\SyncLoss.cso</ObjectFileOutput></FxCompile>
+    <FxCompile Include="TrackingError.hlsl"><ShaderType>Pixel</ShaderType><ObjectFileOutput>$(ProjectDir)..\$(Configuration)\TrackingError.cso</ObjectFileOutput></FxCompile>
+    <FxCompile Include="CrossColor.hlsl"><ShaderType>Pixel</ShaderType><ObjectFileOutput>$(ProjectDir)..\$(Configuration)\CrossColor.cso</ObjectFileOutput></FxCompile>
+    <FxCompile Include="ColorBurstFailure.hlsl"><ShaderType>Pixel</ShaderType><ObjectFileOutput>$(ProjectDir)..\$(Configuration)\ColorBurstFailure.cso</ObjectFileOutput></FxCompile>
+    <FxCompile Include="TapeDropout.hlsl"><ShaderType>Pixel</ShaderType><ObjectFileOutput>$(ProjectDir)..\$(Configuration)\TapeDropout.cso</ObjectFileOutput></FxCompile>
+    <FxCompile Include="HeadSwitchingNoise.hlsl"><ShaderType>Pixel</ShaderType><ObjectFileOutput>$(ProjectDir)..\$(Configuration)\HeadSwitchingNoise.cso</ObjectFileOutput></FxCompile>
+    <FxCompile Include="FilmDamage.hlsl"><ShaderType>Pixel</ShaderType><ObjectFileOutput>$(ProjectDir)..\$(Configuration)\FilmDamage.cso</ObjectFileOutput></FxCompile>
+    <FxCompile Include="ColorPhaseDistortion.hlsl"><ShaderType>Pixel</ShaderType><ObjectFileOutput>$(ProjectDir)..\$(Configuration)\ColorPhaseDistortion.cso</ObjectFileOutput></FxCompile>
+    <FxCompile Include="AnalogSignalInterference.hlsl"><ShaderType>Pixel</ShaderType><ObjectFileOutput>$(ProjectDir)..\$(Configuration)\AnalogSignalInterference.cso</ObjectFileOutput></FxCompile>
   </ItemGroup>
   <ItemGroup><None Include="AnalogSignalCommon.hlsli" /></ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

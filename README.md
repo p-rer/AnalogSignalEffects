@@ -35,9 +35,27 @@ YukkuriMovieMaker 4（YMM4）向けの、アナログ映像信号・記録媒体
 
 BlurEffectsBoxの構成を参照し、YMM4 Generatorサブモジュール、.NET Windowsターゲット、Direct2Dカスタムシェーダー、HLSLビルドプロジェクトを採用しています。YMM4本体のDLL参照パスはローカル環境に依存するため、`Directory.Build.props` で設定します。
 
+## ビルド
+
+必要な環境はWindows、.NET 10 SDK、Visual StudioのC++デスクトップ開発機能、Windows SDK、およびYMM4本体です。YMM4のDLL参照先は `Directory.Build.props` の `YMM4DirPath` で指定します。
+
+HLSLのみを単独で検証する場合:
+
+```powershell
+pwsh ./scripts/build-shaders.ps1 -Configuration Release
+```
+
+プラグイン全体をビルドする場合:
+
+```powershell
+msbuild ./AnalogSignalEffects.sln /p:Configuration=Release /p:Platform=x64 /p:YMM4DirPath="C:\path\to\YMM4\"
+```
+
+シェーダー単体のビルドスクリプトは `.cso` を `Release` または `Debug` ディレクトリへ出力します。プラグイン全体のビルドはシェーダープロジェクトを先に処理し、生成された `.cso` をアセンブリのWPFリソースへ埋め込みます。
+
 ## 使用方法
 
-リリース版の `.ymme` を実行し、YMM4を再起動した後、映像エフェクト一覧から追加します。配布パッケージが公開されるまでは利用できません。
+リリース版の `.ymme` を実行し、YMM4を再起動した後、映像エフェクト一覧から追加します。現在は開発中であり、配布用 `.ymme` はまだ作成していません。
 
 ## 既知の制約
 

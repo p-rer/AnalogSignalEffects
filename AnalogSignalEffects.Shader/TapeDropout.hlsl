@@ -17,9 +17,10 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float y=uv0.y/max(uv0.w,1.0e-7);
  float bucket=floor(TimeSeconds*max(Speed,0.0)/max(HoldTime,0.05));
  float mask=0.0; float tone=0.0;
- [unroll] for(int i=0;i<16;i++) {
+ int eventCount=clamp((int)round(Count),0,16);
+ [loop] for(int i=0;i<eventCount;i++) {
   float fi=(float)i;
-  float active=step(fi+0.5,Count);
+  float active=1.0;
   float r1=ASE_Hash(float2(fi,bucket),Seed);
   float r2=ASE_Hash(float2(fi+31.0,bucket),Seed+5.0);
   float r3=ASE_Hash(float2(fi+67.0,bucket),Seed+11.0);

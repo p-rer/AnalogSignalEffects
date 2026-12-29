@@ -12,6 +12,7 @@ cbuffer constants : register(b0) {
  float TimeSeconds : packoffset(c1.w);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
+ if (ChromaGain <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds*max(Speed,0.0);
  float line=floor(uv0.y/max(uv0.w,1.0e-7));
  float lineNoise=(ASE_Noise1(line*0.31+floor(t*3.0),Seed)-0.5)*2.0;

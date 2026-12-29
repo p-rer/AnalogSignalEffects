@@ -27,6 +27,10 @@ public sealed class ColorBurstFailure : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 150)]
     public Animation ChromaGain { get; set; } = new(90, 0, 150);
 
+    [Display(Name = "色信号の振幅不安定", Description = "色同期振幅の揺れに伴う彩度の変動幅です。")]
+    [AnimationSlider("F0", "%", 0, 100)]
+    public Animation AmplitudeInstability { get; set; } = new(20, 0, 100);
+
     [Display(Name = "色同期の欠落", Description = "一部の走査線で色同期が失われる頻度です。")]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation BurstDropout { get; set; } = new(12, 0, 100);
@@ -45,10 +49,10 @@ public sealed class ColorBurstFailure : VideoEffectBase
         new SignalEffectProcessor(devices, new ColorBurstFailureShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(PhaseOffset), V(PhaseWobble), V(ChromaGain) / 100f, V(BurstDropout) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(PhaseOffset), V(PhaseWobble), V(ChromaGain) / 100f, V(BurstDropout) / 100f, V(AmplitudeInstability) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
-    protected override IEnumerable<IAnimatable> GetAnimatables() => [PhaseOffset, PhaseWobble, ChromaGain, BurstDropout, Speed, Seed];
+    protected override IEnumerable<IAnimatable> GetAnimatables() => [PhaseOffset, PhaseWobble, ChromaGain, AmplitudeInstability, BurstDropout, Speed, Seed];
 }
 
 internal sealed class ColorBurstFailureShader : SignalShaderBase
@@ -71,11 +75,13 @@ internal sealed class ColorBurstFailureShader : SignalShaderBase
             [CustomEffectProperty(PropertyType.Float, 3)]
             public float BurstDropout { get => constants.BurstDropout; set { constants.BurstDropout = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 4)]
-            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            public float AmplitudeInstability { get => constants.AmplitudeInstability; set { constants.AmplitudeInstability = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 5)]
+            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 6)]
             public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
 
-        [CustomEffectProperty(PropertyType.Float, 6)]
+        [CustomEffectProperty(PropertyType.Float, 7)]
         public float TimeSeconds { get => constants.TimeSeconds; set { constants.TimeSeconds = value; UpdateConstants(); } }
 
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
@@ -97,6 +103,7 @@ internal sealed class ColorBurstFailureShader : SignalShaderBase
                 public float PhaseWobble;
                 public float ChromaGain;
                 public float BurstDropout;
+                public float AmplitudeInstability;
                 public float Speed;
                 public float Seed;
             public float TimeSeconds;

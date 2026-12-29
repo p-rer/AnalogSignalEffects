@@ -21,17 +21,21 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
     float2 offset1 = float2(Echo1X, Echo1Y) * pixelSize;
     float2 offset2 = float2(Echo2X, Echo2Y) * pixelSize;
 
-    float4 echo1 = InputTexture.Sample(InputSampler, uv0.xy - offset1);
-    float4 echo2 = InputTexture.Sample(InputSampler, uv0.xy - offset2);
+    float gain1 = clamp(Echo1Gain, 0.0, 0.75);
+    float gain2 = clamp(Echo2Gain, 0.0, 0.75);
+    float4 echo1 = 0.0;
+    float4 echo2 = 0.0;
+    if (gain1 > 0.0)
+        echo1 = InputTexture.Sample(InputSampler, uv0.xy - offset1);
+    if (gain2 > 0.0)
+        echo2 = InputTexture.Sample(InputSampler, uv0.xy - offset2);
+
     float3 straight1 = echo1.rgb / max(echo1.a, 1.0e-5);
     float3 straight2 = echo2.rgb / max(echo2.a, 1.0e-5);
     straight1 *= step(1.0e-5, echo1.a);
     straight2 *= step(1.0e-5, echo2.a);
     float3 rotated1 = ASE_RotateChroma(straight1, Echo1Phase, 1.0);
     float3 rotated2 = ASE_RotateChroma(straight2, Echo2Phase, 1.0);
-
-    float gain1 = clamp(Echo1Gain, 0.0, 0.75);
-    float gain2 = clamp(Echo2Gain, 0.0, 0.75);
     float outputAlpha = saturate(source.a + echo1.a * gain1 + echo2.a * gain2);
     float3 outputRgb = source.rgb
         + rotated1 * echo1.a * gain1

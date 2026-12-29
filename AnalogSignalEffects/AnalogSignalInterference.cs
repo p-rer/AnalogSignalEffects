@@ -55,9 +55,9 @@ public sealed class AnalogSignalInterference : VideoEffectBase
     protected override IEnumerable<IAnimatable> GetAnimatables() => [Strength, Frequency, VerticalDrift, Bandwidth, ChromaInterference, Speed, Seed];
 }
 
-internal sealed class AnalogSignalInterferenceShader : SignalShaderBase
+internal sealed class AnalogSignalInterferenceShader : SignalShaderBase<AnalogSignalInterferenceShader.EffectImpl>
 {
-    public AnalogSignalInterferenceShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+    public AnalogSignalInterferenceShader(IGraphicsDevicesAndContext devices) : base(devices) { }
 
     [CustomEffect(1)]
     private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>

@@ -24,6 +24,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <FxCompile Include="SignalGhosting.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
+    <FxCompile Include="SyncLoss.hlsl"><ShaderType>Pixel</ShaderType></FxCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

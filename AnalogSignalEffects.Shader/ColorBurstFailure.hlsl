@@ -18,7 +18,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float phase=PhaseOffset*0.0174532925+PhaseWobble*0.0174532925*(0.65*sin(t*2.0)+0.35*lineNoise);
  float dropout=step(1.0-BurstDropout,ASE_Hash(float2(line,floor(t*5.0)),Seed+3.0));
  float amplitude=1.0+AmplitudeInstability*lineNoise*0.65;
- float gain=ChromaGain*saturate(amplitude)*(1.0-dropout);
+ float gain=ChromaGain*clamp(amplitude,0.0,2.0)*(1.0-dropout);
  float4 src=ASE_Unpremultiply(InputTexture.Sample(InputSampler,uv0.xy));
  return ASE_Premultiply(ASE_RotateChroma(src.rgb,phase,gain),src.a);
 }

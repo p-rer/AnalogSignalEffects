@@ -34,6 +34,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
   if(m>mask){mask=m;tone=step(1.0-saturate(WhiteBias),ASE_Hash(float2(fi+101.0,bucket),Seed+17.0));}
  }
  float4 src=InputTexture.Sample(InputSampler,uv0.xy);
+ if (Count <= 0.0) return src;
  float value=lerp(0.0,1.0,tone)*Contrast+(1.0-Contrast)*0.5;
  float3 replacement=value.xxx;
  return float4(lerp(src.rgb,replacement*src.a,mask),src.a);

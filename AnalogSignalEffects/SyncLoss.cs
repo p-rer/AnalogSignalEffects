@@ -79,9 +79,9 @@ public sealed class SyncLoss : VideoEffectBase
     {
         public SyncLossShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
         public void SetInput(ID2D1Image? input) => base.SetInput(0, input, true);
-        public void SetConstants(float horizontal, float vertical, float tear, float time)
+        public void SetConstants(float horizontal, float vertical, float tear, float time, float verticalInstability)
         {
-            SetValue(0, horizontal); SetValue(1, vertical); SetValue(2, tear); SetValue(3, time);
+            SetValue(0, horizontal); SetValue(1, vertical); SetValue(2, tear); SetValue(3, time); SetValue(4, verticalInstability);
         }
 
         [CustomEffect(1)]
@@ -115,7 +115,7 @@ public sealed class SyncLoss : VideoEffectBase
             public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
             {
                 var x = (int)MathF.Ceiling(MathF.Abs(constants.HorizontalInstability) + MathF.Abs(constants.TearStrength));
-                var y = (int)MathF.Ceiling(MathF.Abs(constants.VerticalHold));
+                var y = (int)MathF.Ceiling(MathF.Abs(constants.VerticalHold) + MathF.Abs(constants.VerticalInstability));
                 inputRects[0] = new RawRect(outputRect.Left - x, outputRect.Top - y, outputRect.Right + x, outputRect.Bottom + y);
             }
 
@@ -124,7 +124,7 @@ public sealed class SyncLoss : VideoEffectBase
             [StructLayout(LayoutKind.Sequential)]
             private struct Constants
             {
-                public float HorizontalInstability, VerticalHold, TearStrength, TimeSeconds, VerticalInstability, Padding0, Padding1;
+                public float HorizontalInstability, VerticalHold, TearStrength, TimeSeconds, VerticalInstability, Padding0, Padding1, Padding2;
             }
         }
     }

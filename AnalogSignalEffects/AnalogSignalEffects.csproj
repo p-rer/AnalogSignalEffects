@@ -17,7 +17,7 @@
     <Reference Include="YukkuriMovieMaker.Plugin"><HintPath>$(YMM4DirPath)YukkuriMovieMaker.Plugin.dll</HintPath><Private>False</Private></Reference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\YukkuriMovieMaker.Generator\YukkuriMovieMaker.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\YukkuriMovieMaker.Generator\YukkuriMovieMaker.Generator\YukkuriMovieMaker.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <AdditionalFiles Include="**/*.csv" />
     <Resource Include="..\$(Configuration)\SignalGhosting.cso" Link="Resources\Shader\SignalGhosting.cso" />
     <Resource Include="..\$(Configuration)\SyncLoss.cso" Link="Resources\Shader\SyncLoss.cso" />

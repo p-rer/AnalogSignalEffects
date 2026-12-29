@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Tracking Error", [VideoEffectCategories.Filtering], [])]
+[VideoEffect("Tracking Error", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class TrackingError : VideoEffectBase
 {
     public override string Label => "Tracking Error";

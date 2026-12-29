@@ -50,8 +50,8 @@
 
 ## 7. 2026-12-29のCI実行記録
 
-- Workflow run #14 と #20 は `failure` で終了した。両方ともrunner IDが0、runner名が空、stepsが空であり、実行ステップ開始前に終了している。
-- run #25 は `source-check` が `failure`、`compile-shaders` が `skipped` となった。ジョブステップとログを取得できず、Python検査が実行されたかどうかも確定できない。
+- Workflow run #14、#20、#58 は `failure` で終了した。両方ともrunner IDが0、runner名が空、stepsが空であり、実行ステップ開始前に終了している。
+- run #25 と #58 は `source-check` が `failure`、`compile-shaders` が `skipped` となった。ジョブステップとログを取得できず、Python検査が実行されたかどうかも確定できない。
 - いずれもFXCによるコンパイルが開始された証拠はない。
 - したがって、これらをソース検査やHLSLコンパイルの失敗と断定しない。CIの実行結果は未確定として扱い、コンパイル結果は未確認のままとする。
 

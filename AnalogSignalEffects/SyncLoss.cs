@@ -104,7 +104,7 @@ public sealed class SyncLoss : VideoEffectBase
 
             public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
             {
-                var x = MathF.Abs(constants.HorizontalInstability) + MathF.Abs(constants.TearStrength);
+                var x = MathF.Abs(constants.HorizontalInstability) * 1.2f + MathF.Abs(constants.TearStrength);
                 var y = MathF.Abs(constants.VerticalHold) + MathF.Abs(constants.VerticalInstability) + MathF.Abs(constants.RecoveryWobble);
                 inputRects[0] = SignalRect.Expand(outputRect, x, y);
             }

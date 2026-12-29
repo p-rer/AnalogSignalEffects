@@ -92,6 +92,7 @@ public sealed class SignalGhosting : VideoEffectBase
 
             public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
             {
+                base.MapOutputRectToInputRects(outputRect, inputRects);
                 var x = MathF.Max(MathF.Abs(constants.Echo1X), MathF.Abs(constants.Echo2X));
                 var y = MathF.Max(MathF.Abs(constants.Echo1Y), MathF.Abs(constants.Echo2Y));
                 inputRects[0] = SignalRect.Expand(outputRect, x, y);

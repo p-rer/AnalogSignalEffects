@@ -19,11 +19,11 @@ public sealed class SyncLoss : VideoEffectBase
 
     [Display(Name = "水平同期の乱れ", Description = "走査線ごとの横方向の位置ずれです。")]
     [AnimationSlider("F1", "px", 0, 40)]
-    public Animation HorizontalInstability { get; set; } = new(4, 0, 500);
+    public Animation HorizontalInstability { get; set; } = new(4, 0, 40);
 
     [Display(Name = "垂直位置のずれ", Description = "垂直同期の不安定さによる画面全体の上下移動です。")]
     [AnimationSlider("F1", "px", -30, 30)]
-    public Animation VerticalHold { get; set; } = new(0, -500, 500);
+    public Animation VerticalHold { get; set; } = new(0, -30, 30);
 
     [Display(Name = "垂直同期の揺れ", Description = "垂直同期が不安定になったときの上下方向の揺れ幅です。")]
     [AnimationSlider("F1", "px", 0, 30)]
@@ -35,11 +35,11 @@ public sealed class SyncLoss : VideoEffectBase
 
     [Display(Name = "部分的な同期崩れ", Description = "一部の走査区間に生じる不連続な横ずれです。")]
     [AnimationSlider("F1", "px", 0, 100)]
-    public Animation TearStrength { get; set; } = new(12, 0, 1000);
+    public Animation TearStrength { get; set; } = new(12, 0, 100);
 
     [Display(Name = "乱れの速度", Description = "同期位置の変動速度です。")]
     [AnimationSlider("F2", "x", 0, 4)]
-    public Animation Speed { get; set; } = new(1, 0, 20);
+    public Animation Speed { get; set; } = new(1, 0, 4);
 
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
     public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) => new Processor(devices, this);

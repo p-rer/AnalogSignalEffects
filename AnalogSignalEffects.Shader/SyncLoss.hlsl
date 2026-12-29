@@ -7,6 +7,7 @@ cbuffer constants : register(b0)
     float VerticalHold : packoffset(c0.y);
     float TearStrength : packoffset(c0.z);
     float TimeSeconds : packoffset(c0.w);
+    float VerticalInstability : packoffset(c1.x);
 };
 
 uint HashLine(uint value)
@@ -42,6 +43,7 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
     float tear = (eventValue > 0.91 ? TearStrength * (Random01(groupId ^ 0x1b56c4e9u) - 0.5) * 2.0 : 0.0) * inTear;
 
     uv.x += (horizontal + tear) * uv0.z;
-    uv.y += VerticalHold * uv0.w;
+    float verticalJitter = VerticalInstability * (0.65 * sin(TimeSeconds * 1.37) + 0.35 * sin(TimeSeconds * 3.11 + 0.7));
+    uv.y += (VerticalHold + verticalJitter) * uv0.w;
     return InputTexture.Sample(InputSampler, uv);
 }

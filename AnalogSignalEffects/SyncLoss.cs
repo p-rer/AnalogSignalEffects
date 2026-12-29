@@ -74,7 +74,7 @@ public sealed class SyncLoss : VideoEffectBase
     private sealed class SyncLossShader : D2D1CustomShaderEffectBase
     {
         public SyncLossShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
-        public void SetInput(ID2D1Image? input) => SetInput(0, input, true);
+        public void SetInput(ID2D1Image? input) => base.SetInput(0, input, true);
         public void SetConstants(float horizontal, float vertical, float tear, float time)
         {
             SetValue(0, horizontal); SetValue(1, vertical); SetValue(2, tear); SetValue(3, time);

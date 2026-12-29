@@ -9,6 +9,7 @@ namespace AnalogSignalEffects;
 
 internal interface ISignalShader : IDisposable
 {
+    bool IsEnabled { get; }
     ID2D1Image Output { get; }
     void SetInput(ID2D1Image? input);
     void SetConstants(float[] values);
@@ -16,62 +17,61 @@ internal interface ISignalShader : IDisposable
 
 internal sealed class SignalEffectProcessor : IVideoEffectProcessor
 {
-    private readonly ISignalShader shader;
+    private ISignalShader? shader;
     private readonly Func<long, long, double, float[]> evaluate;
+    private ID2D1Image? filteredOutput;
+    private ID2D1Image? input;
 
-    public SignalEffectProcessor(IGraphicsDevicesAndContext devices, ISignalShader shader,
-        Func<long, long, double, float[]> evaluate)
+    public SignalEffectProcessor(ISignalShader shader, Func<long, long, double, float[]> evaluate)
     {
         this.shader = shader;
         this.evaluate = evaluate;
+
+        if (!shader.IsEnabled)
+        {
+            shader.Dispose();
+            this.shader = null;
+            return;
+        }
+
+        filteredOutput = shader.Output;
     }
 
-    public ID2D1Image Output => shader.Output;
-    public void SetInput(ID2D1Image? input) => shader.SetInput(input);
-    public void ClearInput() => shader.SetInput(null);
+    public ID2D1Image Output =>
+        filteredOutput ?? input ?? throw new InvalidOperationException("No input image has been assigned.");
+
+    public void SetInput(ID2D1Image? inputImage)
+    {
+        input = inputImage;
+        shader?.SetInput(inputImage);
+    }
+
+    public void ClearInput()
+    {
+        input = null;
+        shader?.SetInput(null);
+    }
 
     public DrawDescription Update(EffectDescription description)
     {
-        shader.SetConstants(evaluate(
-            description.ItemPosition.Frame,
-            description.ItemDuration.Frame,
-            description.FPS));
+        if (shader is not null)
+        {
+            var frame = description.ItemPosition.Frame;
+            var duration = description.ItemDuration.Frame;
+            shader.SetConstants(evaluate(frame, duration, description.FPS));
+        }
+
         return description.DrawDescription;
     }
 
     public void Dispose()
     {
-        shader.SetInput(null);
-        shader.Output.Dispose();
-        shader.Dispose();
-    }
-}
-
-internal abstract class SignalShaderBase : D2D1CustomShaderEffectBase, ISignalShader
-{
-    private float[]? previousValues;
-
-    protected SignalShaderBase(ID2D1Effect effect) : base(effect) { }
-
-    public void SetInput(ID2D1Image? input) => base.SetInput(0, input, true);
-
-    public void SetConstants(float[] values)
-    {
-        if (previousValues is null || previousValues.Length != values.Length)
-        {
-            previousValues = new float[values.Length];
-            Array.Fill(previousValues, float.NaN);
-        }
-
-        for (var i = 0; i < values.Length; i++)
-        {
-            var value = float.IsFinite(values[i]) ? values[i] : 0f;
-            if (previousValues[i].Equals(value))
-                continue;
-
-            previousValues[i] = value;
-            SetValue(i, value);
-        }
+        shader?.SetInput(null);
+        filteredOutput?.Dispose();
+        shader?.Dispose();
+        shader = null;
+        filteredOutput = null;
+        input = null;
     }
 }
 

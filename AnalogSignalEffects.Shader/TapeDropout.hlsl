@@ -24,9 +24,9 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
   float r2=ASE_Hash(float2(fi+31.0,bucket),Seed+5.0);
   float r3=ASE_Hash(float2(fi+67.0,bucket),Seed+11.0);
   float yy=r1*(1.0/max(uv0.w,1.0e-7));
+  float len=LengthPixels*(0.25+0.75*r3);
   float screenWidth=1.0/max(uv0.z,1.0e-7);
   float start=r2*max(screenWidth-len,1.0);
-  float len=LengthPixels*(0.25+0.75*r3);
   float vertical=1.0-smoothstep(ThicknessPixels*0.5,ThicknessPixels*0.5+1.0,abs(y-yy));
   float horizontal=step(start,x)*step(x,start+len);
   float m=vertical*horizontal*active;

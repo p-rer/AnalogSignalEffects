@@ -1,0 +1,109 @@
+using System.ComponentModel.DataAnnotations;
+using System.Runtime.InteropServices;
+using Vortice;
+using Vortice.Direct2D1;
+using YukkuriMovieMaker.Commons;
+using YukkuriMovieMaker.Controls;
+using YukkuriMovieMaker.Exo;
+using YukkuriMovieMaker.Player.Video;
+using YukkuriMovieMaker.Plugin.Effects;
+
+namespace AnalogSignalEffects;
+
+[VideoEffect("Film Damage", [VideoEffectCategories.Filtering], [])]
+public sealed class FilmDamage : VideoEffectBase
+{
+    public override string Label => "Film Damage";
+
+    [Display(Name = "縦傷の密度", Description = "フィルム上の細長い傷が現れる頻度です。")]
+    [AnimationSlider("F0", "%", 0, 100)]
+    public Animation ScratchDensity { get; set; } = new(24, 0, 100);
+
+    [Display(Name = "埃の密度", Description = "画面内に埃や小さな汚れが現れる頻度です。")]
+    [AnimationSlider("F0", "%", 0, 100)]
+    public Animation DustDensity { get; set; } = new(20, 0, 100);
+
+    [Display(Name = "傷・汚れの濃さ", Description = "傷や埃が映像に与える明暗差です。")]
+    [AnimationSlider("F0", "%", 0, 100)]
+    public Animation ScratchContrast { get; set; } = new(55, 0, 100);
+
+    [Display(Name = "フレームの揺れ", Description = "フィルム送りの不安定さによる画面位置の揺れです。")]
+    [AnimationSlider("F0", "px", 0, 12)]
+    public Animation FrameJitter { get; set; } = new(0.8, 0, 12);
+
+    [Display(Name = "露光の揺らぎ", Description = "フレームごとの明るさ変動です。")]
+    [AnimationSlider("F0", "%", 0, 100)]
+    public Animation ExposureFlicker { get; set; } = new(12, 0, 100);
+
+    [Display(Name = "劣化パターンの速度", Description = "傷・埃・露光変動の切り替わる速度です。")]
+    [AnimationSlider("F1", "x", 0, 5)]
+    public Animation Speed { get; set; } = new(1, 0, 5);
+
+    [Display(Name = "模様の種", Description = "傷や埃の位置を決める値です。")]
+    [AnimationSlider("F0", "", 0, 9999)]
+    public Animation Seed { get; set; } = new(67, 0, 9999);
+
+    public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
+
+    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
+        new SignalEffectProcessor(devices, new FilmDamageShader(devices), (frame, duration, fps) =>
+        {
+            float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
+            return [V(item.ScratchDensity), V(item.DustDensity), V(item.ScratchContrast), V(item.FrameJitter), V(item.ExposureFlicker), V(item.Speed), V(item.Seed), (float)(frame / Math.Max(fps, 1.0))];
+        });
+
+    protected override IEnumerable<IAnimatable> GetAnimatables() => [ScratchDensity, DustDensity, ScratchContrast, FrameJitter, ExposureFlicker, Speed, Seed];
+}
+
+internal sealed class FilmDamageShader : SignalShaderBase
+{
+    public FilmDamageShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+
+    [CustomEffect(1)]
+    private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
+    {
+        private Constants constants;
+
+        public EffectImpl() : base(SignalShaderResources.Load("FilmDamage")) { }
+
+            [CustomEffectProperty(PropertyType.Float, 0)]
+            public float ScratchDensity { get => constants.ScratchDensity; set { constants.ScratchDensity = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 1)]
+            public float DustDensity { get => constants.DustDensity; set { constants.DustDensity = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 2)]
+            public float ScratchContrast { get => constants.ScratchContrast; set { constants.ScratchContrast = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 3)]
+            public float FrameJitter { get => constants.FrameJitter; set { constants.FrameJitter = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 4)]
+            public float ExposureFlicker { get => constants.ExposureFlicker; set { constants.ExposureFlicker = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 5)]
+            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 6)]
+            public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
+
+        public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
+        {
+            base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
+        }
+
+        public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
+        {
+            base.MapOutputRectToInputRects(outputRect, inputRects);
+        }
+
+        protected override void UpdateConstants() => drawInformation?.SetPixelShaderConstantBuffer(constants);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct Constants
+        {
+                public float ScratchDensity;
+                public float DustDensity;
+                public float ScratchContrast;
+                public float FrameJitter;
+                public float ExposureFlicker;
+                public float Speed;
+                public float Seed;
+            public float TimeSeconds;
+        }
+    }
+}

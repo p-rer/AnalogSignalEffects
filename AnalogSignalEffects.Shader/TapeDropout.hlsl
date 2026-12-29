@@ -13,7 +13,7 @@ cbuffer constants : register(b0) {
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  float x=uv0.x/max(uv0.z,1.0e-7);
  float y=uv0.y/max(uv0.w,1.0e-7);
- float bucket=floor(TimeSeconds*max(Speed,0.05)*12.0);
+ float bucket=floor(TimeSeconds*max(Speed,0.0)*4.0);
  float mask=0.0; float tone=0.0;
  [unroll] for(int i=0;i<16;i++) {
   float fi=(float)i;

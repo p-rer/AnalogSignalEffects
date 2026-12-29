@@ -107,8 +107,6 @@ internal sealed class TrackingErrorShader : SignalShaderBase
                 public float Speed;
                 public float Seed;
             public float TimeSeconds;
-            public float Padding0;
-            public float Padding1;
         }
     }
 }

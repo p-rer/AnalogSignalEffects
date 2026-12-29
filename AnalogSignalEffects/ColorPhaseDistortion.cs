@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Color Phase Distortion", [VideoEffectCategories.Filtering], [])]
+[VideoEffect("Color Phase Distortion", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class ColorPhaseDistortion : VideoEffectBase
 {
     public override string Label => "Color Phase Distortion";

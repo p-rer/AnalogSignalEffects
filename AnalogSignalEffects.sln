@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AnalogSignalEffects", "Anal
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AnalogSignalEffects.Shader", "AnalogSignalEffects.Shader\AnalogSignalEffects.Shader.vcxproj", "{8E1E26B4-5DF0-46AF-94AE-4C0E5E97E2A1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YukkuriMovieMaker.Generator", "YukkuriMovieMaker.Generator\YukkuriMovieMaker.Generator.csproj", "{AFA4C164-EE58-4A3D-A1A6-0A52460D3800}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YukkuriMovieMaker.Generator", "YukkuriMovieMaker.Generator\YukkuriMovieMaker.Generator\YukkuriMovieMaker.Generator.csproj", "{AFA4C164-EE58-4A3D-A1A6-0A52460D3800}"
 EndProject
 Global
   GlobalSection(SolutionConfigurationPlatforms) = preSolution

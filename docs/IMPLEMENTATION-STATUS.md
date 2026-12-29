@@ -41,7 +41,7 @@
 ## 未実施の検証
 
 - Windows / Visual Studio / Windows SDKによるC#・HLSLビルド
-- GitHub Actions run #14・#20はrunner割り当て前に終了し、#25はログ未取得のままsource-check失敗・コンパイルskip。いずれもシェーダーコンパイル結果は得られていない
+- GitHub Actions run #14・#20はrunner割り当て前に終了し、#25・#58はログ未取得のままsource-check失敗・コンパイルskip。いずれもシェーダーコンパイル結果は得られていない
 - シェーダーの実際のコンパイルとCSO生成
 - YMM4へのプラグイン登録、UI表示、プレビュー、書き出し
 - 1080p / 1440p / 4Kの画像出力

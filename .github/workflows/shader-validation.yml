@@ -1,4 +1,4 @@
-name: Shader validation
+name: Shader and plugin validation
 
 on:
   push:
@@ -38,4 +38,46 @@ jobs:
         with:
           name: AnalogSignalEffects-shaders
           path: Release/*.cso
+          if-no-files-found: error
+
+  build-plugin:
+    needs: compile-shaders
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Download latest YMM4 development assemblies
+        id: ymm4
+        shell: pwsh
+        run: |
+          $release = Invoke-RestMethod -Uri "https://api.github.com/repos/manju-summoner/YukkuriMovieMaker4/releases/latest" -Headers @{ "User-Agent" = "AnalogSignalEffects-CI" }
+          $asset = $release.assets | Where-Object { $_.name -like "*_Lite.zip" } | Select-Object -First 1
+          if (-not $asset) {
+              $asset = $release.assets | Where-Object { $_.name -like "*.zip" } | Select-Object -First 1
+          }
+          if (-not $asset) { throw "No YMM4 zip asset was found in the latest release." }
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "ymm4.zip"
+          Expand-Archive -Path "ymm4.zip" -DestinationPath "ymm4_extracted" -Force
+          $pluginAssembly = Get-ChildItem -Path "ymm4_extracted" -Recurse -Filter "YukkuriMovieMaker.Plugin.dll" | Select-Object -First 1
+          if (-not $pluginAssembly) { throw "YukkuriMovieMaker.Plugin.dll was not found in the YMM4 archive." }
+          $ymm4Dir = $pluginAssembly.DirectoryName
+          "YMM4_DIR=$ymm4Dir" >> $env:GITHUB_OUTPUT
+      - name: Build plugin and embedded shaders
+        shell: pwsh
+        run: |
+          msbuild ./AnalogSignalEffects.sln /m /p:Configuration=Release /p:Platform=x64 /p:YMM4DirPath="${{ steps.ymm4.outputs.YMM4_DIR }}"
+      - name: Create YMM4 installer package
+        shell: pwsh
+        run: ./scripts/package-plugin.ps1 -Configuration Release
+      - name: Upload plugin installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnalogSignalEffects-ymme
+          path: artifacts/*.ymme
           if-no-files-found: error

@@ -38,7 +38,7 @@ public sealed class CrossColor : VideoEffectBase
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
 
     public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
-        new SignalEffectProcessor(devices, new CrossColorShader(devices), (frame, duration, fps) =>
+        new SignalEffectProcessor(new CrossColorShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
             return [V(Sensitivity) / 100f, V(Hue), V(Saturation) / 100f, V(SpatialScale), V(LinePhase), (float)(frame / Math.Max(fps, 1.0))];

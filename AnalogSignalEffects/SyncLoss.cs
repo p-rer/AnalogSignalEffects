@@ -55,9 +55,6 @@ public sealed class SyncLoss : VideoEffectBase
     private sealed class SyncLossShader : SignalShaderBase
     {
         public SyncLossShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
-        public void SetConstants(float horizontal, float vertical, float tear, float time, float verticalInstability, float recoveryWobble) =>
-            base.SetConstants([horizontal, vertical, tear, time, verticalInstability, recoveryWobble]);
-
         [CustomEffect(1)]
         private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
         {

@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Cross-Color", [VideoEffectCategories.Filtering], [])]
+[VideoEffect("Cross-Color", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class CrossColor : VideoEffectBase
 {
     public override string Label => "Cross-Color";

@@ -6,9 +6,10 @@ cbuffer constants : register(b0) {
  float PhaseWobble : packoffset(c0.y);
  float ChromaGain : packoffset(c0.z);
  float BurstDropout : packoffset(c0.w);
- float Speed : packoffset(c1.x);
- float Seed : packoffset(c1.y);
- float TimeSeconds : packoffset(c1.z);
+ float AmplitudeInstability : packoffset(c1.x);
+ float Speed : packoffset(c1.y);
+ float Seed : packoffset(c1.z);
+ float TimeSeconds : packoffset(c1.w);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  float t=TimeSeconds*max(Speed,0.0);
@@ -16,7 +17,8 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float lineNoise=(ASE_Noise1(line*0.31+floor(t*3.0),Seed)-0.5)*2.0;
  float phase=PhaseOffset*0.0174532925+PhaseWobble*0.0174532925*(0.65*sin(t*2.0)+0.35*lineNoise);
  float dropout=step(1.0-BurstDropout,ASE_Hash(float2(line,floor(t*5.0)),Seed+3.0));
- float gain=ChromaGain*(1.0-dropout);
+ float amplitude=1.0+AmplitudeInstability*lineNoise*0.65;
+ float gain=ChromaGain*saturate(amplitude)*(1.0-dropout);
  float4 src=ASE_Unpremultiply(InputTexture.Sample(InputSampler,uv0.xy));
  return ASE_Premultiply(ASE_RotateChroma(src.rgb,phase,gain),src.a);
 }

@@ -29,6 +29,10 @@ public sealed class SyncLoss : VideoEffectBase
     [AnimationSlider("F1", "px", 0, 30)]
     public Animation VerticalInstability { get; set; } = new(3, 0, 30);
 
+    [Display(Name = "同期復帰時の揺れ", Description = "同期が戻る際に画面位置が減衰しながら揺れる量です。")]
+    [AnimationSlider("F1", "px", 0, 30)]
+    public Animation RecoveryWobble { get; set; } = new(4, 0, 30);
+
     [Display(Name = "部分的な同期崩れ", Description = "一部の走査区間に生じる不連続な横ずれです。")]
     [AnimationSlider("F1", "px", 0, 100)]
     public Animation TearStrength { get; set; } = new(12, 0, 1000);
@@ -39,7 +43,7 @@ public sealed class SyncLoss : VideoEffectBase
 
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
     public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) => new Processor(devices, this);
-    protected override IEnumerable<IAnimatable> GetAnimatables() => [HorizontalInstability, VerticalHold, VerticalInstability, TearStrength, Speed];
+    protected override IEnumerable<IAnimatable> GetAnimatables() => [HorizontalInstability, VerticalHold, VerticalInstability, RecoveryWobble, TearStrength, Speed];
 
     private sealed class Processor : IVideoEffectProcessor
     {
@@ -63,7 +67,7 @@ public sealed class SyncLoss : VideoEffectBase
             var fps = description.FPS;
             float V(Animation a) => (float)a.GetValue(frame, duration, fps);
             shader.SetConstants(V(item.HorizontalInstability), V(item.VerticalHold), V(item.TearStrength),
-                (float)(frame / Math.Max(fps, 1.0) * V(item.Speed)), V(item.VerticalInstability));
+                (float)(frame / Math.Max(fps, 1.0) * V(item.Speed)), V(item.VerticalInstability), V(item.RecoveryWobble));
             return description.DrawDescription;
         }
 
@@ -105,6 +109,7 @@ public sealed class SyncLoss : VideoEffectBase
             [CustomEffectProperty(PropertyType.Float, 2)] public float TearStrength { get => constants.TearStrength; set { constants.TearStrength = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 3)] public float TimeSeconds { get => constants.TimeSeconds; set { constants.TimeSeconds = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 4)] public float VerticalInstability { get => constants.VerticalInstability; set { constants.VerticalInstability = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 5)] public float RecoveryWobble { get => constants.RecoveryWobble; set { constants.RecoveryWobble = value; UpdateConstants(); } }
 
             public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
             {
@@ -124,7 +129,7 @@ public sealed class SyncLoss : VideoEffectBase
             [StructLayout(LayoutKind.Sequential)]
             private struct Constants
             {
-                public float HorizontalInstability, VerticalHold, TearStrength, TimeSeconds, VerticalInstability, Padding0, Padding1, Padding2;
+                public float HorizontalInstability, VerticalHold, TearStrength, TimeSeconds, VerticalInstability, RecoveryWobble, Padding0, Padding1;
             }
         }
     }

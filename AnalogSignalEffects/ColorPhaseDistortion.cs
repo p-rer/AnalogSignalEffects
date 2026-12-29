@@ -100,6 +100,7 @@ internal sealed class ColorPhaseDistortionShader : SignalShaderBase
                 public float Speed;
                 public float Seed;
             public float TimeSeconds;
+            public float Padding0;
         }
     }
 }

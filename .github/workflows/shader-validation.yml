@@ -12,16 +12,24 @@ permissions:
   contents: read
 
 jobs:
-  compile-shaders:
-    runs-on: windows-latest
+  source-check:
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository and submodules
         uses: actions/checkout@v4
         with:
           submodules: recursive
       - name: Validate C# and HLSL source consistency
-        shell: pwsh
-        run: python ./scripts/validate-source.py
+        run: python3 ./scripts/validate-source.py
+
+  compile-shaders:
+    needs: source-check
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - name: Compile all HLSL shaders
         shell: pwsh
         run: ./scripts/build-shaders.ps1 -Configuration Release

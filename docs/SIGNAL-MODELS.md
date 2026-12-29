@@ -144,7 +144,7 @@ Cr  = (R' - Y') / 1.5748
 1. Canadian Conservation Institute, *The Digitization of VHS Videotapes – Technical Bulletin 31*. Tracking errorは水平ノイズ線、head switching noiseは画面下部、time-base errorは波状の画像歪みとして説明される。https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/digitization-vhs-video-tapes.html
 2. Keith Jack, *Video Demystified*. NTSCの色副搬送波、色相と位相、彩度と振幅、Yと変調色信号の合成を確認するための基礎資料。
 3. Texas Instruments, *SLOA040 – NTSC/PAL Video Decoder*. 色バースト、直交復調、低域フィルタによる色信号抽出の実装背景。https://www.ti.com/lit/an/sloa040/sloa040.pdf
-4. University of California, Berkeley, *The NTSC Color Video Signal*. NTSC副搬送波周波数とI/Q帯域、複合信号の周波数構造。https://www2.eecs.berkeley.edu/Pubs/TechRpts/1993/Archive/ERL-93-67.pdf
+4. Ken A. Nishimura, University of California, Berkeley, *Optimum Partitioning of Analog and Digital Circuitry in Mixed-Signal Circuits for Signal Processing*, Chapter 3 “Overview of NTSC System”. ラスター走査とNTSC色信号の基礎。https://www2.eecs.berkeley.edu/Pubs/TechRpts/1993/Archive/ERL-93-67.pdf
 5. BAVC, *Head Switching Noise*. VHS再生時の画面下端の切替ノイズとオーバースキャンとの関係。https://github.com/bavc/avaa/blob/master/_artifacts/head_switching_noise.md
 6. *Reconstruction of degraded image sequences. Application to film restoration*. フィルムの埃・汚れ・擦過傷の空間・時間的特徴。https://www.sciencedirect.com/science/article/pii/S0262885600000913
 7. YMM4 Plugin Samples, HLSL custom effect sample. Direct2D custom shader effectと定数バッファの実装例。https://github.com/manju-summoner/YukkuriMovieMaker4PluginSamples

@@ -1,0 +1,102 @@
+using System.ComponentModel.DataAnnotations;
+using System.Runtime.InteropServices;
+using Vortice;
+using Vortice.Direct2D1;
+using YukkuriMovieMaker.Commons;
+using YukkuriMovieMaker.Controls;
+using YukkuriMovieMaker.Exo;
+using YukkuriMovieMaker.Player.Video;
+using YukkuriMovieMaker.Plugin.Effects;
+
+namespace AnalogSignalEffects;
+
+[VideoEffect("Color Burst Failure", [VideoEffectCategories.Filtering], [])]
+public sealed class ColorBurstFailure : VideoEffectBase
+{
+    public override string Label => "Color Burst Failure";
+
+    [Display(Name = "色相のずれ", Description = "色同期基準の平均的な位相ずれです。")]
+    [AnimationSlider("F0", "°", -180, 180)]
+    public Animation PhaseOffset { get; set; } = new(12, -180, 180);
+
+    [Display(Name = "色相の不安定さ", Description = "色同期位相が時間・走査線ごとに揺れる量です。")]
+    [AnimationSlider("F0", "°", 0, 180)]
+    public Animation PhaseWobble { get; set; } = new(18, 0, 180);
+
+    [Display(Name = "色信号の強さ", Description = "色同期異常による彩度の変化です。0で色が消えます。")]
+    [AnimationSlider("F0", "%", 0, 150)]
+    public Animation ChromaGain { get; set; } = new(90, 0, 150);
+
+    [Display(Name = "色同期の欠落", Description = "一部の走査線で色同期が失われる頻度です。")]
+    [AnimationSlider("F0", "%", 0, 100)]
+    public Animation BurstDropout { get; set; } = new(12, 0, 100);
+
+    [Display(Name = "変化速度", Description = "位相変動と同期欠落パターンの変化速度です。")]
+    [AnimationSlider("F1", "x", 0, 5)]
+    public Animation Speed { get; set; } = new(1, 0, 5);
+
+    [Display(Name = "模様の種", Description = "同期欠落が起きる走査線を決める値です。")]
+    [AnimationSlider("F0", "", 0, 9999)]
+    public Animation Seed { get; set; } = new(29, 0, 9999);
+
+    public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
+
+    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
+        new SignalEffectProcessor(devices, new ColorBurstFailureShader(devices), (frame, duration, fps) =>
+        {
+            float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
+            return [V(item.PhaseOffset), V(item.PhaseWobble), V(item.ChromaGain), V(item.BurstDropout), V(item.Speed), V(item.Seed), (float)(frame / Math.Max(fps, 1.0))];
+        });
+
+    protected override IEnumerable<IAnimatable> GetAnimatables() => [PhaseOffset, PhaseWobble, ChromaGain, BurstDropout, Speed, Seed];
+}
+
+internal sealed class ColorBurstFailureShader : SignalShaderBase
+{
+    public ColorBurstFailureShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+
+    [CustomEffect(1)]
+    private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
+    {
+        private Constants constants;
+
+        public EffectImpl() : base(SignalShaderResources.Load("ColorBurstFailure")) { }
+
+            [CustomEffectProperty(PropertyType.Float, 0)]
+            public float PhaseOffset { get => constants.PhaseOffset; set { constants.PhaseOffset = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 1)]
+            public float PhaseWobble { get => constants.PhaseWobble; set { constants.PhaseWobble = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 2)]
+            public float ChromaGain { get => constants.ChromaGain; set { constants.ChromaGain = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 3)]
+            public float BurstDropout { get => constants.BurstDropout; set { constants.BurstDropout = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 4)]
+            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 5)]
+            public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
+
+        public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
+        {
+            base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
+        }
+
+        public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
+        {
+            base.MapOutputRectToInputRects(outputRect, inputRects);
+        }
+
+        protected override void UpdateConstants() => drawInformation?.SetPixelShaderConstantBuffer(constants);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct Constants
+        {
+                public float PhaseOffset;
+                public float PhaseWobble;
+                public float ChromaGain;
+                public float BurstDropout;
+                public float Speed;
+                public float Seed;
+            public float TimeSeconds;
+        }
+    }
+}

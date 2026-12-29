@@ -1,0 +1,109 @@
+using System.ComponentModel.DataAnnotations;
+using System.Runtime.InteropServices;
+using Vortice;
+using Vortice.Direct2D1;
+using YukkuriMovieMaker.Commons;
+using YukkuriMovieMaker.Controls;
+using YukkuriMovieMaker.Exo;
+using YukkuriMovieMaker.Player.Video;
+using YukkuriMovieMaker.Plugin.Effects;
+
+namespace AnalogSignalEffects;
+
+[VideoEffect("Tracking Error", [VideoEffectCategories.Filtering], [])]
+public sealed class TrackingError : VideoEffectBase
+{
+    public override string Label => "Tracking Error";
+
+    [Display(Name = "走査帯の位置", Description = "異常が集中する帯の画面内位置です。")]
+    [AnimationSlider("F0", "%", 0, 100)]
+    public Animation BandPosition { get; set; } = new(64, 0, 100);
+
+    [Display(Name = "走査帯の高さ", Description = "異常が発生する帯の高さです。")]
+    [AnimationSlider("F0", "%", 1, 40)]
+    public Animation BandHeight { get; set; } = new(12, 1, 40);
+
+    [Display(Name = "横方向の乱れ", Description = "帯の中で映像が横にずれる最大量です。")]
+    [AnimationSlider("F0", "px", 0, 80)]
+    public Animation Displacement { get; set; } = new(14, 0, 80);
+
+    [Display(Name = "明るさの乱れ", Description = "帯の中の明るさ信号の不安定さです。")]
+    [AnimationSlider("F0", "%", 0, 100)]
+    public Animation LumaNoise { get; set; } = new(28, 0, 100);
+
+    [Display(Name = "色の乱れ", Description = "帯の中で色信号が弱くなる度合いです。")]
+    [AnimationSlider("F0", "%", 0, 100)]
+    public Animation ChromaNoise { get; set; } = new(35, 0, 100);
+
+    [Display(Name = "変化速度", Description = "帯の揺れと信号変動の速度です。")]
+    [AnimationSlider("F1", "x", 0, 5)]
+    public Animation Speed { get; set; } = new(1, 0, 5);
+
+    [Display(Name = "模様の種", Description = "異常の位置と変化パターンを決める値です。")]
+    [AnimationSlider("F0", "", 0, 9999)]
+    public Animation Seed { get; set; } = new(17, 0, 9999);
+
+    public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
+
+    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
+        new SignalEffectProcessor(devices, new TrackingErrorShader(devices), (frame, duration, fps) =>
+        {
+            float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
+            return [V(item.BandPosition), V(item.BandHeight), V(item.Displacement), V(item.LumaNoise), V(item.ChromaNoise), V(item.Speed), V(item.Seed), (float)(frame / Math.Max(fps, 1.0))];
+        });
+
+    protected override IEnumerable<IAnimatable> GetAnimatables() => [BandPosition, BandHeight, Displacement, LumaNoise, ChromaNoise, Speed, Seed];
+}
+
+internal sealed class TrackingErrorShader : SignalShaderBase
+{
+    public TrackingErrorShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+
+    [CustomEffect(1)]
+    private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
+    {
+        private Constants constants;
+
+        public EffectImpl() : base(SignalShaderResources.Load("TrackingError")) { }
+
+            [CustomEffectProperty(PropertyType.Float, 0)]
+            public float BandPosition { get => constants.BandPosition; set { constants.BandPosition = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 1)]
+            public float BandHeight { get => constants.BandHeight; set { constants.BandHeight = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 2)]
+            public float Displacement { get => constants.Displacement; set { constants.Displacement = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 3)]
+            public float LumaNoise { get => constants.LumaNoise; set { constants.LumaNoise = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 4)]
+            public float ChromaNoise { get => constants.ChromaNoise; set { constants.ChromaNoise = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 5)]
+            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 6)]
+            public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
+
+        public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
+        {
+            base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
+        }
+
+        public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
+        {
+            base.MapOutputRectToInputRects(outputRect, inputRects);
+        }
+
+        protected override void UpdateConstants() => drawInformation?.SetPixelShaderConstantBuffer(constants);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct Constants
+        {
+                public float BandPosition;
+                public float BandHeight;
+                public float Displacement;
+                public float LumaNoise;
+                public float ChromaNoise;
+                public float Speed;
+                public float Seed;
+            public float TimeSeconds;
+        }
+    }
+}

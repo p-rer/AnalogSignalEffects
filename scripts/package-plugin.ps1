@@ -34,6 +34,19 @@ if (Test-Path $output) {
     Remove-Item $output -Force
 }
 Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $output -CompressionLevel Optimal
+
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$archive = [System.IO.Compression.ZipFile]::OpenRead($output)
+try {
+    $entries = @($archive.Entries)
+    if ($entries.Count -ne 1 -or $entries[0].FullName -ne "AnalogSignalEffects.dll") {
+        throw "The .ymme package must contain exactly one root-level AnalogSignalEffects.dll."
+    }
+}
+finally {
+    $archive.Dispose()
+}
+
 Remove-Item $stage -Recurse -Force
 
 Write-Host "Created YMM4 plugin installer package: $output"

@@ -1,3 +1,4 @@
+#include "AnalogSignalCommon.hlsli"
 Texture2D InputTexture : register(t0);
 SamplerState InputSampler : register(s0);
 
@@ -13,35 +14,27 @@ cbuffer constants : register(b0)
     float Echo2Phase : packoffset(c1.w);
 };
 
-float3 RotateChroma(float3 rgb, float phase)
-{
-    float y = dot(rgb, float3(0.2126, 0.7152, 0.0722));
-    float cb = (rgb.b - y) / 1.8556;
-    float cr = (rgb.r - y) / 1.5748;
-    float s, c;
-    sincos(phase, s, c);
-    float cb2 = c * cb - s * cr;
-    float cr2 = s * cb + c * cr;
-    float r = y + 1.5748 * cr2;
-    float b = y + 1.8556 * cb2;
-    float g = (y - 0.2126 * r - 0.0722 * b) / 0.7152;
-    return float3(r, g, b);
-}
-
 float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION, float4 uv0 : TEXCOORD0) : SV_Target
 {
+    float2 pixelSize = uv0.zw;
     float4 source = InputTexture.Sample(InputSampler, uv0.xy);
-    float2 invSize = uv0.zw;
+    float2 offset1 = float2(Echo1X, Echo1Y) * pixelSize;
+    float2 offset2 = float2(Echo2X, Echo2Y) * pixelSize;
 
-    float2 offset1 = float2(Echo1X, Echo1Y) * invSize;
-    float2 offset2 = float2(Echo2X, Echo2Y) * invSize;
+    float4 echo1 = InputTexture.Sample(InputSampler, uv0.xy - offset1);
+    float4 echo2 = InputTexture.Sample(InputSampler, uv0.xy - offset2);
+    float3 straight1 = echo1.a > 1.0e-5 ? echo1.rgb / echo1.a : 0.0;
+    float3 straight2 = echo2.a > 1.0e-5 ? echo2.rgb / echo2.a : 0.0;
+    float3 rotated1 = ASE_RotateChroma(straight1, Echo1Phase, 1.0);
+    float3 rotated2 = ASE_RotateChroma(straight2, Echo2Phase, 1.0);
 
-    float3 echo1 = RotateChroma(InputTexture.Sample(InputSampler, uv0.xy - offset1).rgb, Echo1Phase);
-    float3 echo2 = RotateChroma(InputTexture.Sample(InputSampler, uv0.xy - offset2).rgb, Echo2Phase);
+    float gain1 = clamp(Echo1Gain, 0.0, 0.75);
+    float gain2 = clamp(Echo2Gain, 0.0, 0.75);
+    float outputAlpha = saturate(source.a + echo1.a * gain1 + echo2.a * gain2);
+    float3 outputRgb = source.rgb
+        + rotated1 * echo1.a * gain1
+        + rotated2 * echo2.a * gain2;
+    outputRgb = min(saturate(outputRgb), outputAlpha.xxx);
 
-    float3 result = source.rgb
-        + echo1 * clamp(Echo1Gain, 0.0, 0.75)
-        + echo2 * clamp(Echo2Gain, 0.0, 0.75);
-
-    return float4(saturate(result), source.a);
+    return float4(outputRgb, outputAlpha);
 }

@@ -19,6 +19,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+      - name: Validate C# and HLSL source consistency
+        shell: pwsh
+        run: python ./scripts/validate-source.py
       - name: Compile all HLSL shaders
         shell: pwsh
         run: ./scripts/build-shaders.ps1 -Configuration Release

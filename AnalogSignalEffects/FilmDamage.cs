@@ -27,6 +27,14 @@ public sealed class FilmDamage : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ScratchContrast { get; set; } = new(55, 0, 100);
 
+    [Display(Name = "縦傷の太さ", Description = "フィルム上の縦傷の幅です。")]
+    [AnimationSlider("F0", "px", 0.3, 5)]
+    public Animation ScratchWidth { get; set; } = new(1.2, 0.3, 5);
+
+    [Display(Name = "埃の大きさ", Description = "埃や小さな汚れの大きさです。")]
+    [AnimationSlider("F0", "px", 0.5, 10)]
+    public Animation DustSize { get; set; } = new(2, 0.5, 10);
+
     [Display(Name = "フレームの揺れ", Description = "フィルム送りの不安定さによる画面位置の揺れです。")]
     [AnimationSlider("F0", "px", 0, 12)]
     public Animation FrameJitter { get; set; } = new(0.8, 0, 12);
@@ -49,10 +57,10 @@ public sealed class FilmDamage : VideoEffectBase
         new SignalEffectProcessor(devices, new FilmDamageShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(ScratchDensity) / 100f, V(DustDensity) / 100f, V(ScratchContrast) / 100f, V(FrameJitter), V(ExposureFlicker) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(ScratchDensity) / 100f, V(DustDensity) / 100f, V(ScratchContrast) / 100f, V(FrameJitter), V(ScratchWidth), V(DustSize), V(ExposureFlicker) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
-    protected override IEnumerable<IAnimatable> GetAnimatables() => [ScratchDensity, DustDensity, ScratchContrast, FrameJitter, ExposureFlicker, Speed, Seed];
+    protected override IEnumerable<IAnimatable> GetAnimatables() => [ScratchDensity, DustDensity, ScratchContrast, FrameJitter, ScratchWidth, DustSize, ExposureFlicker, Speed, Seed];
 }
 
 internal sealed class FilmDamageShader : SignalShaderBase
@@ -75,13 +83,17 @@ internal sealed class FilmDamageShader : SignalShaderBase
             [CustomEffectProperty(PropertyType.Float, 3)]
             public float FrameJitter { get => constants.FrameJitter; set { constants.FrameJitter = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 4)]
-            public float ExposureFlicker { get => constants.ExposureFlicker; set { constants.ExposureFlicker = value; UpdateConstants(); } }
+            public float ScratchWidth { get => constants.ScratchWidth; set { constants.ScratchWidth = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 5)]
-            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            public float DustSize { get => constants.DustSize; set { constants.DustSize = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 6)]
+            public float ExposureFlicker { get => constants.ExposureFlicker; set { constants.ExposureFlicker = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 7)]
+            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 8)]
             public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
 
-        [CustomEffectProperty(PropertyType.Float, 7)]
+        [CustomEffectProperty(PropertyType.Float, 9)]
         public float TimeSeconds { get => constants.TimeSeconds; set { constants.TimeSeconds = value; UpdateConstants(); } }
 
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
@@ -104,10 +116,14 @@ internal sealed class FilmDamageShader : SignalShaderBase
                 public float DustDensity;
                 public float ScratchContrast;
                 public float FrameJitter;
+                public float ScratchWidth;
+                public float DustSize;
                 public float ExposureFlicker;
                 public float Speed;
                 public float Seed;
             public float TimeSeconds;
+            public float Padding0;
+            public float Padding1;
         }
     }
 }

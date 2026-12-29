@@ -51,9 +51,9 @@ public sealed class ColorPhaseDistortion : VideoEffectBase
     protected override IEnumerable<IAnimatable> GetAnimatables() => [HorizontalPhase, LinePhase, WaveAmount, WaveScale, Speed, Seed];
 }
 
-internal sealed class ColorPhaseDistortionShader : SignalShaderBase
+internal sealed class ColorPhaseDistortionShader : SignalShaderBase<ColorPhaseDistortionShader.EffectImpl>
 {
-    public ColorPhaseDistortionShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+    public ColorPhaseDistortionShader(IGraphicsDevicesAndContext devices) : base(devices) { }
 
     [CustomEffect(1)]
     private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>

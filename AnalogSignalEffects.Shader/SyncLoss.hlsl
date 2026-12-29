@@ -39,9 +39,9 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
     uint groupId = (uint)floor(line / 7.0);
     float eventValue = Random01(groupId ^ (uint)(TimeSeconds * 12.0) ^ 0x6d2b79f5u);
     float tearStart = Random01(groupId ^ 0xa511e9b3u) * 0.72;
-    float tearWidth = 0.12 + Random01(groupId ^ 0x63d83595u) * 0.35;
+    float tearWidth = 0.06 + Random01(groupId ^ 0x63d83595u) * 0.25;
     float inTear = step(tearStart, uv.x) * step(uv.x, tearStart + tearWidth);
-    float tear = (eventValue > 0.91 ? TearStrength * (Random01(groupId ^ 0x1b56c4e9u) - 0.5) * 2.0 : 0.0) * inTear;
+    float tear = (eventValue > 0.985 ? TearStrength * (Random01(groupId ^ 0x1b56c4e9u) - 0.5) * 2.0 : 0.0) * inTear;
 
     uv.x += (horizontal + tear) * uv0.z;
     float verticalJitter = VerticalInstability * (0.65 * sin(TimeSeconds * 1.37) + 0.35 * sin(TimeSeconds * 3.11 + 0.7));

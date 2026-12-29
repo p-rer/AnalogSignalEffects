@@ -125,7 +125,7 @@ Q = 0.211R' - 0.523G' + 0.312B'
 
 - `AnalogSignalEffects`: YMM4エフェクト定義、パラメーター、プロセッサ。
 - `AnalogSignalEffects.Shader`: エフェクト別HLSLと共有include。
-- `SignalEffectInfrastructure.cs`: 8エフェクトに共通する入力設定、フレーム評価、定数転送、リソース解放。
+- `SignalEffectInfrastructure.cs`: 10エフェクト共通の入力設定、シェーダー有効性判定、フレーム評価、定数転送、リソース解放。
 - 各エフェクトは独立したC#型とHLSLファイルを持つ。共有基盤は機械的な処理だけを担い、信号モデルを汎用グリッチ処理へ統合しない。
 - C#の定数バッファ構造体は16-byte境界へパディングし、HLSL cbufferの順序と一致させる。
 - 近傍サンプリングや画像変位を行うエフェクトはDirect2D入力矩形を必要量だけ拡張する。

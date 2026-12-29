@@ -88,11 +88,10 @@ public sealed class SignalGhosting : VideoEffectBase
             var duration = description.ItemDuration.Frame;
             var fps = description.FPS;
             shader.SetConstants(
-                Value(item.Echo1X), Value(item.Echo1Y), Value(item.Echo1Gain) / 100f, Degrees(item.Echo1Phase),
-                Value(item.Echo2X), Value(item.Echo2Y), Value(item.Echo2Gain) / 100f, Degrees(item.Echo2Phase));
+                Value(item.Echo1X), Value(item.Echo1Y), Value(item.Echo1Gain) / 100f, Value(item.Echo1Phase) * (MathF.PI / 180f),
+                Value(item.Echo2X), Value(item.Echo2Y), Value(item.Echo2Gain) / 100f, Value(item.Echo2Phase) * (MathF.PI / 180f));
 
             float Value(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            static float Degrees(Animation animation) => 0f;
             return description.DrawDescription;
         }
 

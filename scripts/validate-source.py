@@ -63,6 +63,21 @@ for name in NAMES:
     if "float4 main(" not in hlsl:
         fail(f"{name}: HLSL pixel shader entry point 'main' is missing")
 
+    neutral_bypass_markers = {
+        "SyncLoss": "HorizontalInstability <= 0.0",
+        "TrackingError": "Displacement <= 0.0 && LumaNoise <= 0.0",
+        "SignalGhosting": "gain1 <= 0.0 && gain2 <= 0.0",
+        "CrossColor": "Sensitivity <= 0.0",
+        "ColorBurstFailure": "ChromaGain <= 0.0",
+        "TapeDropout": "Count <= 0.0",
+        "HeadSwitchingNoise": "HorizontalJitter <= 0.0 && NoiseAmount <= 0.0",
+        "FilmDamage": "ScratchDensity <= 0.0 && DustDensity <= 0.0",
+        "ColorPhaseDistortion": "abs(HorizontalPhase)",
+        "AnalogSignalInterference": "Strength <= 0.0",
+    }
+    if neutral_bypass_markers[name] not in hlsl:
+        fail(f"{name}: exact neutral-input bypass is missing")
+
     if "[VideoEffect(" not in cs or "isAviUtlSupported: false" not in cs:
         fail(f"{name}: VideoEffect registration or EXO support declaration is missing")
     if "new SignalEffectProcessor(" not in cs:

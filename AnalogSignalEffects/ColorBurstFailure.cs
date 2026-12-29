@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Color Burst Failure", [VideoEffectCategories.Filtering], [])]
+[VideoEffect("Color Burst Failure", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class ColorBurstFailure : VideoEffectBase
 {
     public override string Label => "Color Burst Failure";

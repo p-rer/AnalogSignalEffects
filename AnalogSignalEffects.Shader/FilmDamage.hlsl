@@ -34,8 +34,8 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
    float xx=r*(1.0/max(uv0.z,1.0e-7));
    float width=max(ScratchWidth,0.1)*(0.5+ASE_Hash(float2(fi+9.0,scratchFrame),Seed+21.0));
    float wobble=(ASE_Noise1(ypix*0.015+fi+t*0.05,Seed+fi)-0.5)*0.8;
-   float line=1.0-smoothstep(width,width+0.8,abs(xpix-(xx+wobble)));
-   damage=max(damage,line);
+   float lineIndex=1.0-smoothstep(width,width+0.8,abs(xpix-(xx+wobble)));
+   damage=max(damage,lineIndex);
   }
  }
  [unroll] for(int k=0;k<8;k++) {

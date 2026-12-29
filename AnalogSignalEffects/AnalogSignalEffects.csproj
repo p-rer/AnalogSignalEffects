@@ -20,6 +20,7 @@
     <ProjectReference Include="..\YukkuriMovieMaker.Generator\YukkuriMovieMaker.Generator\YukkuriMovieMaker.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <AdditionalFiles Include="**/*.csv" />
     <Resource Include="..\$(Configuration)\SignalGhosting.cso" Link="Resources\Shader\SignalGhosting.cso" />
+    <Resource Include="..\$(Configuration)\SyncLoss.cso" Link="Resources\Shader\SyncLoss.cso" />
   </ItemGroup>
   <Target Condition="'$(YMM4Proj)' == ''" Name="PostBuild" AfterTargets="PostBuildEvent">
     <MakeDir Directories="$(YMM4DirPath)user\plugin\$(ProjectName)" />

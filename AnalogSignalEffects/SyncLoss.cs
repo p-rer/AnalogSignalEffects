@@ -83,9 +83,9 @@ public sealed class SyncLoss : VideoEffectBase
     {
         public SyncLossShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
         public void SetInput(ID2D1Image? input) => base.SetInput(0, input, true);
-        public void SetConstants(float horizontal, float vertical, float tear, float time, float verticalInstability)
+        public void SetConstants(float horizontal, float vertical, float tear, float time, float verticalInstability, float recoveryWobble)
         {
-            SetValue(0, horizontal); SetValue(1, vertical); SetValue(2, tear); SetValue(3, time); SetValue(4, verticalInstability);
+            SetValue(0, horizontal); SetValue(1, vertical); SetValue(2, tear); SetValue(3, time); SetValue(4, verticalInstability); SetValue(5, recoveryWobble);
         }
 
         [CustomEffect(1)]
@@ -120,7 +120,7 @@ public sealed class SyncLoss : VideoEffectBase
             public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
             {
                 var x = (int)MathF.Ceiling(MathF.Abs(constants.HorizontalInstability) + MathF.Abs(constants.TearStrength));
-                var y = (int)MathF.Ceiling(MathF.Abs(constants.VerticalHold) + MathF.Abs(constants.VerticalInstability));
+                var y = (int)MathF.Ceiling(MathF.Abs(constants.VerticalHold) + MathF.Abs(constants.VerticalInstability) + MathF.Abs(constants.RecoveryWobble));
                 inputRects[0] = new RawRect(outputRect.Left - x, outputRect.Top - y, outputRect.Right + x, outputRect.Bottom + y);
             }
 

@@ -45,7 +45,7 @@ public sealed class ColorPhaseDistortion : VideoEffectBase
         new SignalEffectProcessor(devices, new ColorPhaseDistortionShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(item.HorizontalPhase), V(item.LinePhase), V(item.WaveAmount), V(item.WaveScale), V(item.Speed), V(item.Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(HorizontalPhase), V(LinePhase), V(WaveAmount), V(WaveScale), V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [HorizontalPhase, LinePhase, WaveAmount, WaveScale, Speed, Seed];
@@ -74,6 +74,9 @@ internal sealed class ColorPhaseDistortionShader : SignalShaderBase
             public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 5)]
             public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
+
+        [CustomEffectProperty(PropertyType.Float, 6)]
+        public float TimeSeconds { get => constants.TimeSeconds; set { constants.TimeSeconds = value; UpdateConstants(); } }
 
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
         {

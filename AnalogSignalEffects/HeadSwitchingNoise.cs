@@ -51,9 +51,9 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
     protected override IEnumerable<IAnimatable> GetAnimatables() => [BandHeight, HorizontalJitter, NoiseAmount, EdgeIrregularity, Speed, Seed];
 }
 
-internal sealed class HeadSwitchingNoiseShader : SignalShaderBase
+internal sealed class HeadSwitchingNoiseShader : SignalShaderBase<HeadSwitchingNoiseShader.EffectImpl>
 {
-    public HeadSwitchingNoiseShader(IGraphicsDevicesAndContext devices) : base(Create<EffectImpl>(devices)) { }
+    public HeadSwitchingNoiseShader(IGraphicsDevicesAndContext devices) : base(devices) { }
 
     [CustomEffect(1)]
     private sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>

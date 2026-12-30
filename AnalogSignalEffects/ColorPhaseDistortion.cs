@@ -10,32 +10,32 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Color Phase Distortion", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.ColorPhaseDistortion), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class ColorPhaseDistortion : VideoEffectBase
 {
-    public override string Label => "Color Phase Distortion";
+    public override string Label => Localize.ColorPhaseDistortion;
 
-    [Display(Name = "横方向の色相勾配", Description = "画面の左右で色相が変化する量です。")]
+    [Display(Name = nameof(Localize.ColorPhaseDistortionHorizontalPhase), Description = nameof(Localize.ColorPhaseDistortionHorizontalPhaseDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "°", -180, 180)]
     public Animation HorizontalPhase { get; set; } = new(28, -180, 180);
 
-    [Display(Name = "走査線ごとの色相差", Description = "走査線ごとに生じる色相のばらつきです。")]
+    [Display(Name = nameof(Localize.ColorPhaseDistortionLinePhase), Description = nameof(Localize.ColorPhaseDistortionLinePhaseDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "°", 0, 180)]
     public Animation LinePhase { get; set; } = new(18, 0, 180);
 
-    [Display(Name = "周期的な色相歪み", Description = "波状に変化する色相歪みの大きさです。")]
+    [Display(Name = nameof(Localize.ColorPhaseDistortionWaveAmount), Description = nameof(Localize.ColorPhaseDistortionWaveAmountDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "°", 0, 180)]
     public Animation WaveAmount { get; set; } = new(16, 0, 180);
 
-    [Display(Name = "歪みの細かさ", Description = "画面内に現れる色相変化の周期です。")]
+    [Display(Name = nameof(Localize.ColorPhaseDistortionWaveScale), Description = nameof(Localize.ColorPhaseDistortionWaveScaleDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "", 0.1, 20)]
     public Animation WaveScale { get; set; } = new(3, 0.1, 20);
 
-    [Display(Name = "色相歪みの移動速度", Description = "正値で右方向、負値で左方向へ色相歪みの波形が移動します。")]
+    [Display(Name = nameof(Localize.ColorPhaseDistortionSpeed), Description = nameof(Localize.ColorPhaseDistortionSpeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "px/frame", -20, 20)]
     public Animation Speed { get; set; } = new(1, -20, 20);
 
-    [Display(Name = "シード", Description = "走査線ごとの色相変化を決める値です。")]
+    [Display(Name = nameof(Localize.ColorPhaseDistortionSeed), Description = nameof(Localize.ColorPhaseDistortionSeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "", 0, 9999)]
     public Animation Seed { get; set; } = new(79, 0, 9999);
 

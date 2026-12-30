@@ -35,7 +35,7 @@ public sealed class TrackingError : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ChromaNoise { get; set; } = new(35, 0, 100);
 
-    [Display(Name = "走査パターンの移動速度", Description = "走査線方向のノイズパターンが垂直方向へ移動する速度です。")]
+    [Display(Name = "走査パターンの移動速度", Description = "正値で下方向、負値で上方向へノイズパターンが移動します。")]
     [AnimationSlider("F1", "px/frame", -20, 20)]
     public Animation Speed { get; set; } = new(1, -20, 20);
 

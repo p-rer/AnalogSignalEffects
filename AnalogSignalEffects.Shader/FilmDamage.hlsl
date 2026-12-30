@@ -9,14 +9,14 @@ cbuffer constants : register(b0) {
  float ScratchWidth : packoffset(c1.x);
  float DustSize : packoffset(c1.y);
  float ExposureFlicker : packoffset(c1.z);
- float Speed : packoffset(c1.w);
+ float MotionOffset : packoffset(c1.w);
  float Seed : packoffset(c2.x);
  float TimeSeconds : packoffset(c2.y);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  if (ScratchDensity <= 0.0 && DustDensity <= 0.0 && FrameJitter <= 0.0 && ExposureFlicker <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds;
- float patternY=scene.y-Speed;
+ float patternY=scene.y-MotionOffset;
  float screenWidth=1.0/max(uv0.z,1.0e-7);
  float screenHeight=1.0/max(uv0.w,1.0e-7);
  float jx=(ASE_Noise1(t*24.0,Seed+1.0)-0.5)*2.0*FrameJitter*uv0.z;

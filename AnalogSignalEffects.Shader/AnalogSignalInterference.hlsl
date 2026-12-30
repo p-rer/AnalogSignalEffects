@@ -16,7 +16,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float t=TimeSeconds;
  float x=scene.x-MotionOffset;
  float lineIndex=floor(scene.y);
- float phase=x*Frequency*0.035-lineIndex*VerticalDrift*0.07+t*7.0;
+ float phase=x*Frequency*0.035-lineIndex*VerticalDrift*0.07;
  float low=sin(phase);
  float mid=sin(phase*2.13+1.7);
  float high=sin(phase*4.71+0.4);

@@ -31,9 +31,6 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation EdgeIrregularity { get; set; } = new(35, 0, 100);
 
-    [Display(Name = "ノイズパターンの移動速度", Description = "正値で右方向、負値で左方向へヘッド切替領域のノイズが移動します。")]
-    [AnimationSlider("F1", "px/frame", -20, 20)]
-    public Animation Speed { get; set; } = new(1, -20, 20);
 
     [Display(Name = "シード", Description = "走査線ごとの乱れ方を決める値です。")]
     [AnimationSlider("F0", "", 0, 9999)]
@@ -43,15 +40,14 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
 
     public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices)
     {
-        var motion = new AnimationMotionIntegrator(() => Speed);
         return new SignalEffectProcessor(new HeadSwitchingNoiseShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(BandHeight) / 100f, V(HorizontalJitter), V(NoiseAmount) / 100f, V(EdgeIrregularity) / 100f, motion.GetDisplacement(frame, duration, fps), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(BandHeight) / 100f, V(HorizontalJitter), V(NoiseAmount) / 100f, V(EdgeIrregularity) / 100f, V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
     }
 
-    protected override IEnumerable<IAnimatable> GetAnimatables() => [BandHeight, HorizontalJitter, NoiseAmount, EdgeIrregularity, Speed, Seed];
+    protected override IEnumerable<IAnimatable> GetAnimatables() => [BandHeight, HorizontalJitter, NoiseAmount, EdgeIrregularity, Seed];
 }
 
 internal sealed class HeadSwitchingNoiseShader : SignalShaderBase<HeadSwitchingNoiseShader.EffectImpl>
@@ -74,16 +70,16 @@ internal sealed class HeadSwitchingNoiseShader : SignalShaderBase<HeadSwitchingN
             [CustomEffectProperty(PropertyType.Float, 3)]
             public float EdgeIrregularity { get => constants.EdgeIrregularity; set { constants.EdgeIrregularity = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 4)]
-            public float MotionOffset { get => constants.MotionOffset; set { constants.MotionOffset = value; UpdateConstants(); } }
-            [CustomEffectProperty(PropertyType.Float, 5)]
             public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
 
-        [CustomEffectProperty(PropertyType.Float, 6)]
+        [CustomEffectProperty(PropertyType.Float, 5)]
         public float TimeSeconds { get => constants.TimeSeconds; set { constants.TimeSeconds = value; UpdateConstants(); } }
 
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
         {
             base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
+            constants.SceneBounds = SignalSceneBounds.From(outputRect);
+            UpdateConstants();
         }
 
         public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
@@ -101,10 +97,11 @@ internal sealed class HeadSwitchingNoiseShader : SignalShaderBase<HeadSwitchingN
                 public float HorizontalJitter;
                 public float NoiseAmount;
                 public float EdgeIrregularity;
-                public float MotionOffset;
                 public float Seed;
             public float TimeSeconds;
-            public float Padding0;
+            
+            public SignalSceneBounds SceneBounds;
+            public float Padding0, Padding1;
         }
     }
 }

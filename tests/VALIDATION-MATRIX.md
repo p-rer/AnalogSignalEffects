@@ -10,7 +10,7 @@
 | Cross-Color | Sensitivityを0 | 初期値 | Sensitivity150%、Saturation160% | Sensitivity/Saturation最大 |
 | Color Burst Failure | ChromaGainを0 | 初期値 | PhaseWobble90°、BurstDropout50%、AmplitudeInstability70% | ChromaGain/PhaseWobble/Dropout最大 |
 | Tape Dropout | Countを0 | 初期値 | Count10、Length300px、Thickness4px | Count16、Length800px、Thickness8px |
-| Head Switching Noise | NoiseAmount/HorizontalJitter/EdgeIrregularityを0 | 初期値 | NoiseAmount80%、Jitter50px、EdgeIrregularity70% | 各強度をUI最大値 |
+| Head Switching Noise | NoiseAmount/HorizontalJitter/EdgeIrregularityを0 | 初期値 | NoiseAmount80%、Jitter50px、EdgeIrregularity70%、BandHeight3% | 各強度をUI最大値 |
 | Film Damage | ScratchDensity/DustDensity/FrameJitter/ExposureFlickerを0 | 初期値 | ScratchDensity60%、DustDensity50%、FrameJitter5px | Density/Jitter/Exposureを最大値 |
 | Color Phase Distortion | HorizontalPhase/LinePhase/WaveAmountを0 | 初期値 | HorizontalPhase90°、LinePhase90°、WaveAmount90° | 各位相量を最大値 |
 | Analog Signal Interference | Strengthを0 | 初期値 | Strength65%、Bandwidth70%、ChromaInterference70% | Strength/Bandwidth/ChromaInterference最大 |
@@ -24,6 +24,11 @@
 - 同じエフェクトを2個重ねた場合、および異なるエフェクトを3個重ねた場合も確認する。
 - px/frameの移動速度を負方向・0・正方向に設定し、方向反転と停止を確認する。速度アニメーションでは累積変位がフレーム評価順に依存しないことを確認する。
 - HLSLの出力を全体描画とタイル分割描画で比較し、タイル境界の模様・ノイズ・イベント位置に不連続がないことを確認する。
+- 入力画像を合成キャンバスの中央・左上以外の位置へ配置し、画像ローカルの左上原点が0,0でない場合や負座標の場合でも、パターンが画像内に固定されることを確認する。
+- 同一画像を1×1、2×2、4×4相当の分割で描画し、Tape Dropoutのイベント分布が画面全体に広がり、右下の特定領域へ偏らないことを確認する。
+- Tracking Errorの走査帯位置を0、25、50、75、100%に設定し、画像上端から下端まで連続して指定できることを確認する。
+- Head Switching Noiseが画面下端の狭い領域に固定され、時間経過で水平方向へ流れていかないことを確認する。
+- Film Damageの埃密度を低く設定した場合でも、埃の発生位置が画面左側へ偏らないことを確認する。
 - 画像端、透明画素、黒画素、白画素、1px高周波パターンを含む入力を使う。
 - GPU負荷とフレーム時間を記録し、特にFilm DamageとTape Dropoutを4Kで測定する。
 

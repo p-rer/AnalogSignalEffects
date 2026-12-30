@@ -10,29 +10,29 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Head Switching Noise", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.HeadSwitchingNoise), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class HeadSwitchingNoise : VideoEffectBase
 {
-    public override string Label => "Head Switching Noise";
+    public override string Label => Localize.HeadSwitchingNoise;
 
-    [Display(Name = "画面下部の帯の高さ", Description = "ヘッド切替時に信号が不安定になる下端領域の高さです。")]
+    [Display(Name = nameof(Localize.HeadSwitchingNoiseBandHeight), Description = nameof(Localize.HeadSwitchingNoiseBandHeightDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", 1, 500)]
     public Animation BandHeight { get; set; } = new(12, 1, 500);
 
-    [Display(Name = "横方向のずれ", Description = "ヘッド切替区間で走査線ごとに生じる水平位置の不整合量です。")]
+    [Display(Name = nameof(Localize.HeadSwitchingNoiseHorizontalJitter), Description = nameof(Localize.HeadSwitchingNoiseHorizontalJitterDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", 0, 80)]
     public Animation HorizontalJitter { get; set; } = new(8, 0, 80);
 
-    [Display(Name = "信号の乱れ", Description = "下端領域の輝度・色信号の乱れです。")]
+    [Display(Name = nameof(Localize.HeadSwitchingNoiseNoiseAmount), Description = nameof(Localize.HeadSwitchingNoiseNoiseAmountDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation NoiseAmount { get; set; } = new(55, 0, 100);
 
-    [Display(Name = "不完全な走査線", Description = "切替境界の一部に隣接走査線の信号が混入する頻度と横方向の長さです。")]
+    [Display(Name = nameof(Localize.HeadSwitchingNoiseEdgeIrregularity), Description = nameof(Localize.HeadSwitchingNoiseEdgeIrregularityDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation EdgeIrregularity { get; set; } = new(35, 0, 100);
 
 
-    [Display(Name = "シード", Description = "走査線ごとの乱れ方を決める値です。")]
+    [Display(Name = nameof(Localize.HeadSwitchingNoiseSeed), Description = nameof(Localize.HeadSwitchingNoiseSeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "", 0, 9999)]
     public Animation Seed { get; set; } = new(53, 0, 9999);
 

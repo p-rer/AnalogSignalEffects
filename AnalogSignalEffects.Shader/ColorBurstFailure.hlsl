@@ -15,9 +15,9 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  if (ChromaGain <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds*max(Speed,0.0);
  float lineIndex=floor(scene.y);
- float lineNoise=(ASE_Noise1(lineIndex*0.31+t*3.0,Seed)-0.5)*2.0;
+ float lineNoise=(ASE_Noise1(lineIndex*0.31+t*0.7,Seed)-0.5)*2.0;
  float phase=PhaseOffset*0.0174532925+PhaseWobble*0.0174532925*(0.65*sin(t*2.0)+0.35*lineNoise);
- float dropoutNoise=ASE_Noise1(lineIndex*0.13+t*5.0,Seed+3.0);
+ float dropoutNoise=ASE_Noise1(lineIndex*0.13+t*1.2,Seed+3.0);
  float dropout=BurstDropout<=0.0?0.0:smoothstep(1.0-BurstDropout-0.015,1.0-BurstDropout+0.015,dropoutNoise);
  float amplitude=1.0+AmplitudeInstability*lineNoise*0.65;
  float gain=ChromaGain*clamp(amplitude,0.0,2.0)*(1.0-dropout);

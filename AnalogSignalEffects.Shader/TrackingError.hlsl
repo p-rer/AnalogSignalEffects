@@ -18,13 +18,13 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float bandCenter=saturate(BandPosition+0.035*sin(t*0.73));
  float halfHeight=max(BandHeight*0.5,uv0.w);
  float mask=1.0-smoothstep(halfHeight,halfHeight+uv0.w*2.0,abs(scene.y*uv0.w-bandCenter));
- float n=ASE_Noise1(lineIndex*0.19+t*7.0,Seed);
- float n2=ASE_Noise1(lineIndex*0.037+t*2.3+13.0,Seed+7.0);
+ float n=ASE_Noise1(lineIndex*0.19,Seed);
+ float n2=ASE_Noise1(lineIndex*0.037+13.0,Seed+7.0);
  float shift=Displacement*(n-0.5)*2.0*mask;
  float2 uv=uv0.xy+float2(shift*uv0.z,0.0);
  float4 src=ASE_Unpremultiply(InputTexture.Sample(InputSampler,uv));
  float3 yiq=ASE_RGBToYIQ(src.rgb);
- float lineFlicker=(ASE_Noise1(lineIndex*0.11+t*9.0,Seed+19.0)-0.5)*2.0;
+ float lineFlicker=(ASE_Noise1(t*2.0,Seed+19.0)-0.5)*2.0;
  yiq.x+=mask*LumaNoise*lineFlicker*0.22;
  yiq.yz*=1.0-mask*ChromaNoise*(0.25+0.75*abs(n2-0.5)*2.0);
  float3 rgb=ASE_YIQToRGB(yiq);

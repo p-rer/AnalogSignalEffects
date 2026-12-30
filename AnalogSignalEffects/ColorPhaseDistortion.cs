@@ -84,7 +84,7 @@ internal sealed class ColorPhaseDistortionShader : SignalShaderBase<ColorPhaseDi
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
         {
             base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
-            constants.SceneBounds = SignalSceneBounds.From(outputRect);
+            constants.SceneBounds = SignalSceneBounds.From(inputRects[0]);
             UpdateConstants();
         }
 

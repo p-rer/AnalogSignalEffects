@@ -167,7 +167,7 @@ for name in TILE_PATTERN_EFFECTS:
     hlsl = (ROOT / "AnalogSignalEffects.Shader" / f"{name}.hlsl").read_text(encoding="utf-8-sig")
     if "SCENE_POSITION" not in hlsl:
         fail(f"{name}: tile-stable scene-space coordinate input is missing")
-    if re.search(r"\\bfloor\\s*\\(\\s*uv0\\.[xy]", hlsl):
+    if re.search(r"\bfloor\s*\(\s*uv0\.[xy]", hlsl):
         fail(f"{name}: a procedural coordinate is derived from TEXCOORD0")
 
 # Pixel velocity is a signed spatial displacement, not a temporal rate multiplier.
@@ -193,7 +193,7 @@ for name, shader_motion in MOTION_SPEED_EFFECTS.items():
 # Time-dependent patterns should not jump between integer time buckets.
 for name in NAMES:
     hlsl = (ROOT / "AnalogSignalEffects.Shader" / f"{name}.hlsl").read_text(encoding="utf-8-sig")
-    if re.search(r"\\bfloor\\s*\\(\\s*(?:t|TimeSeconds)\\s*\\*", hlsl):
+    if re.search(r"\bfloor\s*\(\s*(?:t|TimeSeconds)\s*\*", hlsl):
         fail(f"{name}: abrupt integer time bucket remains")
 
 SEED_LABEL_EFFECTS = {

@@ -27,9 +27,10 @@
 - C#定数バッファのプロパティID、HLSLのpackoffset順、16-byte境界をソース上で照合。
 - 変位・近傍サンプリングを行うエフェクトのDirect2D入力矩形を拡張。
 - 時間変化はフレーム位置とFPSから直接評価し、過去フレームの描画状態を保持しない。
-- 空間パターンにはSCENE_POSITIONを使用し、MapInputRectsToOutputRectへ渡される入力画像全体の矩形を用いて画像ローカル座標へ変換する。TEXCOORD0は入力サンプリングに限定し、タイル寸法や合成キャンバス原点に依存させない。
+- 空間パターンにはSCENE_POSITIONを使用する。Direct2Dが最適化のため分割するinputRectsは全体寸法として扱わず、入力画像オブジェクトに対するID2D1DeviceContext.GetImageLocalBoundsで全体境界を取得し、DPIを用いてピクセル単位へ変換する。TEXCOORD0は入力サンプリングに限定し、タイル寸法に依存させない。
 - Tracking Errorの位置範囲を画像上端0%～下端100%へ統一した。Tape DropoutとFilm Damageの配置寸法を画像全体から取得し、Film Damageの埃密度判定と位置乱数を分離した。
-- Head Switching Noiseを垂直帰線前の画面下端に固定し、物理的意味の薄い水平方向px/frame移動を削除した。帯高の初期値を1%へ変更した。
+- Head Switching Noiseを垂直帰線前の画像全体の下端に固定し、物理的意味の薄い水平方向px/frame移動を削除した。帯高は1～500px、初期値12pxへ変更した。
+- Signal Ghostingの反射成分をアルファ重み付きで正規化し、同一色の反射像を加えても画面全体の輝度が一律に上昇しない混合へ変更した。
 - 各アナログ異常の物理的原因とシェーダー処理の対応をdocs/ANALOG-ARTIFACT-REVIEW.mdに整理した。
 - 空間移動の速度は符号付きpx/frameとし、アニメーションされた速度はフレームごとに累積して変位へ変換。イベント更新速度は別の時間倍率として保持。
 
@@ -44,6 +45,8 @@
 - 追加のソース精読で、全エフェクトが継承する `SignalShaderBase` の定義欠落を確認した。`D2D1CustomShaderEffectBase` を継承する共通アダプターを追加し、10種類のラッパーを型付き基底クラスへ接続した。さらに、HLSLプロジェクトの `.cso` 出力先をC#プロジェクトの埋め込みリソース参照先（リポジトリ直下の `Debug` / `Release`）へ統一した。これらはソース上の修正であり、C#コンパイル成功を意味しない。
 - パラメーターの表示範囲とAnimationの範囲を整合させた。
 - READMEに記載したBlurEffectsBoxとYMM4公式サンプルを精読し、Direct2Dのタイル分割、SCENE_POSITIONとTEXCOORD0の役割、入力矩形マッピングの設計を確認した。上記の座標・時間処理をHLSLとC#へ反映し、シード表記とパラメーター仕様も統一した。
+- YMM4公式サンプルの説明により、Direct2DのinputRects/outputRectが最適化のため分割されることを確認した。全9種類の空間パターンエフェクトで全体境界の取得元をGetImageLocalBoundsへ変更し、タイルごとに座標原点・幅・高さが再設定されない構成へ変更した。
+- Head Switching Noiseの帯高をpx指定へ変更し、Signal Ghostingの輝度正規化を追加した。
 - 変更後のC#とHLSLをソース上で精読した。CI、Windowsビルド、FXCコンパイル、YMM4実機検証は実行していない。
 
 ## CI

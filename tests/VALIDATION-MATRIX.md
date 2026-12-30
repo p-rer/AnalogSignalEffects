@@ -6,11 +6,11 @@
 | --- | --- | --- | --- | --- |
 | Sync Loss | 水平・垂直・tear・recoveryを0 | 初期値 | 水平20px、垂直15px、tear50px、recovery15px | 各強度をUI最大値 |
 | Tracking Error | LumaNoise/ChromaNoise/Displacementを0 | 初期値 | Displacement40px、LumaNoise70%、ChromaNoise80% | 各強度をUI最大値 |
-| Signal Ghosting | Echo1Gain/Echo2Gainを0 | 初期値 | Echo1Gain45%、Echo2Gain20% | 両Gainを最大値、オフセット最大 |
+| Signal Ghosting | Echo1Gain/Echo2Gainを0 | 初期値 | Echo1Gain45%、Echo2Gain20% | 両Gainを最大値、オフセット最大（均一グレーの平均輝度も確認） |
 | Cross-Color | Sensitivityを0 | 初期値 | Sensitivity150%、Saturation160% | Sensitivity/Saturation最大 |
 | Color Burst Failure | ChromaGainを0 | 初期値 | PhaseWobble90°、BurstDropout50%、AmplitudeInstability70% | ChromaGain/PhaseWobble/Dropout最大 |
 | Tape Dropout | Countを0 | 初期値 | Count10、Length300px、Thickness4px | Count16、Length800px、Thickness8px |
-| Head Switching Noise | NoiseAmount/HorizontalJitter/EdgeIrregularityを0 | 初期値 | NoiseAmount80%、Jitter50px、EdgeIrregularity70%、BandHeight3% | 各強度をUI最大値 |
+| Head Switching Noise | NoiseAmount/HorizontalJitter/EdgeIrregularityを0 | 初期値 | NoiseAmount80%、Jitter50px、EdgeIrregularity70%、BandHeight60px | 各強度をUI最大値、BandHeight500px |
 | Film Damage | ScratchDensity/DustDensity/FrameJitter/ExposureFlickerを0 | 初期値 | ScratchDensity60%、DustDensity50%、FrameJitter5px | Density/Jitter/Exposureを最大値 |
 | Color Phase Distortion | HorizontalPhase/LinePhase/WaveAmountを0 | 初期値 | HorizontalPhase90°、LinePhase90°、WaveAmount90° | 各位相量を最大値 |
 | Analog Signal Interference | Strengthを0 | 初期値 | Strength65%、Bandwidth70%、ChromaInterference70% | Strength/Bandwidth/ChromaInterference最大 |
@@ -23,7 +23,12 @@
 - 同一フレームを異なる順序で評価し、出力が一致することを確認する。
 - 同じエフェクトを2個重ねた場合、および異なるエフェクトを3個重ねた場合も確認する。
 - px/frameの移動速度を負方向・0・正方向に設定し、方向反転と停止を確認する。速度アニメーションでは累積変位がフレーム評価順に依存しないことを確認する。
-- HLSLの出力を全体描画とタイル分割描画で比較し、タイル境界の模様・ノイズ・イベント位置に不連続がないことを確認する。
+- HLSLの出力を全体描画と1×1、2×2、4×4、8×8相当のタイル分割描画で比較し、タイル境界の模様・ノイズ・イベント位置に不連続・反復がないことを確認する。
+- Film Damageの左右・上下タイルで傷・埃の座標が再利用されず、画像全体で一意の配置になることを確認する。
+- Tape Dropoutの各タイルでイベント位置・長さ・白黒判定が再利用されず、画像全体で指定数だけ配置されることを確認する。
+- Tracking Errorの指定位置がタイルごとに再配置されず、画像全体に対して一度だけ評価されることを確認する。
+- Head Switching Noiseが画像全体の最下端だけに現れ、上側タイルの下端には現れないことを確認する。
+- Signal Ghostingを均一グレー画像に適用し、反射ゲインを増やしても平均輝度が一律に増加しないことを確認する。
 - 入力画像を合成キャンバスの中央・左上以外の位置へ配置し、画像ローカルの左上原点が0,0でない場合や負座標の場合でも、パターンが画像内に固定されることを確認する。
 - 同一画像を1×1、2×2、4×4相当の分割で描画し、Tape Dropoutのイベント分布が画面全体に広がり、右下の特定領域へ偏らないことを確認する。
 - Tracking Errorの走査帯位置を0、25、50、75、100%に設定し、画像上端から下端まで連続して指定できることを確認する。

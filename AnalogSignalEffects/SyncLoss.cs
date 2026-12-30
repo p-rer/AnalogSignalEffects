@@ -35,7 +35,7 @@ public sealed class SyncLoss : VideoEffectBase
     [AnimationSlider("F1", "px", 0, 100)]
     public Animation TearStrength { get; set; } = new(12, 0, 100);
 
-    [Display(Name = "乱れの速度", Description = "同期位置の変動速度です。")]
+    [Display(Name = "時間変化速度", Description = "同期位置の時間方向の変動速度です。")]
     [AnimationSlider("F2", "x", 0, 4)]
     public Animation Speed { get; set; } = new(1, 0, 4);
 

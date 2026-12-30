@@ -35,9 +35,9 @@ public sealed class TrackingError : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ChromaNoise { get; set; } = new(35, 0, 100);
 
-    [Display(Name = "変化速度", Description = "帯の揺れと信号変動の速度です。")]
-    [AnimationSlider("F1", "x", 0, 5)]
-    public Animation Speed { get; set; } = new(1, 0, 5);
+    [Display(Name = "走査パターンの移動速度", Description = "走査線方向のノイズパターンが垂直方向へ移動する速度です。")]
+    [AnimationSlider("F1", "px/frame", -20, 20)]
+    public Animation Speed { get; set; } = new(1, -20, 20);
 
     [Display(Name = "模様の種", Description = "異常の位置と変化パターンを決める値です。")]
     [AnimationSlider("F0", "", 0, 9999)]
@@ -49,7 +49,7 @@ public sealed class TrackingError : VideoEffectBase
         new SignalEffectProcessor(new TrackingErrorShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(BandPosition) / 100f, V(BandHeight) / 100f, V(Displacement), V(LumaNoise) / 100f, V(ChromaNoise) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(BandPosition) / 100f, V(BandHeight) / 100f, V(Displacement), V(LumaNoise) / 100f, V(ChromaNoise) / 100f, V(Speed) * frame, V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [BandPosition, BandHeight, Displacement, LumaNoise, ChromaNoise, Speed, Seed];

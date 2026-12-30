@@ -136,6 +136,7 @@ Q = 0.211R' - 0.523G' + 0.312B'
 
 ## 6. 工学的根拠と資料
 
+1. Microsoft Learn, [Custom effects](https://learn.microsoft.com/en-us/windows/win32/direct2d/custom-effects). `SCENE_POSITION`のターゲット全体座標、入力矩形の境界、出力矩形との対応。
 1. Canadian Conservation Institute, *The Digitization of VHS Videotapes – Technical Bulletin 31*. Tracking error、head switching noise、time-base error等のVHS劣化現象。https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/digitization-vhs-video-tapes.html
 2. Keith Jack, *Video Demystified*. NTSCの色副搬送波、色相と位相、彩度と振幅、Yと変調色信号の合成。
 3. Texas Instruments, *SLOA040 – Measuring Differential Gain and Phase*, Appendix A “A Primer for the Composite Video Signal”. 色バースト、色副搬送波、直交復調の回路背景。https://www.ti.com/lit/an/sloa040/sloa040.pdf

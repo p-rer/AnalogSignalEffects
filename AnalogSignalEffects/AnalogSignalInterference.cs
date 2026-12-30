@@ -80,7 +80,7 @@ internal sealed class AnalogSignalInterferenceShader : SignalShaderBase<AnalogSi
             [CustomEffectProperty(PropertyType.Float, 4)]
             public float ChromaInterference { get => constants.ChromaInterference; set { constants.ChromaInterference = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 5)]
-            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            public float MotionOffset { get => constants.MotionOffset; set { constants.MotionOffset = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 6)]
             public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
 
@@ -108,7 +108,7 @@ internal sealed class AnalogSignalInterferenceShader : SignalShaderBase<AnalogSi
                 public float VerticalDrift;
                 public float Bandwidth;
                 public float ChromaInterference;
-                public float Speed;
+                public float MotionOffset;
                 public float Seed;
             public float TimeSeconds;
         }

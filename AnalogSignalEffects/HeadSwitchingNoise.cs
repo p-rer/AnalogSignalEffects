@@ -31,7 +31,7 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation EdgeIrregularity { get; set; } = new(35, 0, 100);
 
-    [Display(Name = "ノイズパターンの移動速度", Description = "ヘッド切替領域のノイズパターンが水平方向へ移動する速度です。")]
+    [Display(Name = "ノイズパターンの移動速度", Description = "正値で右方向、負値で左方向へヘッド切替領域のノイズが移動します。")]
     [AnimationSlider("F1", "px/frame", -20, 20)]
     public Animation Speed { get; set; } = new(1, -20, 20);
 

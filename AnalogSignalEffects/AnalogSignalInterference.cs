@@ -35,7 +35,7 @@ public sealed class AnalogSignalInterference : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ChromaInterference { get; set; } = new(30, 0, 100);
 
-    [Display(Name = "干渉パターンの移動速度", Description = "干渉波形が水平方向へ移動する速度です。")]
+    [Display(Name = "干渉パターンの移動速度", Description = "正値で右方向、負値で左方向へ干渉波形が移動します。")]
     [AnimationSlider("F1", "px/frame", -20, 20)]
     public Animation Speed { get; set; } = new(1, -20, 20);
 

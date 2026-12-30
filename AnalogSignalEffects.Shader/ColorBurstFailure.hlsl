@@ -10,11 +10,16 @@ cbuffer constants : register(b0) {
  float Speed : packoffset(c1.y);
  float Seed : packoffset(c1.z);
  float TimeSeconds : packoffset(c1.w);
+ float SceneLeft : packoffset(c2.x);
+ float SceneTop : packoffset(c2.y);
+ float SceneWidth : packoffset(c2.z);
+ float SceneHeight : packoffset(c2.w);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  if (ChromaGain <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds*max(Speed,0.0);
- float lineIndex=floor(scene.y);
+ float2 imagePosition=scene.xy-float2(SceneLeft,SceneTop);
+ float lineIndex=floor(imagePosition.y);
  float lineNoise=(ASE_Noise1(lineIndex*0.31+t*0.7,Seed)-0.5)*2.0;
  float phase=PhaseOffset*0.0174532925+PhaseWobble*0.0174532925*(0.65*sin(t*2.0)+0.35*lineNoise);
  float dropoutNoise=ASE_Noise1(lineIndex*0.13+t*1.2,Seed+3.0);

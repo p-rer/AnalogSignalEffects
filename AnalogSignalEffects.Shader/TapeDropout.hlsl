@@ -34,7 +34,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
   float vertical=1.0-smoothstep(ThicknessPixels*0.5,ThicknessPixels*0.5+1.0,abs(y-yy));
   float horizontal=step(start,x)*step(x,start+len);
   float m=vertical*horizontal*active;
-  if(m>mask){mask=m;float toneA=ASE_Hash(float2(fi+101.0,bucket),Seed+17.0);float toneB=ASE_Hash(float2(fi+101.0,bucket+1.0),Seed+17.0);tone=step(1.0-saturate(WhiteBias),lerp(toneA,toneB,blend));}
+  if(m>mask){mask=m;float toneA=ASE_Hash(float2(fi+101.0,bucket),Seed+17.0);float toneB=ASE_Hash(float2(fi+101.0,bucket+1.0),Seed+17.0);tone=lerp(step(1.0-saturate(WhiteBias),toneA),step(1.0-saturate(WhiteBias),toneB),blend);}
  }
  float4 src=InputTexture.Sample(InputSampler,uv0.xy);
  if (Count <= 0.0) return src;

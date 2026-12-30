@@ -1,4 +1,5 @@
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows;
 using Vortice;
 using Vortice.Direct2D1;
@@ -176,6 +177,23 @@ internal static class SignalShaderResources
         stream.CopyTo(memory);
         return memory.ToArray();
     }
+}
+
+[StructLayout(LayoutKind.Sequential)]
+internal struct SignalSceneBounds
+{
+    public float Left;
+    public float Top;
+    public float Width;
+    public float Height;
+
+    public static SignalSceneBounds From(RawRect rect) => new()
+    {
+        Left = rect.Left,
+        Top = rect.Top,
+        Width = Math.Max(rect.Right - rect.Left, 1),
+        Height = Math.Max(rect.Bottom - rect.Top, 1)
+    };
 }
 
 internal static class SignalRect

@@ -10,32 +10,32 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Sync Loss", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.SyncLoss), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class SyncLoss : VideoEffectBase
 {
-    public override string Label => "Sync Loss";
+    public override string Label => Localize.SyncLoss;
 
-    [Display(Name = "水平同期の乱れ", Description = "走査線ごとの横方向の位置ずれです。")]
+    [Display(Name = nameof(Localize.SyncLossHorizontalInstability), Description = nameof(Localize.SyncLossHorizontalInstabilityDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "px", 0, 40)]
     public Animation HorizontalInstability { get; set; } = new(4, 0, 40);
 
-    [Display(Name = "垂直位置のずれ", Description = "垂直同期の不安定さによる画面全体の上下移動です。")]
+    [Display(Name = nameof(Localize.SyncLossVerticalHold), Description = nameof(Localize.SyncLossVerticalHoldDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "px", -30, 30)]
     public Animation VerticalHold { get; set; } = new(0, -30, 30);
 
-    [Display(Name = "垂直同期の揺れ", Description = "垂直同期が不安定になったときの上下方向の揺れ幅です。")]
+    [Display(Name = nameof(Localize.SyncLossVerticalInstability), Description = nameof(Localize.SyncLossVerticalInstabilityDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "px", 0, 30)]
     public Animation VerticalInstability { get; set; } = new(3, 0, 30);
 
-    [Display(Name = "同期復帰時の揺れ", Description = "同期が戻る際に画面位置が減衰しながら揺れる量です。")]
+    [Display(Name = nameof(Localize.SyncLossRecoveryWobble), Description = nameof(Localize.SyncLossRecoveryWobbleDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "px", 0, 30)]
     public Animation RecoveryWobble { get; set; } = new(4, 0, 30);
 
-    [Display(Name = "部分的な同期崩れ", Description = "一部の走査区間に生じる不連続な横ずれです。")]
+    [Display(Name = nameof(Localize.SyncLossTearStrength), Description = nameof(Localize.SyncLossTearStrengthDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "px", 0, 100)]
     public Animation TearStrength { get; set; } = new(12, 0, 100);
 
-    [Display(Name = "時間変化速度", Description = "同期位置の時間方向の変動速度です。")]
+    [Display(Name = nameof(Localize.SyncLossSpeed), Description = nameof(Localize.SyncLossSpeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F2", "x", 0, 4)]
     public Animation Speed { get; set; } = new(1, 0, 4);
 

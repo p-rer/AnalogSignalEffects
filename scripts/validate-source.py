@@ -184,11 +184,11 @@ for name in SCENE_RECT_EFFECTS:
     if "SignalSceneBounds.From(outputRect)" not in cs:
         fail(f"{name}: full output rectangle is not captured for image-local coordinates")
     for field in ("SceneLeft", "SceneTop", "SceneWidth", "SceneHeight"):
-        if not re.search(rf"float\\s+{field}\\s*:\\s*packoffset", hlsl):
+        if not re.search(rf"float\s+{field}\s*:\s*packoffset", hlsl):
             fail(f"{name}: HLSL scene-bound field {field} is missing")
-    if re.search(r"1\\.0\\s*/\\s*max\\(uv0\\.[zw]", hlsl):
+    if re.search(r"1\.0\s*/\s*max\(uv0\.[zw]", hlsl):
         fail(f"{name}: image dimensions are incorrectly inferred from tile texel scale")
-    if re.search(r"scene\\.y\\s*\\*\\s*uv0\\.w|scene\\.x\\s*\\*\\s*uv0\\.z", hlsl):
+    if re.search(r"scene\.y\s*\*\s*uv0\.w|scene\.x\s*\*\s*uv0\.z", hlsl):
         fail(f"{name}: absolute scene coordinates are incorrectly normalized with TEXCOORD0 scale")
 
 if "imageUv.y-bandCenter" not in (ROOT / "AnalogSignalEffects.Shader" / "TrackingError.hlsl").read_text(encoding="utf-8-sig"):

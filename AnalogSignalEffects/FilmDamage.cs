@@ -10,44 +10,44 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Film Damage", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.FilmDamage), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class FilmDamage : VideoEffectBase
 {
-    public override string Label => "Film Damage";
+    public override string Label => Localize.FilmDamage;
 
-    [Display(Name = "縦傷の密度", Description = "フィルム上の細長い傷が現れる頻度です。")]
+    [Display(Name = nameof(Localize.FilmDamageScratchDensity), Description = nameof(Localize.FilmDamageScratchDensityDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ScratchDensity { get; set; } = new(24, 0, 100);
 
-    [Display(Name = "埃の密度", Description = "画面内に埃や小さな汚れが現れる頻度です。")]
+    [Display(Name = nameof(Localize.FilmDamageDustDensity), Description = nameof(Localize.FilmDamageDustDensityDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation DustDensity { get; set; } = new(20, 0, 100);
 
-    [Display(Name = "傷・汚れの濃さ", Description = "傷や埃が映像に与える明暗差です。")]
+    [Display(Name = nameof(Localize.FilmDamageScratchContrast), Description = nameof(Localize.FilmDamageScratchContrastDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ScratchContrast { get; set; } = new(55, 0, 100);
 
-    [Display(Name = "縦傷の太さ", Description = "フィルム上の縦傷の幅です。")]
+    [Display(Name = nameof(Localize.FilmDamageScratchWidth), Description = nameof(Localize.FilmDamageScratchWidthDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", 0.3, 5)]
     public Animation ScratchWidth { get; set; } = new(1.2, 0.3, 5);
 
-    [Display(Name = "埃の大きさ", Description = "埃や小さな汚れの大きさです。")]
+    [Display(Name = nameof(Localize.FilmDamageDustSize), Description = nameof(Localize.FilmDamageDustSizeDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", 0.5, 10)]
     public Animation DustSize { get; set; } = new(2, 0.5, 10);
 
-    [Display(Name = "フレームの揺れ", Description = "フィルムゲート内で生じる水平・垂直の位置変動と微小な回転です。")]
+    [Display(Name = nameof(Localize.FilmDamageFrameJitter), Description = nameof(Localize.FilmDamageFrameJitterDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", 0, 12)]
     public Animation FrameJitter { get; set; } = new(0.8, 0, 12);
 
-    [Display(Name = "露光の揺らぎ", Description = "撮影・投影時の光源やフィルム送りに由来する低速・高速の露光変動です。")]
+    [Display(Name = nameof(Localize.FilmDamageExposureFlicker), Description = nameof(Localize.FilmDamageExposureFlickerDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ExposureFlicker { get; set; } = new(12, 0, 100);
 
-    [Display(Name = "フィルム送り速度", Description = "正値で下方向、負値で上方向へフィルム上の傷や埃が移動します。")]
+    [Display(Name = nameof(Localize.FilmDamageSpeed), Description = nameof(Localize.FilmDamageSpeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "px/frame", -20, 20)]
     public Animation Speed { get; set; } = new(1, -20, 20);
 
-    [Display(Name = "シード", Description = "傷や埃の位置を決める値です。")]
+    [Display(Name = nameof(Localize.FilmDamageSeed), Description = nameof(Localize.FilmDamageSeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "", 0, 9999)]
     public Animation Seed { get; set; } = new(67, 0, 9999);
 

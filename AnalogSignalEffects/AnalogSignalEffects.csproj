@@ -4,7 +4,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <UseWpf>true</UseWpf>
-    <Version>0.1.0</Version>
+    <Version>1.0.0</Version>
     <RootNamespace>AnalogSignalEffects</RootNamespace>
   </PropertyGroup>
   <ItemGroup>

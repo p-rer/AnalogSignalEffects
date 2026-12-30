@@ -200,16 +200,6 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
         }
 
         [CustomEffectProperty(PropertyType.Float, 8)]
-        public float FrameJitterSpeed
-        {
-            get => constants.FrameJitterSpeed;
-            set
-            {
-                constants.FrameJitterSpeed = value;
-                UpdateConstants();
-            }
-        }
-
         public float Seed
         {
             get => constants.Seed;
@@ -232,7 +222,7 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
         }
 
         [CustomEffectProperty(PropertyType.Float, 10)]
-        public float FrameJitterSpeedProperty
+        public float FrameJitterSpeed
         {
             get => constants.FrameJitterSpeed;
             set

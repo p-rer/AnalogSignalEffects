@@ -93,6 +93,8 @@ internal sealed class TapeDropoutShader : SignalShaderBase<TapeDropoutShader.Eff
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
         {
             base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
+            constants.SceneBounds = SignalSceneBounds.From(outputRect);
+            UpdateConstants();
         }
 
         public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
@@ -115,9 +117,9 @@ internal sealed class TapeDropoutShader : SignalShaderBase<TapeDropoutShader.Eff
                 public float Speed;
                 public float Seed;
             public float TimeSeconds;
-            public float Padding0;
-            public float Padding1;
-            public float Padding2;
+            
+            public SignalSceneBounds SceneBounds;
+            public float Padding0, Padding1, Padding2;
         }
     }
 }

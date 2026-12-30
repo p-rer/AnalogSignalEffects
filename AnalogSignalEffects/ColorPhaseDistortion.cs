@@ -41,12 +41,15 @@ public sealed class ColorPhaseDistortion : VideoEffectBase
 
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
 
-    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
-        new SignalEffectProcessor(new ColorPhaseDistortionShader(devices), (frame, duration, fps) =>
+    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices)
+    {
+        var motion = new AnimationMotionIntegrator(() => Speed);
+        return new SignalEffectProcessor(new ColorPhaseDistortionShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(HorizontalPhase), V(LinePhase), V(WaveAmount), V(WaveScale), V(Speed) * frame, V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(HorizontalPhase), V(LinePhase), V(WaveAmount), V(WaveScale), motion.GetDisplacement(frame, duration, fps), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
+    }
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [HorizontalPhase, LinePhase, WaveAmount, WaveScale, Speed, Seed];
 }

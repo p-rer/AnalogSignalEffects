@@ -88,7 +88,7 @@ public sealed class SyncLoss : VideoEffectBase
             [StructLayout(LayoutKind.Sequential)]
             private struct Constants
             {
-                public float HorizontalInstability, VerticalHold, TearStrength, TimeSeconds, VerticalInstability, RecoveryWobble, Padding0, Padding1;
+                public float HorizontalInstability, VerticalHold, TearStrength, TimeSeconds, VerticalInstability, RecoveryWobble;
                 public SignalSceneBounds SceneBounds;
                 public float Padding0, Padding1;
             }

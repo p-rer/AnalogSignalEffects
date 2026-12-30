@@ -38,11 +38,13 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
     straight2 *= step(1.0e-5, echo2.a);
     float3 rotated1 = ASE_RotateChroma(straight1, Echo1Phase, 1.0);
     float3 rotated2 = ASE_RotateChroma(straight2, Echo2Phase, 1.0);
-    float outputAlpha = saturate(source.a + echo1.a * gain1 + echo2.a * gain2);
-    float3 outputRgb = source.rgb
+    float weightedAlpha = source.a + echo1.a * gain1 + echo2.a * gain2;
+    float outputAlpha = saturate(weightedAlpha);
+    float3 weightedRgb = source.rgb
         + rotated1 * echo1.a * gain1
         + rotated2 * echo2.a * gain2;
-    outputRgb = min(saturate(outputRgb), outputAlpha.xxx);
+    float3 mixedRgb = weightedRgb / max(weightedAlpha, 1.0e-5);
+    float3 outputRgb = min(saturate(mixedRgb) * outputAlpha, outputAlpha.xxx);
 
     return float4(outputRgb, outputAlpha);
 }

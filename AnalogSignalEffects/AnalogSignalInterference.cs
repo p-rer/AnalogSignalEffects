@@ -60,7 +60,7 @@ public sealed class AnalogSignalInterference : VideoEffectBase
 
 internal sealed class AnalogSignalInterferenceShader : SignalShaderBase<AnalogSignalInterferenceShader.EffectImpl>
 {
-    public AnalogSignalInterferenceShader(IGraphicsDevicesAndContext devices) : base(devices) { }
+    public AnalogSignalInterferenceShader(IGraphicsDevicesAndContext devices) : base(devices, sceneBoundsPropertyIndex: 8) { }
 
     [CustomEffect(1)]
     public sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
@@ -87,12 +87,14 @@ internal sealed class AnalogSignalInterferenceShader : SignalShaderBase<AnalogSi
         [CustomEffectProperty(PropertyType.Float, 7)]
         public float TimeSeconds { get => constants.TimeSeconds; set { constants.TimeSeconds = value; UpdateConstants(); } }
 
-        public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
-        {
-            base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
-            constants.SceneBounds = SignalSceneBounds.From(inputRects[0]);
-            UpdateConstants();
-        }
+            [CustomEffectProperty(PropertyType.Float, 8)]
+            public float SceneLeft { get => constants.SceneBounds.Left; set { constants.SceneBounds.Left = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 9)]
+            public float SceneTop { get => constants.SceneBounds.Top; set { constants.SceneBounds.Top = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 10)]
+            public float SceneWidth { get => constants.SceneBounds.Width; set { constants.SceneBounds.Width = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 11)]
+            public float SceneHeight { get => constants.SceneBounds.Height; set { constants.SceneBounds.Height = value; UpdateConstants(); } }
 
         public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
         {

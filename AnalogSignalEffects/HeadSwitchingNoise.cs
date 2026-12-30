@@ -16,8 +16,8 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
     public override string Label => "Head Switching Noise";
 
     [Display(Name = "画面下部の帯の高さ", Description = "ヘッド切替時に信号が不安定になる下端領域の高さです。")]
-    [AnimationSlider("F0", "%", 0.1, 5)]
-    public Animation BandHeight { get; set; } = new(1, 0.1, 5);
+    [AnimationSlider("F0", "px", 1, 500)]
+    public Animation BandHeight { get; set; } = new(12, 1, 500);
 
     [Display(Name = "横方向のずれ", Description = "下端領域の走査線が横にずれる量です。")]
     [AnimationSlider("F0", "px", 0, 80)]
@@ -43,7 +43,7 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
         return new SignalEffectProcessor(new HeadSwitchingNoiseShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(BandHeight) / 100f, V(HorizontalJitter), V(NoiseAmount) / 100f, V(EdgeIrregularity) / 100f, V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(BandHeight), V(HorizontalJitter), V(NoiseAmount) / 100f, V(EdgeIrregularity) / 100f, V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
     }
 
@@ -52,7 +52,7 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
 
 internal sealed class HeadSwitchingNoiseShader : SignalShaderBase<HeadSwitchingNoiseShader.EffectImpl>
 {
-    public HeadSwitchingNoiseShader(IGraphicsDevicesAndContext devices) : base(devices) { }
+    public HeadSwitchingNoiseShader(IGraphicsDevicesAndContext devices) : base(devices, sceneBoundsPropertyIndex: 6) { }
 
     [CustomEffect(1)]
     public sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
@@ -75,12 +75,14 @@ internal sealed class HeadSwitchingNoiseShader : SignalShaderBase<HeadSwitchingN
         [CustomEffectProperty(PropertyType.Float, 5)]
         public float TimeSeconds { get => constants.TimeSeconds; set { constants.TimeSeconds = value; UpdateConstants(); } }
 
-        public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
-        {
-            base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
-            constants.SceneBounds = SignalSceneBounds.From(inputRects[0]);
-            UpdateConstants();
-        }
+            [CustomEffectProperty(PropertyType.Float, 6)]
+            public float SceneLeft { get => constants.SceneBounds.Left; set { constants.SceneBounds.Left = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 7)]
+            public float SceneTop { get => constants.SceneBounds.Top; set { constants.SceneBounds.Top = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 8)]
+            public float SceneWidth { get => constants.SceneBounds.Width; set { constants.SceneBounds.Width = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 9)]
+            public float SceneHeight { get => constants.SceneBounds.Height; set { constants.SceneBounds.Height = value; UpdateConstants(); } }
 
         public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
         {

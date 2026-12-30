@@ -54,7 +54,7 @@ public sealed class SyncLoss : VideoEffectBase
 
     private sealed class SyncLossShader : SignalShaderBase<SyncLossShader.EffectImpl>
     {
-        public SyncLossShader(IGraphicsDevicesAndContext devices) : base(devices) { }
+        public SyncLossShader(IGraphicsDevicesAndContext devices) : base(devices, sceneBoundsPropertyIndex: 6) { }
         [CustomEffect(1)]
         public sealed class EffectImpl : D2D1CustomShaderEffectImplBase<EffectImpl>
         {
@@ -68,14 +68,16 @@ public sealed class SyncLoss : VideoEffectBase
             [CustomEffectProperty(PropertyType.Float, 4)] public float VerticalInstability { get => constants.VerticalInstability; set { constants.VerticalInstability = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 5)] public float RecoveryWobble { get => constants.RecoveryWobble; set { constants.RecoveryWobble = value; UpdateConstants(); } }
 
-            public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
-            {
-                base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
-                constants.SceneBounds = SignalSceneBounds.From(inputRects[0]);
-                UpdateConstants();
-            }
+                [CustomEffectProperty(PropertyType.Float, 6)]
+            public float SceneLeft { get => constants.SceneBounds.Left; set { constants.SceneBounds.Left = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 7)]
+            public float SceneTop { get => constants.SceneBounds.Top; set { constants.SceneBounds.Top = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 8)]
+            public float SceneWidth { get => constants.SceneBounds.Width; set { constants.SceneBounds.Width = value; UpdateConstants(); } }
+            [CustomEffectProperty(PropertyType.Float, 9)]
+            public float SceneHeight { get => constants.SceneBounds.Height; set { constants.SceneBounds.Height = value; UpdateConstants(); } }
 
-            public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
+        public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
             {
                 base.MapOutputRectToInputRects(outputRect, inputRects);
                 var x = MathF.Abs(constants.HorizontalInstability) * 1.2f + MathF.Abs(constants.TearStrength);

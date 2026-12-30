@@ -17,12 +17,12 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  if (HorizontalJitter <= 0.0 && NoiseAmount <= 0.0 && EdgeIrregularity <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds;
  float2 imagePosition=scene.xy-float2(SceneLeft,SceneTop);
- float2 imageUv=imagePosition/float2(max(SceneWidth,1.0),max(SceneHeight,1.0));
  float lineIndex=floor(imagePosition.y);
  float edgeNoise=(ASE_Noise1(imagePosition.x*0.025+t*0.12,Seed)-0.5)*2.0;
- float boundary=1.0-BandHeight+EdgeIrregularity*0.005*edgeNoise;
- float feather=1.0/max(SceneHeight,1.0);
- float mask=smoothstep(boundary-feather,boundary+feather,imageUv.y);
+ float bandHeight=max(BandHeight,0.0);
+ float edgeVariation=EdgeIrregularity*min(bandHeight*0.25,8.0)*edgeNoise;
+ float boundary=SceneHeight-bandHeight+edgeVariation;
+ float mask=smoothstep(boundary-1.0,boundary+1.0,imagePosition.y);
  float lineNoise=(ASE_Noise1(lineIndex*0.27+t*2.0,Seed+9.0)-0.5)*2.0;
  float2 uv=uv0.xy+float2(HorizontalJitter*lineNoise*mask*uv0.z,0.0);
  float4 src=ASE_Unpremultiply(InputTexture.Sample(InputSampler,uv));

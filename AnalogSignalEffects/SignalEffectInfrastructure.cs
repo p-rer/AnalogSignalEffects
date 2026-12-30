@@ -187,12 +187,12 @@ internal struct SignalSceneBounds
     public float Width;
     public float Height;
 
-    public static SignalSceneBounds From(RawRect rect) => new()
+    public static SignalSceneBounds From(RawRectF rect, float scaleX, float scaleY) => new()
     {
-        Left = rect.Left,
-        Top = rect.Top,
-        Width = Math.Max(rect.Right - rect.Left, 1),
-        Height = Math.Max(rect.Bottom - rect.Top, 1)
+        Left = rect.Left * scaleX,
+        Top = rect.Top * scaleY,
+        Width = Math.Max((rect.Right - rect.Left) * scaleX, 1f),
+        Height = Math.Max((rect.Bottom - rect.Top) * scaleY, 1f)
     };
 }
 

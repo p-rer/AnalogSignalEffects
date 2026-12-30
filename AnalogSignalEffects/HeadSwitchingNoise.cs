@@ -74,7 +74,7 @@ internal sealed class HeadSwitchingNoiseShader : SignalShaderBase<HeadSwitchingN
             [CustomEffectProperty(PropertyType.Float, 3)]
             public float EdgeIrregularity { get => constants.EdgeIrregularity; set { constants.EdgeIrregularity = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 4)]
-            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            public float MotionOffset { get => constants.MotionOffset; set { constants.MotionOffset = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 5)]
             public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
 
@@ -101,7 +101,7 @@ internal sealed class HeadSwitchingNoiseShader : SignalShaderBase<HeadSwitchingN
                 public float HorizontalJitter;
                 public float NoiseAmount;
                 public float EdgeIrregularity;
-                public float Speed;
+                public float MotionOffset;
                 public float Seed;
             public float TimeSeconds;
             public float Padding0;

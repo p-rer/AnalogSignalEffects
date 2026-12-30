@@ -15,13 +15,13 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float t=TimeSeconds;
  float xpix=scene.x-MotionOffset;
  float lineIndex=floor(scene.y);
- float edgeNoise=(ASE_Noise1(xpix*0.025+t*2.0,Seed)-0.5)*2.0;
+ float edgeNoise=(ASE_Noise1(xpix*0.025,Seed)-0.5)*2.0;
  float boundary=1.0-BandHeight+EdgeIrregularity*0.04*edgeNoise;
  float mask=smoothstep(boundary-uv0.w*2.0,boundary+uv0.w*2.0,scene.y*uv0.w);
- float lineNoise=(ASE_Noise1(lineIndex*0.27+t*8.0,Seed+9.0)-0.5)*2.0;
+ float lineNoise=(ASE_Noise1(lineIndex*0.27,Seed+9.0)*(0.85+0.15*ASE_Noise1(t*2.0,Seed+10.0))-0.5)*2.0;
  float2 uv=uv0.xy+float2(HorizontalJitter*lineNoise*mask*uv0.z,0.0);
  float4 src=ASE_Unpremultiply(InputTexture.Sample(InputSampler,uv));
- float carrier=sin(xpix*0.73+lineIndex*1.7+t*9.0);
+ float carrier=sin(xpix*0.73+lineIndex*1.7);
  float3 yiq=ASE_RGBToYIQ(src.rgb);
  yiq.x+=mask*NoiseAmount*(lineNoise*0.18+carrier*0.08);
  yiq.yz*=1.0-mask*NoiseAmount*0.35;

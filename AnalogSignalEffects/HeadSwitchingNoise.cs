@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect(nameof(Localize.HeadSwitchingNoise), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.HeadSwitchingNoise), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false, ResourceType = typeof(Localize))]
 public sealed class HeadSwitchingNoise : VideoEffectBase
 {
     public override string Label => Localize.HeadSwitchingNoise;

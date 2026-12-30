@@ -35,9 +35,9 @@ public sealed class AnalogSignalInterference : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ChromaInterference { get; set; } = new(30, 0, 100);
 
-    [Display(Name = "干渉の変化速度", Description = "干渉パターンが時間方向に流れる速度です。")]
-    [AnimationSlider("F1", "x", 0, 5)]
-    public Animation Speed { get; set; } = new(1, 0, 5);
+    [Display(Name = "干渉パターンの移動速度", Description = "干渉波形が水平方向へ移動する速度です。")]
+    [AnimationSlider("F1", "px/frame", -20, 20)]
+    public Animation Speed { get; set; } = new(1, -20, 20);
 
     [Display(Name = "模様の種", Description = "走査線ごとのノイズパターンを決める値です。")]
     [AnimationSlider("F0", "", 0, 9999)]
@@ -49,7 +49,7 @@ public sealed class AnalogSignalInterference : VideoEffectBase
         new SignalEffectProcessor(new AnalogSignalInterferenceShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(Strength) / 100f, V(Frequency), V(VerticalDrift), V(Bandwidth) / 100f, V(ChromaInterference) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(Strength) / 100f, V(Frequency), V(VerticalDrift), V(Bandwidth) / 100f, V(ChromaInterference) / 100f, V(Speed) * frame, V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [Strength, Frequency, VerticalDrift, Bandwidth, ChromaInterference, Speed, Seed];

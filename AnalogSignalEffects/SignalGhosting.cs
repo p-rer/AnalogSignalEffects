@@ -10,40 +10,40 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Signal Ghosting", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.SignalGhosting), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class SignalGhosting : VideoEffectBase
 {
-    public override string Label => "Signal Ghosting";
+    public override string Label => Localize.SignalGhosting;
 
-    [Display(Name = "反射像1の水平ずれ", Description = "主映像から反射像までの水平距離です。")]
+    [Display(Name = nameof(Localize.SignalGhostingEcho1X), Description = nameof(Localize.SignalGhostingEcho1XDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", -80, 80)]
     public Animation Echo1X { get; set; } = new(8, -80, 80);
 
-    [Display(Name = "反射像1の垂直ずれ", Description = "反射像の垂直方向のずれです。")]
+    [Display(Name = nameof(Localize.SignalGhostingEcho1Y), Description = nameof(Localize.SignalGhostingEcho1YDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", -20, 20)]
     public Animation Echo1Y { get; set; } = new(0, -20, 20);
 
-    [Display(Name = "反射像1の強さ", Description = "遅延した複製信号の混ざり具合です。")]
+    [Display(Name = nameof(Localize.SignalGhostingEcho1Gain), Description = nameof(Localize.SignalGhostingEcho1GainDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 75)]
     public Animation Echo1Gain { get; set; } = new(18, 0, 75);
 
-    [Display(Name = "反射像1の色相ずれ", Description = "反射像の色差成分に加える位相回転です。")]
+    [Display(Name = nameof(Localize.SignalGhostingEcho1Phase), Description = nameof(Localize.SignalGhostingEcho1PhaseDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "°", -180, 180)]
     public Animation Echo1Phase { get; set; } = new(0, -180, 180);
 
-    [Display(Name = "反射像2の水平ずれ", Description = "2つ目の反射像の水平距離です。")]
+    [Display(Name = nameof(Localize.SignalGhostingEcho2X), Description = nameof(Localize.SignalGhostingEcho2XDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", -80, 80)]
     public Animation Echo2X { get; set; } = new(16, -80, 80);
 
-    [Display(Name = "反射像2の垂直ずれ", Description = "2つ目の反射像の垂直方向のずれです。")]
+    [Display(Name = nameof(Localize.SignalGhostingEcho2Y), Description = nameof(Localize.SignalGhostingEcho2YDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", -20, 20)]
     public Animation Echo2Y { get; set; } = new(0, -20, 20);
 
-    [Display(Name = "反射像2の強さ", Description = "2つ目の遅延複製信号の混ざり具合です。")]
+    [Display(Name = nameof(Localize.SignalGhostingEcho2Gain), Description = nameof(Localize.SignalGhostingEcho2GainDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 40)]
     public Animation Echo2Gain { get; set; } = new(0, 0, 40);
 
-    [Display(Name = "反射像2の色相ずれ", Description = "2つ目の反射像の色差成分に加える位相回転です。")]
+    [Display(Name = nameof(Localize.SignalGhostingEcho2Phase), Description = nameof(Localize.SignalGhostingEcho2PhaseDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "°", -180, 180)]
     public Animation Echo2Phase { get; set; } = new(0, -180, 180);
 

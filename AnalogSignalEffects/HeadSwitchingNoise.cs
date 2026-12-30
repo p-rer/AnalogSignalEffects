@@ -41,12 +41,15 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
 
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
 
-    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
-        new SignalEffectProcessor(new HeadSwitchingNoiseShader(devices), (frame, duration, fps) =>
+    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices)
+    {
+        var motion = new AnimationMotionIntegrator(() => Speed);
+        return new SignalEffectProcessor(new HeadSwitchingNoiseShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(BandHeight) / 100f, V(HorizontalJitter), V(NoiseAmount) / 100f, V(EdgeIrregularity) / 100f, V(Speed) * frame, V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(BandHeight) / 100f, V(HorizontalJitter), V(NoiseAmount) / 100f, V(EdgeIrregularity) / 100f, motion.GetDisplacement(frame, duration, fps), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
+    }
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [BandHeight, HorizontalJitter, NoiseAmount, EdgeIrregularity, Speed, Seed];
 }

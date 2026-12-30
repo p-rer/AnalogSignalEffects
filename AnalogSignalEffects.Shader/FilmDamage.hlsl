@@ -86,7 +86,8 @@ float4 main(float4 pos : SV_POSITION, float4 scene : SCENE_POSITION, float4 uv0 
         [unroll] for (int cx = -1; cx <= 1; cx++)
         {
             float2 cell = dustCell + float2((float)cx, (float)cy);
-            float dustActive = step(ASE_Hash(cell, Seed + 101.0), saturate(DustDensity * 0.16));
+            float densityRandom = ASE_Hash(cell, Seed + 101.0);
+            float dustActive = step(densityRandom, saturate(DustDensity * 0.16));
             if (dustActive > 0.0)
             {
                 float2 center = (cell + float2(
@@ -99,7 +100,7 @@ float4 main(float4 pos : SV_POSITION, float4 scene : SCENE_POSITION, float4 uv0 
                 float radius = max(DustSize, 0.1) * sizeScale;
                 float aspect = 0.45 + 1.35 * ASE_Hash(cell + 67.0, Seed + 127.0);
                 float radial = length(delta / float2(radius * aspect, radius));
-                float contour = sin(delta.x * 0.63 + dustActive * 8.0) * sin(delta.y * 0.71 + dustActive * 11.0) * 0.10
+                float contour = sin(delta.x * 0.63 + densityRandom * 8.0) * sin(delta.y * 0.71 + densityRandom * 11.0) * 0.10
                     + (ASE_Hash(cell + 79.0, Seed + 131.0) - 0.5) * 0.08;
                 float spot = 1.0 - smoothstep(0.78 + contour, 1.08 + contour, radial);
                 float polarity = ASE_Hash(cell + 89.0, Seed + 137.0);

@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.cso
+Debug/
+Release/
+test-assets/
+artifacts/

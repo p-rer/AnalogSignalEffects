@@ -12,10 +12,11 @@ cbuffer constants : register(b0) {
  float VariationSpeed : packoffset(c1.w);
  float Seed : packoffset(c2.x);
  float TimeSeconds : packoffset(c2.y);
- float SceneLeft : packoffset(c2.z);
- float SceneTop : packoffset(c2.w);
- float SceneWidth : packoffset(c3.x);
- float SceneHeight : packoffset(c3.y);
+ float FrameJitterSpeed : packoffset(c2.z);
+ float SceneLeft : packoffset(c2.w);
+ float SceneTop : packoffset(c3.x);
+ float SceneWidth : packoffset(c3.y);
+ float SceneHeight : packoffset(c3.z);
 };
 
 float2 ASE_RotateFilm(float2 value, float angle)
@@ -53,9 +54,10 @@ float4 main(float4 pos : SV_POSITION, float4 scene : SCENE_POSITION, float4 uv0 
     float screenWidth = max(SceneWidth, 1.0);
     float screenHeight = max(SceneHeight, 1.0);
     // Film-gate weave moves the image and its physical defects as one film plane.
-    float weaveX = (ASE_Noise1(t * 2.7, Seed + 61.0) - 0.5) * 2.0;
-    float weaveY = (ASE_Noise1(t * 2.1, Seed + 67.0) - 0.5) * 2.0;
-    float weaveRotation = (ASE_Noise1(t * 1.3, Seed + 71.0) - 0.5) * 2.0
+    float jitterTime = t * max(FrameJitterSpeed, 0.0);
+    float weaveX = (ASE_Noise1(jitterTime * 2.7, Seed + 61.0) - 0.5) * 2.0;
+    float weaveY = (ASE_Noise1(jitterTime * 2.1, Seed + 67.0) - 0.5) * 2.0;
+    float weaveRotation = (ASE_Noise1(jitterTime * 1.3, Seed + 71.0) - 0.5) * 2.0
         * FrameJitter * 0.000055;
     float2 centered = imagePosition - float2(screenWidth, screenHeight) * 0.5;
     float2 rotated = ASE_RotateFilm(centered, weaveRotation) - centered;

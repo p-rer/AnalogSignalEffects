@@ -31,9 +31,9 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation EdgeIrregularity { get; set; } = new(35, 0, 100);
 
-    [Display(Name = "変化速度", Description = "下端領域のノイズとずれの変化速度です。")]
-    [AnimationSlider("F1", "x", 0, 5)]
-    public Animation Speed { get; set; } = new(1, 0, 5);
+    [Display(Name = "ノイズパターンの移動速度", Description = "ヘッド切替領域のノイズパターンが水平方向へ移動する速度です。")]
+    [AnimationSlider("F1", "px/frame", -20, 20)]
+    public Animation Speed { get; set; } = new(1, -20, 20);
 
     [Display(Name = "模様の種", Description = "走査線ごとの乱れ方を決める値です。")]
     [AnimationSlider("F0", "", 0, 9999)]
@@ -45,7 +45,7 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
         new SignalEffectProcessor(new HeadSwitchingNoiseShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(BandHeight) / 100f, V(HorizontalJitter), V(NoiseAmount) / 100f, V(EdgeIrregularity) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(BandHeight) / 100f, V(HorizontalJitter), V(NoiseAmount) / 100f, V(EdgeIrregularity) / 100f, V(Speed) * frame, V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [BandHeight, HorizontalJitter, NoiseAmount, EdgeIrregularity, Speed, Seed];

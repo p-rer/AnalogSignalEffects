@@ -40,12 +40,12 @@ Direct2Dの`SCENE_POSITION.xy`は出力ターゲット上の絶対ピクセル�
 ## 5. 参照資料
 
 1. Canadian Conservation Institute, *The Digitization of VHS Videotapes – Technical Bulletin 31*. Dropout、Head Switching Noise、Tracking Error、Time Base Errorの原因と画像上の特徴を整理している。https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/digitization-vhs-video-tapes.html
-3. Microsoft Learn, [Custom effects](https://learn.microsoft.com/en-us/windows/win32/direct2d/custom-effects). `SCENE_POSITION`がターゲット全体の絶対ピクセル座標であること、`MapInputRectsToOutputRect`へ渡される入力矩形が入力画像全体の境界であること、シーン座標の範囲が返却された出力矩形に対応することを確認した。
-2. BAVC, *Head Switching Noise*. VHSのヘッド切替区間が垂直同期直前にあり、フルラスターデジタイズで画面下端に現れることを説明している。https://github.com/bavc/avaa/blob/master/_artifacts/head_switching_noise.md
-3. JVC, *Video Technical Guide VTG82063, Section 3 – Video Circuit*. VHS再生系のFM信号、ドロップアウト検出、直前の水平走査線を挿入するドロップアウト補償回路を説明している。https://decode-orc.github.io/analogue-video-specifications/vhs/JVC-Video-Technical-Guide-VTG82063/section-3/
-4. JVC, *Video Technical Guide VTG82063, Section 4 – Servo Circuit*. ドラムサーボとキャプスタンサーボによる回転ヘッド・テープ走行の速度および位相制御を説明している。https://decode-orc.github.io/analogue-video-specifications/vhs/JVC-Video-Technical-Guide-VTG82063/section-4/
-5. Keith Jack, *Video Demystified*. NTSCの色副搬送波、色相・位相、彩度・振幅、輝度と変調色信号の合成に関する基礎資料。
-6. Texas Instruments, *SLOA040 – Measuring Differential Gain and Phase*, Appendix A, “A Primer for the Composite Video Signal”. 色バースト、色副搬送波、直交復調の回路背景。https://www.ti.com/lit/an/sloa040/sloa040.pdf
+2. Microsoft Learn, [Custom effects](https://learn.microsoft.com/en-us/windows/win32/direct2d/custom-effects). `SCENE_POSITION`がターゲット全体の絶対ピクセル座標であること、`MapInputRectsToOutputRect`へ渡される入力矩形が入力画像全体の境界であること、シーン座標の範囲が返却された出力矩形に対応することを確認した。
+3. BAVC, *Head Switching Noise*. VHSのヘッド切替区間が垂直同期直前にあり、フルラスターデジタイズで画面下端に現れることを説明している。https://github.com/bavc/avaa/blob/master/_artifacts/head_switching_noise.md
+4. JVC, *Video Technical Guide VTG82063, Section 3 – Video Circuit*. VHS再生系のFM信号、ドロップアウト検出、直前の水平走査線を挿入するドロップアウト補償回路を説明している。https://decode-orc.github.io/analogue-video-specifications/vhs/JVC-Video-Technical-Guide-VTG82063/section-3/
+5. JVC, *Video Technical Guide VTG82063, Section 4 – Servo Circuit*. ドラムサーボとキャプスタンサーボによる回転ヘッド・テープ走行の速度および位相制御を説明している。https://decode-orc.github.io/analogue-video-specifications/vhs/JVC-Video-Technical-Guide-VTG82063/section-4/
+6. Keith Jack, *Video Demystified*. NTSCの色副搬送波、色相・位相、彩度・振幅、輝度と変調色信号の合成に関する基礎資料。
+7. Texas Instruments, *SLOA040 – Measuring Differential Gain and Phase*, Appendix A, “A Primer for the Composite Video Signal”. 色バースト、色副搬送波、直交復調の回路背景。https://www.ti.com/lit/an/sloa040/sloa040.pdf
 
 ## 6. 評価上の境界
 

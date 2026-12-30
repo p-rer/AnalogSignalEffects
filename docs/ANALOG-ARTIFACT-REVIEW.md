@@ -23,7 +23,7 @@
 
 Direct2Dの`SCENE_POSITION.xy`は出力ターゲット上の絶対ピクセル座標であり、画像左上を原点とする画像ローカル座標ではない。したがって、画像内の位置を`0～幅`・`0～高さ`として生成する処理に、そのまま絶対座標を渡すことはできない。
 
-各空間パターン系エフェクトでは、`MapInputRectsToOutputRect`で得た出力矩形の左上と幅・高さを定数バッファへ渡す。シェーダー内では`imagePosition = scene.xy - float2(SceneLeft, SceneTop)`により画像ローカル座標を求め、必要な場合は`imagePosition / float2(SceneWidth, SceneHeight)`で正規化する。これにより、画像が合成キャンバスのどこへ配置されてもパターンは画像内に固定され、タイル単位の入力テクスチャ座標に依存しない。
+各空間パターン系エフェクトでは、`MapInputRectsToOutputRect`に渡される`inputRects[0]`は入力画像全体の境界であるため、その左上と幅・高さを定数バッファへ渡す。シェーダー内では`imagePosition = scene.xy - float2(SceneLeft, SceneTop)`により画像ローカル座標を求め、必要な場合は`imagePosition / float2(SceneWidth, SceneHeight)`で正規化する。これにより、画像が合成キャンバスのどこへ配置されてもパターンは画像内に固定され、タイル単位の入力テクスチャ座標に依存しない。
 
 `TEXCOORD0.xy`は入力サンプル位置、`TEXCOORD0.zw`はピクセル変位をテクスチャ座標へ変換する係数としてのみ使用する。画像寸法を`1 / TEXCOORD0.zw`から逆算する処理は行わない。
 

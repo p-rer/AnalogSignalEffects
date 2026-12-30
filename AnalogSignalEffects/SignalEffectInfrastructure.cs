@@ -15,6 +15,95 @@ internal interface ISignalShader : IDisposable
     void SetConstants(float[] values);
 }
 
+internal sealed class AnimationMotionIntegrator
+{
+    private const long CheckpointInterval = 256;
+    private readonly Func<Animation> getAnimation;
+    private readonly SortedDictionary<long, double> checkpoints = new() { [0] = 0.0 };
+    private readonly object gate = new();
+    private Animation? currentAnimation;
+    private long currentDuration = long.MinValue;
+    private int currentFps = -1;
+    private long lastFrame;
+    private double lastDisplacement;
+
+    public AnimationMotionIntegrator(Func<Animation> getAnimation)
+    {
+        this.getAnimation = getAnimation;
+    }
+
+    public float GetDisplacement(long frame, long duration, int fps)
+    {
+        lock (gate)
+        {
+            var animation = getAnimation();
+            if (!ReferenceEquals(animation, currentAnimation) || duration != currentDuration || fps != currentFps)
+            {
+                currentAnimation = animation;
+                currentDuration = duration;
+                currentFps = fps;
+                checkpoints.Clear();
+                checkpoints.Add(0, 0.0);
+                lastFrame = 0;
+                lastDisplacement = 0.0;
+            }
+
+            if (frame == lastFrame)
+                return (float)lastDisplacement;
+
+            long start;
+            double displacement;
+            if (frame < 0)
+            {
+                if (lastFrame < 0 && frame > lastFrame)
+                {
+                    start = lastFrame;
+                    displacement = lastDisplacement;
+                    for (var current = start; current < frame; current++)
+                        displacement += animation.GetValue(current, duration, fps);
+                }
+                else
+                {
+                    displacement = 0.0;
+                    for (var current = frame; current < 0; current++)
+                        displacement -= animation.GetValue(current, duration, fps);
+                }
+            }
+            else if (lastFrame >= 0 && frame > lastFrame)
+            {
+                start = lastFrame;
+                displacement = lastDisplacement;
+                for (var current = start; current < frame; current++)
+                {
+                    displacement += animation.GetValue(current, duration, fps);
+                    var next = current + 1;
+                    if (next % CheckpointInterval == 0)
+                        checkpoints[next] = displacement;
+                }
+            }
+            else
+            {
+                var checkpointFrame = frame / CheckpointInterval * CheckpointInterval;
+                while (!checkpoints.TryGetValue(checkpointFrame, out displacement))
+                    checkpointFrame -= CheckpointInterval;
+
+                start = checkpointFrame;
+                for (var current = start; current < frame; current++)
+                {
+                    displacement += animation.GetValue(current, duration, fps);
+                    var next = current + 1;
+                    if (next % CheckpointInterval == 0)
+                        checkpoints[next] = displacement;
+                }
+            }
+
+            lastFrame = frame;
+            lastDisplacement = displacement;
+            return (float)displacement;
+        }
+    }
+}
+
 internal sealed class SignalEffectProcessor : IVideoEffectProcessor
 {
     private ISignalShader? shader;

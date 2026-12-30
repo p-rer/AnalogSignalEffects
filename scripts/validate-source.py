@@ -181,7 +181,7 @@ SCENE_RECT_EFFECTS = TILE_PATTERN_EFFECTS
 for name in SCENE_RECT_EFFECTS:
     cs = (ROOT / "AnalogSignalEffects" / f"{name}.cs").read_text(encoding="utf-8-sig")
     hlsl = (ROOT / "AnalogSignalEffects.Shader" / f"{name}.hlsl").read_text(encoding="utf-8-sig")
-    if "SignalSceneBounds.From(outputRect)" not in cs:
+    if "SignalSceneBounds.From(inputRects[0])" not in cs:
         fail(f"{name}: full output rectangle is not captured for image-local coordinates")
     if not re.search(r"(?:scene|scenePosition)\.xy\s*-\s*float2\(SceneLeft,\s*SceneTop\)", hlsl):
         fail(f"{name}: absolute scene position is not converted to image-local coordinates")

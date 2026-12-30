@@ -137,11 +137,11 @@ Q = 0.211R' - 0.523G' + 0.312B'
 ## 6. 工学的根拠と資料
 
 1. Microsoft Learn, [Custom effects](https://learn.microsoft.com/en-us/windows/win32/direct2d/custom-effects). `SCENE_POSITION`のターゲット全体座標、入力矩形の境界、出力矩形との対応。
-1. Canadian Conservation Institute, *The Digitization of VHS Videotapes – Technical Bulletin 31*. Tracking error、head switching noise、time-base error等のVHS劣化現象。https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/digitization-vhs-video-tapes.html
-2. Keith Jack, *Video Demystified*. NTSCの色副搬送波、色相と位相、彩度と振幅、Yと変調色信号の合成。
-3. Texas Instruments, *SLOA040 – Measuring Differential Gain and Phase*, Appendix A “A Primer for the Composite Video Signal”. 色バースト、色副搬送波、直交復調の回路背景。https://www.ti.com/lit/an/sloa040/sloa040.pdf
-4. Ken A. Nishimura, University of California, Berkeley, *Optimum Partitioning of Analog and Digital Circuitry in Mixed-Signal Circuits for Signal Processing*, Chapter 3 “Overview of NTSC System”. ラスター走査とNTSC色信号の基礎。https://www2.eecs.berkeley.edu/Pubs/TechRpts/1993/Archive/ERL-93-67.pdf
-5. BAVC, *Head Switching Noise*. VHS再生時の画面下端の切替ノイズ。https://github.com/bavc/avaa/blob/master/_artifacts/head_switching_noise.md
-6. *Reconstruction of degraded image sequences. Application to film restoration*. フィルムの埃・汚れ・擦過傷の空間・時間的特徴。https://www.sciencedirect.com/science/article/pii/S0262885600000913
-7. YMM4公式サンプル実装: [YukkuriMovieMaker4PluginSamples](https://github.com/manju-summoner/YukkuriMovieMaker4PluginSamples)。Direct2Dカスタムシェーダーと定数バッファの実装例。
-8. YMM4公式プラグイン作成資料: https://manjubox.net/ymm4/faq/plugin/how_to_make/
+2. Canadian Conservation Institute, *The Digitization of VHS Videotapes – Technical Bulletin 31*. Tracking error、head switching noise、time-base error等のVHS劣化現象。https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/digitization-vhs-video-tapes.html
+3. Keith Jack, *Video Demystified*. NTSCの色副搬送波、色相と位相、彩度と振幅、Yと変調色信号の合成。
+4. Texas Instruments, *SLOA040 – Measuring Differential Gain and Phase*, Appendix A “A Primer for the Composite Video Signal”. 色バースト、色副搬送波、直交復調の回路背景。https://www.ti.com/lit/an/sloa040/sloa040.pdf
+5. Ken A. Nishimura, University of California, Berkeley, *Optimum Partitioning of Analog and Digital Circuitry in Mixed-Signal Circuits for Signal Processing*, Chapter 3 “Overview of NTSC System”. ラスター走査とNTSC色信号の基礎。https://www2.eecs.berkeley.edu/Pubs/TechRpts/1993/Archive/ERL-93-67.pdf
+6. BAVC, *Head Switching Noise*. VHS再生時の画面下端の切替ノイズ。https://github.com/bavc/avaa/blob/master/_artifacts/head_switching_noise.md
+7. *Reconstruction of degraded image sequences. Application to film restoration*. フィルムの埃・汚れ・擦過傷の空間・時間的特徴。https://www.sciencedirect.com/science/article/pii/S0262885600000913
+8. YMM4公式サンプル実装: [YukkuriMovieMaker4PluginSamples](https://github.com/manju-summoner/YukkuriMovieMaker4PluginSamples)。Direct2Dカスタムシェーダーと定数バッファの実装例。
+9. YMM4公式プラグイン作成資料: https://manjubox.net/ymm4/faq/plugin/how_to_make/

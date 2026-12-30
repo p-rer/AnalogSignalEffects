@@ -75,7 +75,9 @@ internal sealed class CrossColorShader : SignalShaderBase<CrossColorShader.Effec
         public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
         {
             base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
-        }
+                constants.SceneBounds = SignalSceneBounds.From(outputRect);
+                UpdateConstants();
+            }
 
         public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
         {
@@ -87,15 +89,16 @@ internal sealed class CrossColorShader : SignalShaderBase<CrossColorShader.Effec
 
         [StructLayout(LayoutKind.Sequential)]
         private struct Constants
-        {
+            {
                 public float Sensitivity;
                 public float Hue;
                 public float Saturation;
                 public float SpatialScale;
                 public float LinePhase;
             public float TimeSeconds;
-            public float Padding0;
-            public float Padding1;
-        }
+            
+                public SignalSceneBounds SceneBounds;
+                public float Padding0, Padding1;
+            }
     }
 }

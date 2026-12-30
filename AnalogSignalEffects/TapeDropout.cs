@@ -39,11 +39,11 @@ public sealed class TapeDropout : VideoEffectBase
     [AnimationSlider("F1", "秒", 0.05, 2)]
     public Animation HoldTime { get; set; } = new(0.25, 0.05, 2);
 
-    [Display(Name = "発生パターンの速度", Description = "欠落位置が切り替わる速度です。")]
+    [Display(Name = "配置更新速度", Description = "欠落イベントの配置が更新される速度です。")]
     [AnimationSlider("F1", "x", 0, 5)]
     public Animation Speed { get; set; } = new(1, 0, 5);
 
-    [Display(Name = "模様の種", Description = "欠落位置と白黒の傾向を決める値です。")]
+    [Display(Name = "シード", Description = "欠落位置と白黒の傾向を決める値です。")]
     [AnimationSlider("F0", "", 0, 9999)]
     public Animation Seed { get; set; } = new(41, 0, 9999);
 

@@ -76,6 +76,7 @@ pwsh ./scripts/package-plugin.ps1 -Configuration Release
 ## 技術資料
 
 - [信号モデル設計](docs/SIGNAL-MODELS.md)
+- [アナログ映像異常モデルの物理整合性レビュー](docs/ANALOG-ARTIFACT-REVIEW.md)
 - [パラメーター仕様](docs/PARAMETERS.md)
 - [実装状況](docs/IMPLEMENTATION-STATUS.md)
 - [検証計画](docs/VALIDATION.md)

@@ -172,11 +172,11 @@ for name in TILE_PATTERN_EFFECTS:
 
 # Pixel velocity is a signed spatial displacement, not a temporal rate multiplier.
 MOTION_SPEED_EFFECTS = {
-    "TrackingError": "scene.y-Speed",
-    "AnalogSignalInterference": "scene.x-Speed",
-    "ColorPhaseDistortion": "scene.x-Speed",
-    "HeadSwitchingNoise": "scene.x-Speed",
-    "FilmDamage": "scene.y-Speed",
+    "TrackingError": "scene.y-MotionOffset",
+    "AnalogSignalInterference": "scene.x-MotionOffset",
+    "ColorPhaseDistortion": "scene.x-MotionOffset",
+    "HeadSwitchingNoise": "scene.x-MotionOffset",
+    "FilmDamage": "scene.y-MotionOffset",
 }
 for name, shader_motion in MOTION_SPEED_EFFECTS.items():
     cs = (ROOT / "AnalogSignalEffects" / f"{name}.cs").read_text(encoding="utf-8-sig")

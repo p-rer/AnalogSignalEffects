@@ -17,7 +17,8 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float y=scene.y;
  float screenWidth=1.0/max(uv0.z,1.0e-7);
  float screenHeight=1.0/max(uv0.w,1.0e-7);
- float transition=TimeSeconds*max(Speed,0.0)/max(HoldTime,0.05);
+ float transitionRate=min(max(Speed,0.0)/max(HoldTime,0.05),8.0);
+ float transition=TimeSeconds*transitionRate;
  float bucket=floor(transition);
  float blend=smoothstep(0.0,1.0,frac(transition));
  float mask=0.0; float tone=0.0;

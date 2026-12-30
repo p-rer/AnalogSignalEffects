@@ -15,9 +15,9 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
 {
     public override string Label => "Head Switching Noise";
 
-    [Display(Name = "画面下部の帯の高さ", Description = "ヘッド切替の影響が出る下端領域の高さです。")]
-    [AnimationSlider("F0", "%", 1, 30)]
-    public Animation BandHeight { get; set; } = new(8, 1, 30);
+    [Display(Name = "画面下部の帯の高さ", Description = "ヘッド切替時に信号が不安定になる下端領域の高さです。")]
+    [AnimationSlider("F0", "%", 0.1, 10)]
+    public Animation BandHeight { get; set; } = new(1.5, 0.1, 10);
 
     [Display(Name = "横方向のずれ", Description = "下端領域の走査線が横にずれる量です。")]
     [AnimationSlider("F0", "px", 0, 80)]

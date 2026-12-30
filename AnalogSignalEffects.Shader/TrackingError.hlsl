@@ -7,14 +7,14 @@ cbuffer constants : register(b0) {
  float Displacement : packoffset(c0.z);
  float LumaNoise : packoffset(c0.w);
  float ChromaNoise : packoffset(c1.x);
- float Speed : packoffset(c1.y);
+ float MotionOffset : packoffset(c1.y);
  float Seed : packoffset(c1.z);
  float TimeSeconds : packoffset(c1.w);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  if (Displacement <= 0.0 && LumaNoise <= 0.0 && ChromaNoise <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds;
- float lineIndex=scene.y-Speed;
+ float lineIndex=scene.y-MotionOffset;
  float bandCenter=saturate(BandPosition+0.035*sin(t*0.73));
  float halfHeight=max(BandHeight*0.5,uv0.w);
  float mask=1.0-smoothstep(halfHeight,halfHeight+uv0.w*2.0,abs(scene.y*uv0.w-bandCenter));

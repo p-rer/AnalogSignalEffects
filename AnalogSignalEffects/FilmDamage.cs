@@ -92,7 +92,7 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
             [CustomEffectProperty(PropertyType.Float, 6)]
             public float ExposureFlicker { get => constants.ExposureFlicker; set { constants.ExposureFlicker = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 7)]
-            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            public float MotionOffset { get => constants.MotionOffset; set { constants.MotionOffset = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 8)]
             public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
 
@@ -122,7 +122,7 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
                 public float ScratchWidth;
                 public float DustSize;
                 public float ExposureFlicker;
-                public float Speed;
+                public float MotionOffset;
                 public float Seed;
             public float TimeSeconds;
             public float Padding0;

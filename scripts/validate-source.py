@@ -160,8 +160,10 @@ for name in NAMES:
         fail(f"{name}: Direct2D EffectImpl declaration or accessibility is invalid")
     if "public EffectImpl()" not in cs:
         fail(f"{name}: Direct2D EffectImpl parameterless constructor is missing")
-    if "base.MapInputRectsToOutputRect" not in cs or "base.MapOutputRectToInputRects" not in cs:
-        fail(f"{name}: Direct2D base rectangle mapping is not preserved")
+    if "base.MapOutputRectToInputRects" not in cs:
+        fail(f"{name}: Direct2D input-rectangle mapping is not preserved")
+    if name != "SignalGhosting" and "MapInputRectsToOutputRect" in cs:
+        fail(f"{name}: tile callback rectangles must not be used as full-image bounds")
 
     if '#include "AnalogSignalCommon.hlsli"' not in hlsl:
         fail(f"{name}: shared signal helper include is missing")

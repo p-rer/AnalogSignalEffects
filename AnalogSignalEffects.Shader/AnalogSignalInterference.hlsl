@@ -10,12 +10,17 @@ cbuffer constants : register(b0) {
  float MotionOffset : packoffset(c1.y);
  float Seed : packoffset(c1.z);
  float TimeSeconds : packoffset(c1.w);
+ float SceneLeft : packoffset(c2.x);
+ float SceneTop : packoffset(c2.y);
+ float SceneWidth : packoffset(c2.z);
+ float SceneHeight : packoffset(c2.w);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  if (Strength <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds;
- float x=scene.x-MotionOffset;
- float lineIndex=floor(scene.y);
+ float2 imagePosition=scene.xy-float2(SceneLeft,SceneTop);
+ float x=imagePosition.x-MotionOffset;
+ float lineIndex=floor(imagePosition.y);
  float phase=x*Frequency*0.035-lineIndex*VerticalDrift*0.07;
  float low=sin(phase);
  float mid=sin(phase*2.13+1.7);

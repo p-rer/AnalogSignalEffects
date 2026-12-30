@@ -10,28 +10,28 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Cross-Color", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.CrossColor), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class CrossColor : VideoEffectBase
 {
-    public override string Label => "Cross-Color";
+    public override string Label => Localize.CrossColor;
 
-    [Display(Name = "偽色の強さ", Description = "細かな模様から偽色が発生する度合いです。")]
+    [Display(Name = nameof(Localize.CrossColorSensitivity), Description = nameof(Localize.CrossColorSensitivityDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 200)]
     public Animation Sensitivity { get; set; } = new(80, 0, 200);
 
-    [Display(Name = "偽色の色相", Description = "発生する偽色の色合いを回転します。")]
+    [Display(Name = nameof(Localize.CrossColorHue), Description = nameof(Localize.CrossColorHueDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "°", -180, 180)]
     public Animation Hue { get; set; } = new(0, -180, 180);
 
-    [Display(Name = "偽色の鮮やかさ", Description = "偽色の彩度です。")]
+    [Display(Name = nameof(Localize.CrossColorSaturation), Description = nameof(Localize.CrossColorSaturationDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 200)]
     public Animation Saturation { get; set; } = new(100, 0, 200);
 
-    [Display(Name = "模様の細かさ", Description = "偽色が発生する輝度模様の空間スケールです。")]
+    [Display(Name = nameof(Localize.CrossColorSpatialScale), Description = nameof(Localize.CrossColorSpatialScaleDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", 1, 12)]
     public Animation SpatialScale { get; set; } = new(2, 1, 12);
 
-    [Display(Name = "走査線ごとの位相", Description = "走査線ごとの偽色パターンの位相差です。")]
+    [Display(Name = nameof(Localize.CrossColorLinePhase), Description = nameof(Localize.CrossColorLinePhaseDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "°", -180, 180)]
     public Animation LinePhase { get; set; } = new(0, -180, 180);
 

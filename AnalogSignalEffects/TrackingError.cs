@@ -10,36 +10,36 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Tracking Error", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.TrackingError), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class TrackingError : VideoEffectBase
 {
-    public override string Label => "Tracking Error";
+    public override string Label => Localize.TrackingError;
 
-    [Display(Name = "走査帯の位置", Description = "画像上端を0%、下端を100%とする異常帯の中心位置です。")]
+    [Display(Name = nameof(Localize.TrackingErrorBandPosition), Description = nameof(Localize.TrackingErrorBandPositionDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation BandPosition { get; set; } = new(64, 0, 100);
 
-    [Display(Name = "走査帯の高さ", Description = "異常が発生する帯の高さです。")]
+    [Display(Name = nameof(Localize.TrackingErrorBandHeight), Description = nameof(Localize.TrackingErrorBandHeightDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 1, 40)]
     public Animation BandHeight { get; set; } = new(12, 1, 40);
 
-    [Display(Name = "横方向の乱れ", Description = "帯の中で映像が横にずれる最大量です。")]
+    [Display(Name = nameof(Localize.TrackingErrorDisplacement), Description = nameof(Localize.TrackingErrorDisplacementDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", 0, 80)]
     public Animation Displacement { get; set; } = new(14, 0, 80);
 
-    [Display(Name = "明るさの乱れ", Description = "帯の中の明るさ信号の不安定さです。")]
+    [Display(Name = nameof(Localize.TrackingErrorLumaNoise), Description = nameof(Localize.TrackingErrorLumaNoiseDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation LumaNoise { get; set; } = new(28, 0, 100);
 
-    [Display(Name = "色の乱れ", Description = "帯の中で色信号が弱くなる度合いです。")]
+    [Display(Name = nameof(Localize.TrackingErrorChromaNoise), Description = nameof(Localize.TrackingErrorChromaNoiseDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ChromaNoise { get; set; } = new(35, 0, 100);
 
-    [Display(Name = "走査パターンの移動速度", Description = "正値で下方向、負値で上方向へノイズパターンが移動します。")]
+    [Display(Name = nameof(Localize.TrackingErrorSpeed), Description = nameof(Localize.TrackingErrorSpeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "px/frame", -20, 20)]
     public Animation Speed { get; set; } = new(1, -20, 20);
 
-    [Display(Name = "シード", Description = "異常の位置と変化パターンを決める値です。")]
+    [Display(Name = nameof(Localize.TrackingErrorSeed), Description = nameof(Localize.TrackingErrorSeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "", 0, 9999)]
     public Animation Seed { get; set; } = new(17, 0, 9999);
 

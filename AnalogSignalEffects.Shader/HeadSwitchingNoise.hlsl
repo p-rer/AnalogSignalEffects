@@ -6,14 +6,14 @@ cbuffer constants : register(b0) {
  float HorizontalJitter : packoffset(c0.y);
  float NoiseAmount : packoffset(c0.z);
  float EdgeIrregularity : packoffset(c0.w);
- float Speed : packoffset(c1.x);
+ float MotionOffset : packoffset(c1.x);
  float Seed : packoffset(c1.y);
  float TimeSeconds : packoffset(c1.z);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  if (HorizontalJitter <= 0.0 && NoiseAmount <= 0.0 && EdgeIrregularity <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds;
- float xpix=scene.x-Speed;
+ float xpix=scene.x-MotionOffset;
  float lineIndex=floor(scene.y);
  float edgeNoise=(ASE_Noise1(xpix*0.025+t*2.0,Seed)-0.5)*2.0;
  float boundary=1.0-BandHeight+EdgeIrregularity*0.04*edgeNoise;

@@ -204,10 +204,10 @@ if "public Animation Speed" in head_switch_cs or "MotionOffset" in head_switch_h
 
 # Pixel velocity is a signed spatial displacement, not a temporal rate multiplier.
 MOTION_SPEED_EFFECTS = {
-    "TrackingError": "scene.y-MotionOffset",
-    "AnalogSignalInterference": "scene.x-MotionOffset",
-    "ColorPhaseDistortion": "scene.x-MotionOffset",
-    "FilmDamage": "scene.y-MotionOffset",
+    "TrackingError": "imagePosition.y-MotionOffset",
+    "AnalogSignalInterference": "imagePosition.x-MotionOffset",
+    "ColorPhaseDistortion": "(imagePosition.x-MotionOffset)",
+    "FilmDamage": "imagePosition.y-MotionOffset",
 }
 for name, shader_motion in MOTION_SPEED_EFFECTS.items():
     cs = (ROOT / "AnalogSignalEffects" / f"{name}.cs").read_text(encoding="utf-8-sig")

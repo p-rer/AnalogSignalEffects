@@ -10,7 +10,7 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect(nameof(Localize.FilmDamage), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.FilmDamage), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false, ResourceType = typeof(Localize))]
 public sealed class FilmDamage : VideoEffectBase
 {
     public override string Label => Localize.FilmDamage;

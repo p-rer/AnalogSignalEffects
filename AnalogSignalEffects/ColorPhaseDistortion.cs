@@ -31,7 +31,7 @@ public sealed class ColorPhaseDistortion : VideoEffectBase
     [AnimationSlider("F0", "", 0.1, 20)]
     public Animation WaveScale { get; set; } = new(3, 0.1, 20);
 
-    [Display(Name = "色相歪みの移動速度", Description = "色相歪みの波形が水平方向へ移動する速度です。")]
+    [Display(Name = "色相歪みの移動速度", Description = "正値で右方向、負値で左方向へ色相歪みの波形が移動します。")]
     [AnimationSlider("F1", "px/frame", -20, 20)]
     public Animation Speed { get; set; } = new(1, -20, 20);
 

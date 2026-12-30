@@ -21,8 +21,8 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float yr=ASE_RGBToYIQ(right.rgb).x;
  float high=y0-0.5*(yl+yr);
  float edge=saturate(abs(high)*4.0);
- float xPixels=uv0.x/px.x;
- float lineIndex=floor(uv0.y/px.y);
+ float xPixels=scene.x;
+ float lineIndex=floor(scene.y);
  float carrier=6.2831853*xPixels/max(SpatialScale*2.0,1.0)+lineIndex*3.14159265+LinePhase*0.0174532925+TimeSeconds*0.15;
  float2 falseChroma=high*float2(cos(carrier),sin(carrier));
  float3 yiq=ASE_RGBToYIQ(center.rgb);

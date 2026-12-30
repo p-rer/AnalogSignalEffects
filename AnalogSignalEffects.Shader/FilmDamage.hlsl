@@ -38,9 +38,9 @@ float ASE_FilmScratch(float2 filmPosition, float screenHeight, float screenWidth
     float width = max(ScratchWidth, 0.1)
         * (0.4 + 1.4 * ASE_Hash(float2(index + 5.0, 0.0), seed + 41.0))
         * (0.65 + 0.7 * ASE_Noise1(filmPosition.y * 0.035 + index * 5.0, seed + 43.0));
-    float line = 1.0 - smoothstep(width * 0.45, width * 0.45 + 0.7, abs(filmPosition.x - centerX));
+    float scratchLine = 1.0 - smoothstep(width * 0.45, width * 0.45 + 0.7, abs(filmPosition.x - centerX));
     float continuity = smoothstep(0.12, 0.42, ASE_Noise1(filmPosition.y * 0.006 + index * 11.0, seed + 47.0));
-    return saturate(active * taper * continuity * line);
+    return saturate(active * taper * continuity * scratchLine);
 }
 
 float4 main(float4 pos : SV_POSITION, float4 scene : SCENE_POSITION, float4 uv0 : TEXCOORD0) : SV_Target

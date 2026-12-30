@@ -8,6 +8,10 @@ cbuffer constants : register(b0) {
  float SpatialScale : packoffset(c0.w);
  float LinePhase : packoffset(c1.x);
  float TimeSeconds : packoffset(c1.y);
+ float SceneLeft : packoffset(c1.z);
+ float SceneTop : packoffset(c1.w);
+ float SceneWidth : packoffset(c2.x);
+ float SceneHeight : packoffset(c2.y);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  if (Sensitivity <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
@@ -21,8 +25,9 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float yr=ASE_RGBToYIQ(right.rgb).x;
  float high=y0-0.5*(yl+yr);
  float edge=saturate(abs(high)*4.0);
- float xPixels=scene.x;
- float lineIndex=floor(scene.y);
+ float2 imagePosition=scene.xy-float2(SceneLeft,SceneTop);
+ float xPixels=imagePosition.x;
+ float lineIndex=floor(imagePosition.y);
  float carrier=6.2831853*xPixels/max(SpatialScale*2.0,1.0)+lineIndex*3.14159265+LinePhase*0.0174532925+TimeSeconds*0.15;
  float2 falseChroma=high*float2(cos(carrier),sin(carrier));
  float3 yiq=ASE_RGBToYIQ(center.rgb);

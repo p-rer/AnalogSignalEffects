@@ -49,6 +49,7 @@
 - CIは実行しない。ソース差分の精読と必要なローカル検査を先に行い、CIの実行回数を増やすことで確認を代替しない。
 - Windows環境でのHLSLコンパイルとプラグインビルドは、YMM4実機での視覚確認に進む前提条件として扱う。コンパイル結果と視覚検証結果は別々に記録する。
 - 参照実装として、[BlurEffectsBox](https://github.com/p-rer/BlurEffectsBox)のDirect2D矩形マッピング、固定サイズ出力パス、ピクセル単位のサンプリング補助関数、および[YukkuriMovieMaker4PluginSamples](https://github.com/manju-summoner/YukkuriMovieMaker4PluginSamples)のタイル分割に関する説明とカスタムシェーダー構成を確認した。
+
 ## 7. タイル分割と移動速度
 
 - 同一の入力画像を全体描画と複数タイル描画で比較し、タイル境界で走査線番号・ノイズ・イベント位置がリセットされないことを確認する。

@@ -10,14 +10,20 @@ cbuffer constants : register(b0) {
  float MotionOffset : packoffset(c1.y);
  float Seed : packoffset(c1.z);
  float TimeSeconds : packoffset(c1.w);
+ float SceneLeft : packoffset(c2.x);
+ float SceneTop : packoffset(c2.y);
+ float SceneWidth : packoffset(c2.z);
+ float SceneHeight : packoffset(c2.w);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  if (Displacement <= 0.0 && LumaNoise <= 0.0 && ChromaNoise <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds;
- float lineIndex=scene.y-MotionOffset;
+ float2 imagePosition=scene.xy-float2(SceneLeft,SceneTop);
+ float2 imageUv=imagePosition/float2(max(SceneWidth,1.0),max(SceneHeight,1.0));
+ float lineIndex=floor(imagePosition.y-MotionOffset);
  float bandCenter=saturate(BandPosition+0.035*sin(t*0.73));
- float halfHeight=max(BandHeight*0.5,uv0.w);
- float mask=1.0-smoothstep(halfHeight,halfHeight+uv0.w*2.0,abs(scene.y*uv0.w-bandCenter));
+ float halfHeight=max(BandHeight*0.5,1.0/max(SceneHeight,1.0));
+ float mask=1.0-smoothstep(halfHeight,halfHeight+2.0/max(SceneHeight,1.0),abs(imageUv.y-bandCenter));
  float n=ASE_Noise1(lineIndex*0.19,Seed);
  float n2=ASE_Noise1(lineIndex*0.037+13.0,Seed+7.0);
  float shift=Displacement*(n-0.5)*2.0*mask;

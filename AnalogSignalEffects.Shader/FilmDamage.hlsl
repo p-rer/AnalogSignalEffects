@@ -28,23 +28,23 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  float damage=0.0;
  [unroll] for(int i=0;i<8;i++) {
   float fi=(float)i;
-  float r=ASE_Noise1(t*0.6+fi*17.0,Seed+13.0);
+  float r=ASE_Hash(float2(fi,0.0),Seed+13.0);
   float scratchActive=ScratchDensity<=0.0?0.0:1.0-smoothstep(ScratchDensity-0.02,ScratchDensity+0.02,r);
   if(scratchActive>0.0) {
-   float xx=ASE_Noise1(t*0.08+fi*19.0,Seed+17.0)*screenWidth;
-   float width=max(ScratchWidth,0.1)*(0.5+ASE_Noise1(t*0.05+fi*23.0,Seed+21.0));
-   float wobble=(ASE_Noise1(ypix*0.015+fi+t*0.04,Seed+fi)-0.5)*0.8;
+   float xx=ASE_Hash(float2(fi+19.0,0.0),Seed+17.0)*screenWidth;
+   float width=max(ScratchWidth,0.1)*(0.5+ASE_Hash(float2(fi+23.0,0.0),Seed+21.0));
+   float wobble=(ASE_Noise1(ypix*0.015+fi,Seed+fi)-0.5)*0.8;
    float lineIndex=1.0-smoothstep(width,width+0.8,abs(xpix-(xx+wobble)));
    damage=max(damage,lineIndex*scratchActive);
   }
  }
  [unroll] for(int k=0;k<8;k++) {
   float fk=(float)k;
-  float dx=ASE_Noise1(t*2.0+fk*31.0,Seed+31.0);
+  float dx=ASE_Hash(float2(fk+31.0,0.0),Seed+31.0);
   float dustActive=DustDensity<=0.0?0.0:1.0-smoothstep(DustDensity-0.02,DustDensity+0.02,dx);
   if(dustActive>0.0) {
-   float dy=ASE_Noise1(t*2.0+fk*37.0,Seed+37.0);
-   float radius=max(DustSize,0.1)*(0.5+0.5*ASE_Noise1(t*1.2+fk*41.0,Seed+41.0));
+   float dy=ASE_Hash(float2(fk+37.0,0.0),Seed+37.0);
+   float radius=max(DustSize,0.1)*(0.5+0.5*ASE_Hash(float2(fk+41.0,0.0),Seed+41.0));
    float dist=length(float2(xpix-dx*screenWidth,ypix-dy*screenHeight));
    damage=max(damage,(1.0-smoothstep(radius,radius+0.8,dist))*dustActive);
   }

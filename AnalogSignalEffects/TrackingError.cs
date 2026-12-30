@@ -15,7 +15,7 @@ public sealed class TrackingError : VideoEffectBase
 {
     public override string Label => "Tracking Error";
 
-    [Display(Name = "走査帯の位置", Description = "異常が集中する帯の画面内位置です。")]
+    [Display(Name = "走査帯の位置", Description = "画像上端を0%、下端を100%とする異常帯の中心位置です。")]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation BandPosition { get; set; } = new(64, 0, 100);
 

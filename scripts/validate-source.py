@@ -148,7 +148,7 @@ for name in NAMES:
     if "base.MapInputRectsToOutputRect" not in cs or "base.MapOutputRectToInputRects" not in cs:
         fail(f"{name}: Direct2D base rectangle mapping is not preserved")
 
-    if name != "SyncLoss" and '#include "AnalogSignalCommon.hlsli"' not in hlsl:
+    if '#include "AnalogSignalCommon.hlsli"' not in hlsl:
         fail(f"{name}: shared signal helper include is missing")
 
 # Spatial pattern coordinates must be independent of Direct2D's per-tile input texture coordinates.

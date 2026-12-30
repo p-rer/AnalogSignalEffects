@@ -43,7 +43,7 @@ public sealed class FilmDamage : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ExposureFlicker { get; set; } = new(12, 0, 100);
 
-    [Display(Name = "フィルム送り速度", Description = "フィルム上の傷や埃が垂直方向へ移動する速度です。")]
+    [Display(Name = "フィルム送り速度", Description = "正値で下方向、負値で上方向へフィルム上の傷や埃が移動します。")]
     [AnimationSlider("F1", "px/frame", -20, 20)]
     public Animation Speed { get; set; } = new(1, -20, 20);
 

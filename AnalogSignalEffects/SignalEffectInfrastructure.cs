@@ -18,11 +18,11 @@ internal interface ISignalShader : IDisposable
 internal sealed class SignalEffectProcessor : IVideoEffectProcessor
 {
     private ISignalShader? shader;
-    private readonly Func<long, long, double, float[]> evaluate;
+    private readonly Func<long, long, int, float[]> evaluate;
     private ID2D1Image? filteredOutput;
     private ID2D1Image? input;
 
-    public SignalEffectProcessor(ISignalShader shader, Func<long, long, double, float[]> evaluate)
+    public SignalEffectProcessor(ISignalShader shader, Func<long, long, int, float[]> evaluate)
     {
         this.shader = shader;
         this.evaluate = evaluate;
@@ -57,7 +57,8 @@ internal sealed class SignalEffectProcessor : IVideoEffectProcessor
         {
             var frame = description.ItemPosition.Frame;
             var duration = description.ItemDuration.Frame;
-            shader.SetConstants(evaluate(frame, duration, description.FPS));
+            var fps = (int)Math.Round(description.FPS);
+            shader.SetConstants(evaluate(frame, duration, fps));
         }
 
         return description.DrawDescription;

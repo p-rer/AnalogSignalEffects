@@ -41,7 +41,7 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
     float horizontal = HorizontalInstability * (wave + lineNoise * 0.18);
 
     uint groupId = (uint)floor(lineIndex / 7.0);
-    float eventValue = ASE_Noise1((float)groupId * 0.37 + TimeSeconds * 12.0, 91.0);
+    float eventValue = ASE_Noise1((float)groupId * 0.37 + TimeSeconds * 2.5, 91.0);
     float tearStart = Random01(groupId ^ 0xa511e9b3u) * 0.72;
     float tearWidth = 0.06 + Random01(groupId ^ 0x63d83595u) * 0.25;
     float sceneX = scenePosition.x * uv0.z;

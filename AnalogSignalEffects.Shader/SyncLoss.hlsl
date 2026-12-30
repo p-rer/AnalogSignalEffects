@@ -10,6 +10,10 @@ cbuffer constants : register(b0)
     float TimeSeconds : packoffset(c0.w);
     float VerticalInstability : packoffset(c1.x);
     float RecoveryWobble : packoffset(c1.y);
+    float SceneLeft : packoffset(c1.z);
+    float SceneTop : packoffset(c1.w);
+    float SceneWidth : packoffset(c2.x);
+    float SceneHeight : packoffset(c2.y);
 };
 
 uint HashLine(uint value)
@@ -33,7 +37,8 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
         return InputTexture.Sample(InputSampler, uv0.xy);
 
     float2 uv = uv0.xy;
-    float lineIndex = floor(scenePosition.y);
+    float2 imagePosition = scenePosition.xy - float2(SceneLeft, SceneTop);
+    float lineIndex = floor(imagePosition.y);
     uint lineId = (uint)max(lineIndex, 0.0);
     float wave = sin(TimeSeconds * 2.1 + lineIndex * 0.071) * 0.35
                + sin(TimeSeconds * 0.63 + lineIndex * 0.013) * 0.65;
@@ -44,7 +49,7 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
     float eventValue = ASE_Noise1((float)groupId * 0.37 + TimeSeconds * 2.5, 91.0);
     float tearStart = Random01(groupId ^ 0xa511e9b3u) * 0.72;
     float tearWidth = 0.06 + Random01(groupId ^ 0x63d83595u) * 0.25;
-    float sceneX = scenePosition.x * uv0.z;
+    float sceneX = imagePosition.x / max(SceneWidth, 1.0);
     float inTear = step(tearStart, sceneX) * step(sceneX, tearStart + tearWidth);
     float tear = smoothstep(0.985, 0.995, eventValue) * TearStrength * (Random01(groupId ^ 0x1b56c4e9u) - 0.5) * 2.0 * inTear;
 

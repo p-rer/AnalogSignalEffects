@@ -80,7 +80,7 @@ internal sealed class TrackingErrorShader : SignalShaderBase<TrackingErrorShader
             [CustomEffectProperty(PropertyType.Float, 4)]
             public float ChromaNoise { get => constants.ChromaNoise; set { constants.ChromaNoise = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 5)]
-            public float Speed { get => constants.Speed; set { constants.Speed = value; UpdateConstants(); } }
+            public float MotionOffset { get => constants.MotionOffset; set { constants.MotionOffset = value; UpdateConstants(); } }
             [CustomEffectProperty(PropertyType.Float, 6)]
             public float Seed { get => constants.Seed; set { constants.Seed = value; UpdateConstants(); } }
 
@@ -108,7 +108,7 @@ internal sealed class TrackingErrorShader : SignalShaderBase<TrackingErrorShader
                 public float Displacement;
                 public float LumaNoise;
                 public float ChromaNoise;
-                public float Speed;
+                public float MotionOffset;
                 public float Seed;
             public float TimeSeconds;
         }

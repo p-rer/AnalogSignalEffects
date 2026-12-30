@@ -1,3 +1,4 @@
+ #include "AnalogSignalCommon.hlsli"
 Texture2D InputTexture : register(t0);
 SamplerState InputSampler : register(s0);
 
@@ -32,7 +33,7 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
         return InputTexture.Sample(InputSampler, uv0.xy);
 
     float2 uv = uv0.xy;
-    float lineIndex = floor(uv.y / max(uv0.w, 1.0e-7));
+    float lineIndex = floor(scenePosition.y);
     uint lineId = (uint)max(lineIndex, 0.0);
     float wave = sin(TimeSeconds * 2.1 + lineIndex * 0.071) * 0.35
                + sin(TimeSeconds * 0.63 + lineIndex * 0.013) * 0.65;
@@ -40,11 +41,12 @@ float4 main(float4 position : SV_POSITION, float4 scenePosition : SCENE_POSITION
     float horizontal = HorizontalInstability * (wave + lineNoise * 0.18);
 
     uint groupId = (uint)floor(lineIndex / 7.0);
-    float eventValue = Random01(groupId ^ (uint)(TimeSeconds * 12.0) ^ 0x6d2b79f5u);
+    float eventValue = ASE_Noise1((float)groupId * 0.37 + TimeSeconds * 12.0, 91.0);
     float tearStart = Random01(groupId ^ 0xa511e9b3u) * 0.72;
     float tearWidth = 0.06 + Random01(groupId ^ 0x63d83595u) * 0.25;
-    float inTear = step(tearStart, uv.x) * step(uv.x, tearStart + tearWidth);
-    float tear = (eventValue > 0.985 ? TearStrength * (Random01(groupId ^ 0x1b56c4e9u) - 0.5) * 2.0 : 0.0) * inTear;
+    float sceneX = scenePosition.x * uv0.z;
+    float inTear = step(tearStart, sceneX) * step(sceneX, tearStart + tearWidth);
+    float tear = smoothstep(0.985, 0.995, eventValue) * TearStrength * (Random01(groupId ^ 0x1b56c4e9u) - 0.5) * 2.0 * inTear;
 
     uv.x += (horizontal + tear) * uv0.z;
     float verticalJitter = VerticalInstability * (0.65 * sin(TimeSeconds * 1.37) + 0.35 * sin(TimeSeconds * 3.11 + 0.7));

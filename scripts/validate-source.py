@@ -151,6 +151,65 @@ for name in NAMES:
     if name != "SyncLoss" and '#include "AnalogSignalCommon.hlsli"' not in hlsl:
         fail(f"{name}: shared signal helper include is missing")
 
+# Spatial pattern coordinates must be independent of Direct2D's per-tile input texture coordinates.
+TILE_PATTERN_EFFECTS = {
+    "SyncLoss",
+    "TrackingError",
+    "CrossColor",
+    "ColorBurstFailure",
+    "TapeDropout",
+    "HeadSwitchingNoise",
+    "FilmDamage",
+    "ColorPhaseDistortion",
+    "AnalogSignalInterference",
+}
+for name in TILE_PATTERN_EFFECTS:
+    hlsl = (ROOT / "AnalogSignalEffects.Shader" / f"{name}.hlsl").read_text(encoding="utf-8-sig")
+    if "SCENE_POSITION" not in hlsl:
+        fail(f"{name}: tile-stable scene-space coordinate input is missing")
+    if re.search(r"\\bfloor\\s*\\(\\s*uv0\\.[xy]", hlsl):
+        fail(f"{name}: a procedural coordinate is derived from TEXCOORD0")
+
+# Pixel velocity is a signed spatial displacement, not a temporal rate multiplier.
+MOTION_SPEED_EFFECTS = {
+    "TrackingError": "scene.y-Speed",
+    "AnalogSignalInterference": "scene.x-Speed",
+    "ColorPhaseDistortion": "scene.x-Speed",
+    "HeadSwitchingNoise": "scene.x-Speed",
+    "FilmDamage": "scene.y-Speed",
+}
+for name, shader_motion in MOTION_SPEED_EFFECTS.items():
+    cs = (ROOT / "AnalogSignalEffects" / f"{name}.cs").read_text(encoding="utf-8-sig")
+    hlsl = (ROOT / "AnalogSignalEffects.Shader" / f"{name}.hlsl").read_text(encoding="utf-8-sig")
+    if '[AnimationSlider("F1", "px/frame", -20, 20)]' not in cs:
+        fail(f"{name}: signed px/frame editor range is missing")
+    if "new(1, -20, 20)" not in cs:
+        fail(f"{name}: px/frame default or animation range is inconsistent")
+    if "new AnimationMotionIntegrator(() => Speed)" not in cs or "motion.GetDisplacement(frame, duration, fps)" not in cs:
+        fail(f"{name}: animated speed is not accumulated frame by frame")
+    if shader_motion not in hlsl:
+        fail(f"{name}: HLSL does not apply the accumulated displacement to scene coordinates")
+
+# Time-dependent patterns should not jump between integer time buckets.
+for name in NAMES:
+    hlsl = (ROOT / "AnalogSignalEffects.Shader" / f"{name}.hlsl").read_text(encoding="utf-8-sig")
+    if re.search(r"\\bfloor\\s*\\(\\s*(?:t|TimeSeconds)\\s*\\*", hlsl):
+        fail(f"{name}: abrupt integer time bucket remains")
+
+SEED_LABEL_EFFECTS = {
+    "TrackingError",
+    "AnalogSignalInterference",
+    "ColorPhaseDistortion",
+    "HeadSwitchingNoise",
+    "FilmDamage",
+    "TapeDropout",
+    "ColorBurstFailure",
+}
+for name in SEED_LABEL_EFFECTS:
+    cs = (ROOT / "AnalogSignalEffects" / f"{name}.cs").read_text(encoding="utf-8-sig")
+    if 'Display(Name = "シード"' not in cs or "模様の種" in cs:
+        fail(f"{name}: seed label is not standardized")
+
 csproj = (ROOT / "AnalogSignalEffects" / "AnalogSignalEffects.csproj").read_text(encoding="utf-8-sig")
 vcxproj = (ROOT / "AnalogSignalEffects.Shader" / "AnalogSignalEffects.Shader.vcxproj").read_text(encoding="utf-8-sig")
 for name in NAMES:

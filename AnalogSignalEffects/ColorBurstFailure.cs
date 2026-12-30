@@ -35,11 +35,11 @@ public sealed class ColorBurstFailure : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation BurstDropout { get; set; } = new(12, 0, 100);
 
-    [Display(Name = "変化速度", Description = "位相変動と同期欠落パターンの変化速度です。")]
+    [Display(Name = "時間変化速度", Description = "色同期位相と欠落パターンが時間方向に変化する速度です。")]
     [AnimationSlider("F1", "x", 0, 5)]
     public Animation Speed { get; set; } = new(1, 0, 5);
 
-    [Display(Name = "模様の種", Description = "同期欠落が起きる走査線を決める値です。")]
+    [Display(Name = "シード", Description = "同期欠落が起きる走査線を決める値です。")]
     [AnimationSlider("F0", "", 0, 9999)]
     public Animation Seed { get; set; } = new(29, 0, 9999);
 

@@ -40,6 +40,7 @@ Direct2Dの`SCENE_POSITION.xy`は出力ターゲット上の絶対ピクセル�
 ## 5. 参照資料
 
 1. Canadian Conservation Institute, *The Digitization of VHS Videotapes – Technical Bulletin 31*. Dropout、Head Switching Noise、Tracking Error、Time Base Errorの原因と画像上の特徴を整理している。https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/digitization-vhs-video-tapes.html
+3. Microsoft Learn, [Custom effects](https://learn.microsoft.com/en-us/windows/win32/direct2d/custom-effects). `SCENE_POSITION`がターゲット全体の絶対ピクセル座標であること、`MapInputRectsToOutputRect`へ渡される入力矩形が入力画像全体の境界であること、シーン座標の範囲が返却された出力矩形に対応することを確認した。
 2. BAVC, *Head Switching Noise*. VHSのヘッド切替区間が垂直同期直前にあり、フルラスターデジタイズで画面下端に現れることを説明している。https://github.com/bavc/avaa/blob/master/_artifacts/head_switching_noise.md
 3. JVC, *Video Technical Guide VTG82063, Section 3 – Video Circuit*. VHS再生系のFM信号、ドロップアウト検出、直前の水平走査線を挿入するドロップアウト補償回路を説明している。https://decode-orc.github.io/analogue-video-specifications/vhs/JVC-Video-Technical-Guide-VTG82063/section-3/
 4. JVC, *Video Technical Guide VTG82063, Section 4 – Servo Circuit*. ドラムサーボとキャプスタンサーボによる回転ヘッド・テープ走行の速度および位相制御を説明している。https://decode-orc.github.io/analogue-video-specifications/vhs/JVC-Video-Technical-Guide-VTG82063/section-4/

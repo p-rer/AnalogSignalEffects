@@ -71,6 +71,8 @@ public sealed class SyncLoss : VideoEffectBase
             public override void MapInputRectsToOutputRect(RawRect[] inputRects, RawRect[] inputOpaqueSubRects, out RawRect outputRect, out RawRect outputOpaqueSubRect)
             {
                 base.MapInputRectsToOutputRect(inputRects, inputOpaqueSubRects, out outputRect, out outputOpaqueSubRect);
+                constants.SceneBounds = SignalSceneBounds.From(outputRect);
+                UpdateConstants();
             }
 
             public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
@@ -87,6 +89,8 @@ public sealed class SyncLoss : VideoEffectBase
             private struct Constants
             {
                 public float HorizontalInstability, VerticalHold, TearStrength, TimeSeconds, VerticalInstability, RecoveryWobble, Padding0, Padding1;
+                public SignalSceneBounds SceneBounds;
+                public float Padding0, Padding1;
             }
         }
     }

@@ -39,7 +39,7 @@ public sealed class TapeDropout : VideoEffectBase
     [AnimationSlider("F1", "秒", 0.05, 2)]
     public Animation HoldTime { get; set; } = new(0.25, 0.05, 2);
 
-    [Display(Name = "配置更新速度", Description = "欠落イベントの配置が更新される速度です。")]
+    [Display(Name = "配置更新速度", Description = "欠落イベントの配置が更新される速度です。最大8回/秒に制限されます。")]
     [AnimationSlider("F1", "x", 0, 5)]
     public Animation Speed { get; set; } = new(1, 0, 5);
 

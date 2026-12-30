@@ -183,6 +183,8 @@ for name in SCENE_RECT_EFFECTS:
     hlsl = (ROOT / "AnalogSignalEffects.Shader" / f"{name}.hlsl").read_text(encoding="utf-8-sig")
     if "SignalSceneBounds.From(outputRect)" not in cs:
         fail(f"{name}: full output rectangle is not captured for image-local coordinates")
+    if not re.search(r"(?:scene|scenePosition)\.xy\\s*-\\s*float2\\(SceneLeft,\\s*SceneTop\\)", hlsl):
+        fail(f"{name}: absolute scene position is not converted to image-local coordinates")
     for field in ("SceneLeft", "SceneTop", "SceneWidth", "SceneHeight"):
         if not re.search(rf"float\s+{field}\s*:\s*packoffset", hlsl):
             fail(f"{name}: HLSL scene-bound field {field} is missing")

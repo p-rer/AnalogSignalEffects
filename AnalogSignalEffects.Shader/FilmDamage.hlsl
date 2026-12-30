@@ -12,18 +12,23 @@ cbuffer constants : register(b0) {
  float MotionOffset : packoffset(c1.w);
  float Seed : packoffset(c2.x);
  float TimeSeconds : packoffset(c2.y);
+ float SceneLeft : packoffset(c2.z);
+ float SceneTop : packoffset(c2.w);
+ float SceneWidth : packoffset(c3.x);
+ float SceneHeight : packoffset(c3.y);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  if (ScratchDensity <= 0.0 && DustDensity <= 0.0 && FrameJitter <= 0.0 && ExposureFlicker <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds;
- float patternY=scene.y-MotionOffset;
- float screenWidth=1.0/max(uv0.z,1.0e-7);
- float screenHeight=1.0/max(uv0.w,1.0e-7);
+ float2 imagePosition=scene.xy-float2(SceneLeft,SceneTop);
+ float patternY=imagePosition.y-MotionOffset;
+ float screenWidth=max(SceneWidth,1.0);
+ float screenHeight=max(SceneHeight,1.0);
  float jx=(ASE_Noise1(t*3.0,Seed+1.0)-0.5)*2.0*FrameJitter*uv0.z;
  float jy=(ASE_Noise1(t*3.0,Seed+2.0)-0.5)*2.0*FrameJitter*uv0.w;
  float2 uv=uv0.xy+float2(jx,jy);
  float4 src=ASE_Unpremultiply(InputTexture.Sample(InputSampler,uv));
- float xpix=scene.x;
+ float xpix=imagePosition.x;
  float ypix=patternY;
  float damage=0.0;
  [unroll] for(int i=0;i<8;i++) {
@@ -40,12 +45,13 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  }
  [unroll] for(int k=0;k<8;k++) {
   float fk=(float)k;
-  float dx=ASE_Hash(float2(fk+31.0,0.0),Seed+31.0);
-  float dustActive=DustDensity<=0.0?0.0:1.0-smoothstep(DustDensity-0.02,DustDensity+0.02,dx);
+  float densityRandom=ASE_Hash(float2(fk+31.0,0.0),Seed+31.0);
+  float dustActive=DustDensity<=0.0?0.0:1.0-smoothstep(DustDensity-0.02,DustDensity+0.02,densityRandom);
   if(dustActive>0.0) {
-   float dy=ASE_Hash(float2(fk+37.0,0.0),Seed+37.0);
-   float radius=max(DustSize,0.1)*(0.5+0.5*ASE_Hash(float2(fk+41.0,0.0),Seed+41.0));
-   float dist=length(float2(xpix-dx*screenWidth,ypix-dy*screenHeight));
+   float dustX=ASE_Hash(float2(fk+37.0,0.0),Seed+37.0);
+   float dustY=ASE_Hash(float2(fk+43.0,0.0),Seed+43.0);
+   float radius=max(DustSize,0.1)*(0.5+0.5*ASE_Hash(float2(fk+47.0,0.0),Seed+47.0));
+   float dist=length(float2(xpix-dustX*screenWidth,ypix-dustY*screenHeight));
    damage=max(damage,(1.0-smoothstep(radius,radius+0.8,dist))*dustActive);
   }
  }

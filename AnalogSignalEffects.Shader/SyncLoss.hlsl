@@ -1,4 +1,4 @@
- #include "AnalogSignalCommon.hlsli"
+#include "AnalogSignalCommon.hlsli"
 Texture2D InputTexture : register(t0);
 SamplerState InputSampler : register(s0);
 

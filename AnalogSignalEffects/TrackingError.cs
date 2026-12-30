@@ -39,7 +39,7 @@ public sealed class TrackingError : VideoEffectBase
     [AnimationSlider("F1", "px/frame", -20, 20)]
     public Animation Speed { get; set; } = new(1, -20, 20);
 
-    [Display(Name = "模様の種", Description = "異常の位置と変化パターンを決める値です。")]
+    [Display(Name = "シード", Description = "異常の位置と変化パターンを決める値です。")]
     [AnimationSlider("F0", "", 0, 9999)]
     public Animation Seed { get; set; } = new(17, 0, 9999);
 

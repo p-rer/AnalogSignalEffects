@@ -57,7 +57,7 @@ internal sealed class SignalEffectProcessor : IVideoEffectProcessor
         {
             var frame = description.ItemPosition.Frame;
             var duration = description.ItemDuration.Frame;
-            var fps = (int)Math.Round(description.FPS);
+            var fps = (int)Math.Round((double)description.FPS);
             shader.SetConstants(evaluate(frame, duration, fps));
         }
 

@@ -11,12 +11,17 @@ cbuffer constants : register(b0) {
  float Speed : packoffset(c1.z);
  float Seed : packoffset(c1.w);
  float TimeSeconds : packoffset(c2.x);
+ float SceneLeft : packoffset(c2.y);
+ float SceneTop : packoffset(c2.z);
+ float SceneWidth : packoffset(c2.w);
+ float SceneHeight : packoffset(c3.x);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
- float x=scene.x;
- float y=scene.y;
- float screenWidth=1.0/max(uv0.z,1.0e-7);
- float screenHeight=1.0/max(uv0.w,1.0e-7);
+ float2 imagePosition=scene.xy-float2(SceneLeft,SceneTop);
+ float x=imagePosition.x;
+ float y=imagePosition.y;
+ float screenWidth=max(SceneWidth,1.0);
+ float screenHeight=max(SceneHeight,1.0);
  float transitionRate=min(max(Speed,0.0)/max(HoldTime,0.05),8.0);
  float transition=TimeSeconds*transitionRate;
  float bucket=floor(transition);

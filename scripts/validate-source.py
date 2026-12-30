@@ -241,7 +241,7 @@ MOTION_SPEED_EFFECTS = {
     "TrackingError": "imagePosition.y-MotionOffset",
     "AnalogSignalInterference": "imagePosition.x-MotionOffset",
     "ColorPhaseDistortion": "(imagePosition.x-MotionOffset)",
-    "FilmDamage": "imagePosition.y - MotionOffset",
+    "FilmDamage": "imagePosition + gateOffset - float2(0.0, MotionOffset)",
 }
 for name, shader_motion in MOTION_SPEED_EFFECTS.items():
     cs = (ROOT / "AnalogSignalEffects" / f"{name}.cs").read_text(encoding="utf-8-sig")

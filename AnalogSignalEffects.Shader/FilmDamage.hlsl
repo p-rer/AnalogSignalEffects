@@ -29,7 +29,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  [unroll] for(int i=0;i<8;i++) {
   float fi=(float)i;
   float r=ASE_Noise1(t*1.5+fi*17.0,Seed+13.0);
-  float scratchActive=1.0-smoothstep(ScratchDensity-0.02,ScratchDensity+0.02,r);
+  float scratchActive=ScratchDensity<=0.0?0.0:1.0-smoothstep(ScratchDensity-0.02,ScratchDensity+0.02,r);
   if(scratchActive>0.0) {
    float xx=ASE_Noise1(t*0.12+fi*19.0,Seed+17.0)*screenWidth;
    float width=max(ScratchWidth,0.1)*(0.5+ASE_Noise1(t*0.09+fi*23.0,Seed+21.0));
@@ -41,7 +41,7 @@ float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOO
  [unroll] for(int k=0;k<8;k++) {
   float fk=(float)k;
   float dx=ASE_Noise1(t*12.0+fk*31.0,Seed+31.0);
-  float dustActive=1.0-smoothstep(DustDensity-0.02,DustDensity+0.02,dx);
+  float dustActive=DustDensity<=0.0?0.0:1.0-smoothstep(DustDensity-0.02,DustDensity+0.02,dx);
   if(dustActive>0.0) {
    float dy=ASE_Noise1(t*12.0+fk*37.0,Seed+37.0);
    float radius=max(DustSize,0.1)*(0.5+0.5*ASE_Noise1(t*8.0+fk*41.0,Seed+41.0));

@@ -31,9 +31,9 @@ public sealed class ColorPhaseDistortion : VideoEffectBase
     [AnimationSlider("F0", "", 0.1, 20)]
     public Animation WaveScale { get; set; } = new(3, 0.1, 20);
 
-    [Display(Name = "変化速度", Description = "色相歪みの時間変化の速度です。")]
-    [AnimationSlider("F1", "x", 0, 5)]
-    public Animation Speed { get; set; } = new(1, 0, 5);
+    [Display(Name = "色相歪みの移動速度", Description = "色相歪みの波形が水平方向へ移動する速度です。")]
+    [AnimationSlider("F1", "px/frame", -20, 20)]
+    public Animation Speed { get; set; } = new(1, -20, 20);
 
     [Display(Name = "模様の種", Description = "走査線ごとの色相変化を決める値です。")]
     [AnimationSlider("F0", "", 0, 9999)]
@@ -45,7 +45,7 @@ public sealed class ColorPhaseDistortion : VideoEffectBase
         new SignalEffectProcessor(new ColorPhaseDistortionShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(HorizontalPhase), V(LinePhase), V(WaveAmount), V(WaveScale), V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(HorizontalPhase), V(LinePhase), V(WaveAmount), V(WaveScale), V(Speed) * frame, V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [HorizontalPhase, LinePhase, WaveAmount, WaveScale, Speed, Seed];

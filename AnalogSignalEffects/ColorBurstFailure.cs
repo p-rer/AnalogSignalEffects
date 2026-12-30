@@ -10,36 +10,36 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Color Burst Failure", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.ColorBurstFailure), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class ColorBurstFailure : VideoEffectBase
 {
-    public override string Label => "Color Burst Failure";
+    public override string Label => Localize.ColorBurstFailure;
 
-    [Display(Name = "色相のずれ", Description = "色同期基準の平均的な位相ずれです。")]
+    [Display(Name = nameof(Localize.ColorBurstFailurePhaseOffset), Description = nameof(Localize.ColorBurstFailurePhaseOffsetDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "°", -180, 180)]
     public Animation PhaseOffset { get; set; } = new(12, -180, 180);
 
-    [Display(Name = "色相の不安定さ", Description = "色同期位相が時間・走査線ごとに揺れる量です。")]
+    [Display(Name = nameof(Localize.ColorBurstFailurePhaseWobble), Description = nameof(Localize.ColorBurstFailurePhaseWobbleDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "°", 0, 180)]
     public Animation PhaseWobble { get; set; } = new(18, 0, 180);
 
-    [Display(Name = "色信号の強さ", Description = "色同期異常による彩度の変化です。0で色が消えます。")]
+    [Display(Name = nameof(Localize.ColorBurstFailureChromaGain), Description = nameof(Localize.ColorBurstFailureChromaGainDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 150)]
     public Animation ChromaGain { get; set; } = new(90, 0, 150);
 
-    [Display(Name = "色信号の振幅不安定", Description = "色同期振幅の揺れに伴う彩度の変動幅です。")]
+    [Display(Name = nameof(Localize.ColorBurstFailureAmplitudeInstability), Description = nameof(Localize.ColorBurstFailureAmplitudeInstabilityDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation AmplitudeInstability { get; set; } = new(20, 0, 100);
 
-    [Display(Name = "色同期の欠落", Description = "一部の走査線で色同期が失われる頻度です。")]
+    [Display(Name = nameof(Localize.ColorBurstFailureBurstDropout), Description = nameof(Localize.ColorBurstFailureBurstDropoutDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation BurstDropout { get; set; } = new(12, 0, 100);
 
-    [Display(Name = "時間変化速度", Description = "色同期位相と欠落パターンが時間方向に変化する速度です。")]
+    [Display(Name = nameof(Localize.ColorBurstFailureSpeed), Description = nameof(Localize.ColorBurstFailureSpeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "x", 0, 5)]
     public Animation Speed { get; set; } = new(1, 0, 5);
 
-    [Display(Name = "シード", Description = "同期欠落が起きる走査線を決める値です。")]
+    [Display(Name = nameof(Localize.ColorBurstFailureSeed), Description = nameof(Localize.ColorBurstFailureSeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "", 0, 9999)]
     public Animation Seed { get; set; } = new(29, 0, 9999);
 

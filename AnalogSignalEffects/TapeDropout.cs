@@ -10,40 +10,40 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Tape Dropout", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.TapeDropout), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class TapeDropout : VideoEffectBase
 {
-    public override string Label => "Tape Dropout";
+    public override string Label => Localize.TapeDropout;
 
-    [Display(Name = "欠落の数", Description = "画面内に発生する線状の信号欠落の数です。")]
+    [Display(Name = nameof(Localize.TapeDropoutCount), Description = nameof(Localize.TapeDropoutCountDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "本", 0, 16)]
     public Animation Count { get; set; } = new(5, 0, 16);
 
-    [Display(Name = "欠落の長さ", Description = "線状欠落の水平方向の長さです。")]
+    [Display(Name = nameof(Localize.TapeDropoutLengthPixels), Description = nameof(Localize.TapeDropoutLengthPixelsDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", 2, 800)]
     public Animation LengthPixels { get; set; } = new(110, 2, 800);
 
-    [Display(Name = "欠落の太さ", Description = "線状欠落の垂直方向の太さです。")]
+    [Display(Name = nameof(Localize.TapeDropoutThicknessPixels), Description = nameof(Localize.TapeDropoutThicknessPixelsDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "px", 0.5, 8)]
     public Animation ThicknessPixels { get; set; } = new(1.5, 0.5, 8);
 
-    [Display(Name = "欠落の明暗", Description = "欠落部分が黒または白に近づく度合いです。")]
+    [Display(Name = nameof(Localize.TapeDropoutContrast), Description = nameof(Localize.TapeDropoutContrastDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation Contrast { get; set; } = new(90, 0, 100);
 
-    [Display(Name = "白い欠落の割合", Description = "欠落部分を白く表示する割合です。0で黒、100で白になります。")]
+    [Display(Name = nameof(Localize.TapeDropoutWhiteBias), Description = nameof(Localize.TapeDropoutWhiteBiasDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation WhiteBias { get; set; } = new(50, 0, 100);
 
-    [Display(Name = "欠落の継続時間", Description = "同じ欠落パターンが維持される時間です。")]
+    [Display(Name = nameof(Localize.TapeDropoutHoldTime), Description = nameof(Localize.TapeDropoutHoldTimeDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "秒", 0.05, 2)]
     public Animation HoldTime { get; set; } = new(0.25, 0.05, 2);
 
-    [Display(Name = "配置更新速度", Description = "欠落イベントの配置が更新される速度です。最大8回/秒に制限されます。")]
+    [Display(Name = nameof(Localize.TapeDropoutSpeed), Description = nameof(Localize.TapeDropoutSpeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "x", 0, 5)]
     public Animation Speed { get; set; } = new(1, 0, 5);
 
-    [Display(Name = "シード", Description = "欠落位置と白黒の傾向を決める値です。")]
+    [Display(Name = nameof(Localize.TapeDropoutSeed), Description = nameof(Localize.TapeDropoutSeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "", 0, 9999)]
     public Animation Seed { get; set; } = new(41, 0, 9999);
 

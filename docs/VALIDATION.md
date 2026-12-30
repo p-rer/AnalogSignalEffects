@@ -42,19 +42,12 @@
 - 全画面の近傍サンプリング回数を上限固定し、不要な多重パスを避ける。
 - 4KでのGPU時間とVRAM使用量を記録する。測定環境なしに性能を断定しない。
 
-## 6. 自動検証環境
+## 6. ソース確認と実行検証
 
-- `scripts/build-shaders.ps1` はWindows SDKのFXCを検出し、10個のHLSLをPixel Shader Model 4.1で個別にコンパイルする。
-- `.github/workflows/shader-validation.yml` はUbuntu runner上でC# / HLSLのソース整合性を検査し、Windows runner上でFXCコンパイル、最新YMM4 Liteアーカイブの取得、ソリューション全体のビルド、`.ymme`パッケージ生成まで行う。生成物はArtifactとして保存する。
-- C#定数バッファのプロパティID、HLSLのpackoffset順、構造体サイズの16-byte整列はソース上で照合した。ただし、これはコンパイラによる検証の代替ではない。
-
-## 7. 2026-12-29のCI実行記録
-
-- Workflow run #14、#20、#58、#87 は `failure` で終了した。両方ともrunner IDが0、runner名が空、stepsが空であり、実行ステップ開始前に終了している。
-- run #25、#58、#87、#102、#103、および直近のrun ID `52523003954` は `source-check` が `failure`、後続ジョブが `skipped` となった。直近runもジョブステップが空でログURLがなく、Python検査が実行されたかどうかを確定できない。run ID `52524330174` も同様にsource-checkがステップなしで失敗し、build-pluginがskipされた。
-- いずれもFXCによるコンパイルが開始された証拠はない。
-- したがって、これらをソース検査やHLSLコンパイルの失敗と断定しない。CIの実行結果は未確定として扱い、コンパイル結果は未確認のままとする。
-
+- HLSLの座標系、時間補間、定数バッファの順序、C#側のプロパティID、Direct2D入力矩形の拡張をソース上で照合する。
+- CIは実行しない。ソース差分の精読と必要なローカル検査を先に行い、CIの実行回数を増やすことで確認を代替しない。
+- Windows環境でのHLSLコンパイルとプラグインビルドは、YMM4実機での視覚確認に進む前提条件として扱う。コンパイル結果と視覚検証結果は別々に記録する。
+- 参照実装として、[BlurEffectsBox](https://github.com/p-rer/BlurEffectsBox)のDirect2D矩形マッピング、固定サイズ出力パス、ピクセル単位のサンプリング補助関数、および[YukkuriMovieMaker4PluginSamples](https://github.com/manju-summoner/YukkuriMovieMaker4PluginSamples)のタイル分割に関する説明とカスタムシェーダー構成を確認した。
 ## 8. 現時点の制約
 
 現在の作業コンテナはLinuxで、`dotnet`、`msbuild`、`fxc`、`dxc`を利用できない。YMM4実行環境・Windows GPU環境でのプレビューと書き出しも未実施である。ビルド成功のみで視覚品質を合格扱いにしない。検証結果は実施日、環境、設定、画像または動画へのリンクとともに追記する。

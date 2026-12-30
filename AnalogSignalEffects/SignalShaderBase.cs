@@ -30,7 +30,7 @@ internal abstract class SignalShaderBase<T> : D2D1CustomShaderEffectBase, ISigna
             return;
 
         var context = devices.DeviceContext;
-        context.GetImageLocalBounds(input, out var imageBounds);
+        var imageBounds = context.GetImageLocalBounds(input);
         context.GetDpi(out var dpiX, out var dpiY);
         sceneBounds = SignalSceneBounds.From(imageBounds, dpiX / 96f, dpiY / 96f);
     }

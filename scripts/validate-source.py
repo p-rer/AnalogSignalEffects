@@ -64,7 +64,7 @@ if shader_base_path.exists():
     for required in (
         "Create<T>(devices)",
         "base.SetInput(0, input, true)",
-        "GetImageLocalBounds(input, out var imageBounds)",
+        "GetImageLocalBounds(input)",
         "GetDpi(out var dpiX, out var dpiY)",
         "SignalSceneBounds.From(imageBounds, dpiX / 96f, dpiY / 96f)",
         "SetValue(index, values[index])",

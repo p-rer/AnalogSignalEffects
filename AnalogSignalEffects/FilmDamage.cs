@@ -43,9 +43,9 @@ public sealed class FilmDamage : VideoEffectBase
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ExposureFlicker { get; set; } = new(12, 0, 100);
 
-    [Display(Name = "劣化パターンの速度", Description = "傷・埃・露光変動の切り替わる速度です。")]
-    [AnimationSlider("F1", "x", 0, 5)]
-    public Animation Speed { get; set; } = new(1, 0, 5);
+    [Display(Name = "フィルム送り速度", Description = "フィルム上の傷や埃が垂直方向へ移動する速度です。")]
+    [AnimationSlider("F1", "px/frame", -20, 20)]
+    public Animation Speed { get; set; } = new(1, -20, 20);
 
     [Display(Name = "模様の種", Description = "傷や埃の位置を決める値です。")]
     [AnimationSlider("F0", "", 0, 9999)]
@@ -57,7 +57,7 @@ public sealed class FilmDamage : VideoEffectBase
         new SignalEffectProcessor(new FilmDamageShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(ScratchDensity) / 100f, V(DustDensity) / 100f, V(ScratchContrast) / 100f, V(FrameJitter), V(ScratchWidth), V(DustSize), V(ExposureFlicker) / 100f, V(Speed), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(ScratchDensity) / 100f, V(DustDensity) / 100f, V(ScratchContrast) / 100f, V(FrameJitter), V(ScratchWidth), V(DustSize), V(ExposureFlicker) / 100f, V(Speed) * frame, V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [ScratchDensity, DustDensity, ScratchContrast, FrameJitter, ScratchWidth, DustSize, ExposureFlicker, Speed, Seed];

@@ -53,12 +53,15 @@ public sealed class FilmDamage : VideoEffectBase
 
     public override IEnumerable<string> CreateExoVideoFilters(int keyFrameIndex, ExoOutputDescription exoOutputDescription) => [];
 
-    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices) =>
-        new SignalEffectProcessor(new FilmDamageShader(devices), (frame, duration, fps) =>
+    public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices)
+    {
+        var motion = new AnimationMotionIntegrator(() => Speed);
+        return new SignalEffectProcessor(new FilmDamageShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
-            return [V(ScratchDensity) / 100f, V(DustDensity) / 100f, V(ScratchContrast) / 100f, V(FrameJitter), V(ScratchWidth), V(DustSize), V(ExposureFlicker) / 100f, V(Speed) * frame, V(Seed), (float)(frame / Math.Max(fps, 1.0))];
+            return [V(ScratchDensity) / 100f, V(DustDensity) / 100f, V(ScratchContrast) / 100f, V(FrameJitter), V(ScratchWidth), V(DustSize), V(ExposureFlicker) / 100f, motion.GetDisplacement(frame, duration, fps), V(Seed), (float)(frame / Math.Max(fps, 1.0))];
         });
+    }
 
     protected override IEnumerable<IAnimatable> GetAnimatables() => [ScratchDensity, DustDensity, ScratchContrast, FrameJitter, ScratchWidth, DustSize, ExposureFlicker, Speed, Seed];
 }

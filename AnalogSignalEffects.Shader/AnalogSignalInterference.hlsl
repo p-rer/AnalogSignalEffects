@@ -7,14 +7,14 @@ cbuffer constants : register(b0) {
  float VerticalDrift : packoffset(c0.z);
  float Bandwidth : packoffset(c0.w);
  float ChromaInterference : packoffset(c1.x);
- float Speed : packoffset(c1.y);
+ float MotionOffset : packoffset(c1.y);
  float Seed : packoffset(c1.z);
  float TimeSeconds : packoffset(c1.w);
 };
 float4 main(float4 pos:SV_POSITION,float4 scene:SCENE_POSITION,float4 uv0:TEXCOORD0):SV_Target {
  if (Strength <= 0.0) return InputTexture.Sample(InputSampler,uv0.xy);
  float t=TimeSeconds;
- float x=scene.x-Speed;
+ float x=scene.x-MotionOffset;
  float lineIndex=floor(scene.y);
  float phase=x*Frequency*0.035-lineIndex*VerticalDrift*0.07+t*7.0;
  float low=sin(phase);

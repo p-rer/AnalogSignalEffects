@@ -52,18 +52,16 @@ float4 main(float4 pos : SV_POSITION, float4 scene : SCENE_POSITION, float4 uv0 
     float2 imagePosition = scene.xy - float2(SceneLeft, SceneTop);
     float screenWidth = max(SceneWidth, 1.0);
     float screenHeight = max(SceneHeight, 1.0);
-    float2 filmPosition = float2(imagePosition.x, imagePosition.y - MotionOffset);
-
-    // Film-gate weave: independent low-frequency translation plus a small rotation.
+    // Film-gate weave moves the image and its physical defects as one film plane.
     float weaveX = (ASE_Noise1(t * 2.7, Seed + 61.0) - 0.5) * 2.0;
     float weaveY = (ASE_Noise1(t * 2.1, Seed + 67.0) - 0.5) * 2.0;
     float weaveRotation = (ASE_Noise1(t * 1.3, Seed + 71.0) - 0.5) * 2.0
         * FrameJitter * 0.000055;
     float2 centered = imagePosition - float2(screenWidth, screenHeight) * 0.5;
     float2 rotated = ASE_RotateFilm(centered, weaveRotation) - centered;
-    float2 uv = uv0.xy
-        + float2(weaveX * FrameJitter, weaveY * FrameJitter) * uv0.zw
-        + rotated * uv0.zw;
+    float2 gateOffset = float2(weaveX * FrameJitter, weaveY * FrameJitter) + rotated;
+    float2 uv = uv0.xy + gateOffset * uv0.zw;
+    float2 filmPosition = imagePosition + gateOffset - float2(0.0, MotionOffset);
     float4 src = ASE_Unpremultiply(InputTexture.Sample(InputSampler, uv));
 
     // Longitudinal scratches remain attached to the film and persist as it advances.

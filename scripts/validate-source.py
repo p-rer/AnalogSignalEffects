@@ -44,6 +44,7 @@ shared_type_files = {
     "SignalEffectProcessor": ROOT / "AnalogSignalEffects" / "SignalEffectInfrastructure.cs",
     "SignalShaderResources": ROOT / "AnalogSignalEffects" / "SignalEffectInfrastructure.cs",
     "SignalRect": ROOT / "AnalogSignalEffects" / "SignalEffectInfrastructure.cs",
+    "SignalSceneBounds": ROOT / "AnalogSignalEffects" / "SignalEffectInfrastructure.cs",
     "SignalShaderBase": ROOT / "AnalogSignalEffects" / "SignalShaderBase.cs",
 }
 for type_name, source_path in shared_type_files.items():
@@ -88,8 +89,10 @@ for name in NAMES:
         fail(f"{name}: C# custom property IDs are not contiguous: {property_ids}")
 
     hlsl_names = re.findall(r"float\s+(\w+)\s*:\s*packoffset", hlsl)
-    if property_names != hlsl_names:
-        fail(f"{name}: C# properties {property_names} do not match HLSL cbuffer {hlsl_names}")
+    scene_fields = ["SceneLeft", "SceneTop", "SceneWidth", "SceneHeight"]
+    shader_property_names = [field for field in hlsl_names if field not in scene_fields]
+    if property_names != shader_property_names:
+        fail(f"{name}: C# properties {property_names} do not match HLSL effect properties {shader_property_names}")
 
     struct_match = re.search(r"private struct Constants\s*\{([\s\S]*?)\n\s*\}", cs)
     if not struct_match:
@@ -97,8 +100,12 @@ for name in NAMES:
         continue
 
     struct_fields = []
-    for declaration in re.findall(r"public float\s+([^;]+);", struct_match.group(1)):
-        struct_fields.extend(part.strip() for part in declaration.split(","))
+    field_pattern = r"public (?:float\s+([^;]+)|SignalSceneBounds\s+SceneBounds);"
+    for match in re.finditer(field_pattern, struct_match.group(1)):
+        if match.group(1):
+            struct_fields.extend(part.strip() for part in match.group(1).split(","))
+        else:
+            struct_fields.extend(scene_fields)
 
     if struct_fields[:len(hlsl_names)] != hlsl_names:
         fail(f"{name}: C# struct field order does not match HLSL cbuffer order")
@@ -170,12 +177,36 @@ for name in TILE_PATTERN_EFFECTS:
     if re.search(r"\bfloor\s*\(\s*uv0\.[xy]", hlsl):
         fail(f"{name}: a procedural coordinate is derived from TEXCOORD0")
 
+SCENE_RECT_EFFECTS = TILE_PATTERN_EFFECTS
+for name in SCENE_RECT_EFFECTS:
+    cs = (ROOT / "AnalogSignalEffects" / f"{name}.cs").read_text(encoding="utf-8-sig")
+    hlsl = (ROOT / "AnalogSignalEffects.Shader" / f"{name}.hlsl").read_text(encoding="utf-8-sig")
+    if "SignalSceneBounds.From(outputRect)" not in cs:
+        fail(f"{name}: full output rectangle is not captured for image-local coordinates")
+    for field in ("SceneLeft", "SceneTop", "SceneWidth", "SceneHeight"):
+        if not re.search(rf"float\\s+{field}\\s*:\\s*packoffset", hlsl):
+            fail(f"{name}: HLSL scene-bound field {field} is missing")
+    if re.search(r"1\\.0\\s*/\\s*max\\(uv0\\.[zw]", hlsl):
+        fail(f"{name}: image dimensions are incorrectly inferred from tile texel scale")
+    if re.search(r"scene\\.y\\s*\\*\\s*uv0\\.w|scene\\.x\\s*\\*\\s*uv0\\.z", hlsl):
+        fail(f"{name}: absolute scene coordinates are incorrectly normalized with TEXCOORD0 scale")
+
+if "imageUv.y-bandCenter" not in (ROOT / "AnalogSignalEffects.Shader" / "TrackingError.hlsl").read_text(encoding="utf-8-sig"):
+    fail("TrackingError: band position is not measured from the image top edge")
+if "densityRandom" not in (ROOT / "AnalogSignalEffects.Shader" / "FilmDamage.hlsl").read_text(encoding="utf-8-sig"):
+    fail("FilmDamage: dust density must use a random value independent of dust position")
+if "dustX" not in (ROOT / "AnalogSignalEffects.Shader" / "FilmDamage.hlsl").read_text(encoding="utf-8-sig"):
+    fail("FilmDamage: dust position must be generated independently of activation density")
+head_switch_cs = (ROOT / "AnalogSignalEffects" / "HeadSwitchingNoise.cs").read_text(encoding="utf-8-sig")
+head_switch_hlsl = (ROOT / "AnalogSignalEffects.Shader" / "HeadSwitchingNoise.hlsl").read_text(encoding="utf-8-sig")
+if "public Animation Speed" in head_switch_cs or "MotionOffset" in head_switch_hlsl:
+    fail("HeadSwitchingNoise: nonphysical independent horizontal drift control remains")
+
 # Pixel velocity is a signed spatial displacement, not a temporal rate multiplier.
 MOTION_SPEED_EFFECTS = {
     "TrackingError": "scene.y-MotionOffset",
     "AnalogSignalInterference": "scene.x-MotionOffset",
     "ColorPhaseDistortion": "scene.x-MotionOffset",
-    "HeadSwitchingNoise": "scene.x-MotionOffset",
     "FilmDamage": "scene.y-MotionOffset",
 }
 for name, shader_motion in MOTION_SPEED_EFFECTS.items():

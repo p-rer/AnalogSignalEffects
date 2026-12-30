@@ -23,7 +23,7 @@ Q = 0.211R' - 0.523G' + 0.312B'
 ### 2.2 座標・時間
 
 - `SCENE_POSITION.xy`は出力ターゲット上の絶対ピクセル座標であり、タイル分割された描画領域間でも連続する。ただし、画像ローカル座標や画像左上原点を意味するものではない。
-- `MapInputRectsToOutputRect`で得た画像全体の出力矩形から左上原点と幅・高さを取得し、`imagePosition = SCENE_POSITION.xy - outputRect.xy`として画像ローカル座標へ変換する。
+- `MapInputRectsToOutputRect`へ渡される`inputRects[0]`は入力画像全体の境界であるため、その左上原点と幅・高さを定数バッファへ渡す。シェーダーでは`imagePosition = SCENE_POSITION.xy - inputRect.xy`として画像ローカル座標へ変換する。現行エフェクトは出力矩形を入力矩形から拡張しないため、返却される出力矩形も入力画像と同じ範囲になる。
 - 画像内の正規化位置は`imagePosition / outputRect.zw`で求める。走査線番号は`floor(imagePosition.y)`とし、タイル単位の座標や合成キャンバスの原点へ依存させない。
 - `TEXCOORD0.xy`は入力テクスチャのサンプリング座標としてのみ用いる。`TEXCOORD0.zw`はピクセル単位のサンプリングオフセットをテクスチャ座標へ変換する係数であり、画像寸法や正規化位置の取得には用いない。
 - 時間はフレーム位置 / FPSから秒へ変換する。px/frame単位の移動速度は符号付きの画素変位として累積し、倍率単位の時間変化速度とは区別する。

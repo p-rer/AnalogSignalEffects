@@ -19,15 +19,15 @@ public sealed class HeadSwitchingNoise : VideoEffectBase
     [AnimationSlider("F0", "px", 1, 500)]
     public Animation BandHeight { get; set; } = new(12, 1, 500);
 
-    [Display(Name = "横方向のずれ", Description = "下端領域の走査線が横にずれる量です。")]
+    [Display(Name = "横方向のずれ", Description = "ヘッド切替区間で走査線ごとに生じる水平位置の不整合量です。")]
     [AnimationSlider("F0", "px", 0, 80)]
-    public Animation HorizontalJitter { get; set; } = new(18, 0, 80);
+    public Animation HorizontalJitter { get; set; } = new(8, 0, 80);
 
     [Display(Name = "信号の乱れ", Description = "下端領域の輝度・色信号の乱れです。")]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation NoiseAmount { get; set; } = new(55, 0, 100);
 
-    [Display(Name = "境界の不規則さ", Description = "乱れが始まる境界の揺らぎです。")]
+    [Display(Name = "不完全な走査線", Description = "切替境界の一部に隣接走査線の信号が混入する頻度と横方向の長さです。")]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation EdgeIrregularity { get; set; } = new(35, 0, 100);
 
@@ -87,7 +87,7 @@ internal sealed class HeadSwitchingNoiseShader : SignalShaderBase<HeadSwitchingN
         public override void MapOutputRectToInputRects(RawRect outputRect, RawRect[] inputRects)
         {
                 base.MapOutputRectToInputRects(outputRect, inputRects);
-            inputRects[0] = SignalRect.Expand(outputRect, constants.HorizontalJitter, 0f);
+            inputRects[0] = SignalRect.Expand(outputRect, constants.HorizontalJitter, 2f);
         }
 
         protected override void UpdateConstants() => drawInformation?.SetPixelShaderConstantBuffer(constants);

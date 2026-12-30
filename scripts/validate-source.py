@@ -139,7 +139,7 @@ for name in NAMES:
         "CrossColor": "Sensitivity <= 0.0",
         "ColorBurstFailure": "ChromaGain <= 0.0",
         "TapeDropout": "Count <= 0.0",
-        "HeadSwitchingNoise": "HorizontalJitter <= 0.0 && NoiseAmount <= 0.0",
+        "HeadSwitchingNoise": "HorizontalJitter <= 0.0 && NoiseAmount <= 0.0 && EdgeIrregularity <= 0.0",
         "FilmDamage": "ScratchDensity <= 0.0 && DustDensity <= 0.0",
         "ColorPhaseDistortion": "abs(HorizontalPhase)",
         "AnalogSignalInterference": "Strength <= 0.0",
@@ -210,16 +210,28 @@ if "imageUv.y-bandCenter" not in (ROOT / "AnalogSignalEffects.Shader" / "Trackin
     fail("TrackingError: band position is not measured from the image top edge")
 if "densityRandom" not in (ROOT / "AnalogSignalEffects.Shader" / "FilmDamage.hlsl").read_text(encoding="utf-8-sig"):
     fail("FilmDamage: dust density must use a random value independent of dust position")
-if "dustX" not in (ROOT / "AnalogSignalEffects.Shader" / "FilmDamage.hlsl").read_text(encoding="utf-8-sig"):
-    fail("FilmDamage: dust position must be generated independently of activation density")
+if "dustCellSize" not in (ROOT / "AnalogSignalEffects.Shader" / "FilmDamage.hlsl").read_text(encoding="utf-8-sig"):
+    fail("FilmDamage: dust must use a full-frame spatial cell distribution")
+film_damage_hlsl = (ROOT / "AnalogSignalEffects.Shader" / "FilmDamage.hlsl").read_text(encoding="utf-8-sig")
+for marker in ("ASE_FilmScratch", "lightDamage", "stainDamage", "weaveRotation", "slowFlicker", "fastFlicker"):
+    if marker not in film_damage_hlsl:
+        fail(f"FilmDamage: improved film defect model is missing {marker}")
 head_switch_cs = (ROOT / "AnalogSignalEffects" / "HeadSwitchingNoise.cs").read_text(encoding="utf-8-sig")
 head_switch_hlsl = (ROOT / "AnalogSignalEffects.Shader" / "HeadSwitchingNoise.hlsl").read_text(encoding="utf-8-sig")
 if "public Animation Speed" in head_switch_cs or "MotionOffset" in head_switch_hlsl:
     fail("HeadSwitchingNoise: nonphysical independent horizontal drift control remains")
 if '[AnimationSlider("F0", "px", 1, 500)]' not in head_switch_cs or "new(12, 1, 500)" not in head_switch_cs:
     fail("HeadSwitchingNoise: band height must use the 1-500px range with a 12px default")
-if "SceneHeight-bandHeight" not in head_switch_hlsl:
+if "SceneHeight - 1.0 - lineIndex" not in head_switch_hlsl:
     fail("HeadSwitchingNoise: lower band is not positioned from the full image bottom")
+if "boundaryRow" not in head_switch_hlsl or "upperLine" not in head_switch_hlsl or "inFragment" not in head_switch_hlsl:
+    fail("HeadSwitchingNoise: partial scanline contamination is missing")
+if "bandOffset" not in head_switch_hlsl:
+    fail("HeadSwitchingNoise: temporal vertical switching-point instability is missing")
+if "edgeVariation" in head_switch_hlsl or "smoothstep(boundary" in head_switch_hlsl:
+    fail("HeadSwitchingNoise: the old wavy band-boundary model remains")
+if "SignalRect.Expand(outputRect, constants.HorizontalJitter, 2f)" not in head_switch_cs:
+    fail("HeadSwitchingNoise: input rectangle does not include preceding scanline samples")
 ghosting_hlsl = (ROOT / "AnalogSignalEffects.Shader" / "SignalGhosting.hlsl").read_text(encoding="utf-8-sig")
 if "weightedRgb / max(weightedAlpha" not in ghosting_hlsl:
     fail("SignalGhosting: echo mixture is not alpha-weight normalized")
@@ -229,7 +241,7 @@ MOTION_SPEED_EFFECTS = {
     "TrackingError": "imagePosition.y-MotionOffset",
     "AnalogSignalInterference": "imagePosition.x-MotionOffset",
     "ColorPhaseDistortion": "(imagePosition.x-MotionOffset)",
-    "FilmDamage": "imagePosition.y-MotionOffset",
+    "FilmDamage": "imagePosition.y - MotionOffset",
 }
 for name, shader_motion in MOTION_SPEED_EFFECTS.items():
     cs = (ROOT / "AnalogSignalEffects" / f"{name}.cs").read_text(encoding="utf-8-sig")

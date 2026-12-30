@@ -15,7 +15,7 @@ YukkuriMovieMaker 4（YMM4）向けの、アナログ映像信号・記録媒体
 | Color Burst Failure | 色同期基準の位相・振幅異常 |
 | Tape Dropout | 磁気記録信号の局所的な欠落 |
 | Head Switching Noise | ヘリカルスキャンVTRの画面下端に現れる切替領域の乱れ |
-| Film Damage | フィルムの傷、埃、汚れ、フレーム揺れ、露光変動 |
+| Film Damage | 乳剤・ベースの縦傷、埃・汚れ斑点、ゲートウェーブ、露光変動 |
 | Color Phase Distortion | 色信号位相の走査線・画面位置・時間方向の歪み |
 | Analog Signal Interference | 走査構造や帯域特性を持つ外来信号干渉 |
 

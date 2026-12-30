@@ -35,11 +35,11 @@ public sealed class FilmDamage : VideoEffectBase
     [AnimationSlider("F0", "px", 0.5, 10)]
     public Animation DustSize { get; set; } = new(2, 0.5, 10);
 
-    [Display(Name = "フレームの揺れ", Description = "フィルム送りの不安定さによる画面位置の揺れです。")]
+    [Display(Name = "フレームの揺れ", Description = "フィルムゲート内で生じる水平・垂直の位置変動と微小な回転です。")]
     [AnimationSlider("F0", "px", 0, 12)]
     public Animation FrameJitter { get; set; } = new(0.8, 0, 12);
 
-    [Display(Name = "露光の揺らぎ", Description = "フレームごとの明るさ変動です。")]
+    [Display(Name = "露光の揺らぎ", Description = "撮影・投影時の光源やフィルム送りに由来する低速・高速の露光変動です。")]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ExposureFlicker { get; set; } = new(12, 0, 100);
 

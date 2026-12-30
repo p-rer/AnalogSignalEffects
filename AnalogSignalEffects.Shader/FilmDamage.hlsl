@@ -9,7 +9,7 @@ cbuffer constants : register(b0) {
  float ScratchWidth : packoffset(c1.x);
  float DustSize : packoffset(c1.y);
  float ExposureFlicker : packoffset(c1.z);
- float MotionOffset : packoffset(c1.w);
+ float VariationSpeed : packoffset(c1.w);
  float Seed : packoffset(c2.x);
  float TimeSeconds : packoffset(c2.y);
  float SceneLeft : packoffset(c2.z);
@@ -61,7 +61,10 @@ float4 main(float4 pos : SV_POSITION, float4 scene : SCENE_POSITION, float4 uv0 
     float2 rotated = ASE_RotateFilm(centered, weaveRotation) - centered;
     float2 gateOffset = float2(weaveX * FrameJitter, weaveY * FrameJitter) + rotated;
     float2 uv = uv0.xy + gateOffset * uv0.zw;
-    float2 filmPosition = imagePosition + gateOffset - float2(0.0, MotionOffset);
+    float2 filmPosition = imagePosition + gateOffset;
+    // Advance a deterministic random pattern epoch instead of translating fixed defects.
+    float patternEpoch = floor(t * max(VariationSpeed, 0.0));
+    float patternSeed = Seed + ASE_Hash(float2(patternEpoch, 0.0), Seed + 191.0) * 4096.0;
     float4 src = ASE_Unpremultiply(InputTexture.Sample(InputSampler, uv));
 
     // Longitudinal scratches remain attached to the film and persist as it advances.
@@ -69,8 +72,8 @@ float4 main(float4 pos : SV_POSITION, float4 scene : SCENE_POSITION, float4 uv0 
     float lightDamage = 0.0;
     [unroll] for (int i = 0; i < 8; i++)
     {
-        float scratch = ASE_FilmScratch(filmPosition, screenHeight, screenWidth, (float)i, Seed);
-        float polarity = ASE_Hash(float2((float)i + 83.0, 0.0), Seed + 89.0);
+        float scratch = ASE_FilmScratch(filmPosition, screenHeight, screenWidth, (float)i, patternSeed);
+        float polarity = ASE_Hash(float2((float)i + 83.0, 0.0), patternSeed + 89.0);
         if (polarity < 0.58)
             darkDamage = max(darkDamage, scratch);
         else
@@ -86,24 +89,24 @@ float4 main(float4 pos : SV_POSITION, float4 scene : SCENE_POSITION, float4 uv0 
         [unroll] for (int cx = -1; cx <= 1; cx++)
         {
             float2 cell = dustCell + float2((float)cx, (float)cy);
-            float densityRandom = ASE_Hash(cell, Seed + 101.0);
+            float densityRandom = ASE_Hash(cell, patternSeed + 101.0);
             float dustActive = step(densityRandom, saturate(DustDensity * 0.16));
             if (dustActive > 0.0)
             {
                 float2 center = (cell + float2(
-                    ASE_Hash(cell + 17.0, Seed + 103.0),
-                    ASE_Hash(cell + 29.0, Seed + 107.0))) * dustCellSize;
+                    ASE_Hash(cell + 17.0, patternSeed + 103.0),
+                    ASE_Hash(cell + 29.0, patternSeed + 107.0))) * dustCellSize;
                 float2 delta = filmPosition - center;
-                float angle = (ASE_Hash(cell + 41.0, Seed + 109.0) - 0.5) * 6.2831853;
+                float angle = (ASE_Hash(cell + 41.0, patternSeed + 109.0) - 0.5) * 6.2831853;
                 delta = ASE_RotateFilm(delta, -angle);
-                float sizeScale = 0.35 + 1.65 * ASE_Hash(cell + 53.0, Seed + 113.0);
+                float sizeScale = 0.35 + 1.65 * ASE_Hash(cell + 53.0, patternSeed + 113.0);
                 float radius = max(DustSize, 0.1) * sizeScale;
-                float aspect = 0.45 + 1.35 * ASE_Hash(cell + 67.0, Seed + 127.0);
+                float aspect = 0.45 + 1.35 * ASE_Hash(cell + 67.0, patternSeed + 127.0);
                 float radial = length(delta / float2(radius * aspect, radius));
                 float contour = sin(delta.x * 0.63 + densityRandom * 8.0) * sin(delta.y * 0.71 + densityRandom * 11.0) * 0.10
-                    + (ASE_Hash(cell + 79.0, Seed + 131.0) - 0.5) * 0.08;
+                    + (ASE_Hash(cell + 79.0, patternSeed + 131.0) - 0.5) * 0.08;
                 float spot = 1.0 - smoothstep(0.78 + contour, 1.08 + contour, radial);
-                float polarity = ASE_Hash(cell + 89.0, Seed + 137.0);
+                float polarity = ASE_Hash(cell + 89.0, patternSeed + 137.0);
                 if (polarity < 0.72)
                     darkDamage = max(darkDamage, spot * dustActive * 0.9);
                 else

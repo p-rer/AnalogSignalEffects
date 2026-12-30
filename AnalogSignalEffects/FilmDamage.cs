@@ -53,8 +53,8 @@ public sealed class FilmDamage : VideoEffectBase
 
     [Display(Name = nameof(Localize.FilmDamageSpeed), Description = nameof(Localize.FilmDamageSpeedDescription),
         ResourceType = typeof(Localize))]
-    [AnimationSlider("F1", "px/f", -20, 20)]
-    public Animation Speed { get; set; } = new(1, -20, 20);
+    [AnimationSlider("F1", "回/s", 0, 20)]
+    public Animation Speed { get; set; } = new(1, 0, 20);
 
     [Display(Name = nameof(Localize.FilmDamageSeed), Description = nameof(Localize.FilmDamageSeedDescription),
         ResourceType = typeof(Localize))]
@@ -69,14 +69,13 @@ public sealed class FilmDamage : VideoEffectBase
 
     public override IVideoEffectProcessor CreateVideoEffect(IGraphicsDevicesAndContext devices)
     {
-        var motion = new AnimationMotionIntegrator(() => Speed);
         return new SignalEffectProcessor(new FilmDamageShader(devices), (frame, duration, fps) =>
         {
             float V(Animation animation) => (float)animation.GetValue(frame, duration, fps);
             return
             [
                 V(ScratchDensity) / 100f, V(DustDensity) / 100f, V(ScratchContrast) / 100f, V(FrameJitter),
-                V(ScratchWidth), V(DustSize), V(ExposureFlicker) / 100f, motion.GetDisplacement(frame, duration, fps),
+                V(ScratchWidth), V(DustSize), V(ExposureFlicker) / 100f, Math.Max(V(Speed), 0f),
                 V(Seed), (float)(frame / Math.Max(fps, 1.0))
             ];
         });
@@ -185,12 +184,12 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
         }
 
         [CustomEffectProperty(PropertyType.Float, 7)]
-        public float MotionOffset
+        public float VariationSpeed
         {
-            get => constants.MotionOffset;
+            get => constants.VariationSpeed;
             set
             {
-                constants.MotionOffset = value;
+                constants.VariationSpeed = value;
                 UpdateConstants();
             }
         }
@@ -279,7 +278,7 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
             public float ScratchWidth;
             public float DustSize;
             public float ExposureFlicker;
-            public float MotionOffset;
+            public float VariationSpeed;
             public float Seed;
             public float TimeSeconds;
 

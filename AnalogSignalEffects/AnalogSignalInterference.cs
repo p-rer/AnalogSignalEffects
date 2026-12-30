@@ -10,36 +10,36 @@ using YukkuriMovieMaker.Plugin.Effects;
 
 namespace AnalogSignalEffects;
 
-[VideoEffect("Analog Signal Interference", [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
+[VideoEffect(nameof(Localize.AnalogSignalInterference), [VideoEffectCategories.Filtering], [], isAviUtlSupported: false)]
 public sealed class AnalogSignalInterference : VideoEffectBase
 {
-    public override string Label => "Analog Signal Interference";
+    public override string Label => Localize.AnalogSignalInterference;
 
-    [Display(Name = "干渉の強さ", Description = "映像信号に混入する干渉成分の強さです。")]
+    [Display(Name = nameof(Localize.AnalogSignalInterferenceStrength), Description = nameof(Localize.AnalogSignalInterferenceStrengthDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation Strength { get; set; } = new(25, 0, 100);
 
-    [Display(Name = "干渉の細かさ", Description = "水平方向に現れる干渉波形の細かさです。")]
+    [Display(Name = nameof(Localize.AnalogSignalInterferenceFrequency), Description = nameof(Localize.AnalogSignalInterferenceFrequencyDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "", 1, 100)]
     public Animation Frequency { get; set; } = new(24, 1, 100);
 
-    [Display(Name = "走査線方向の変化", Description = "走査線ごとに干渉パターンが変化する度合いです。")]
+    [Display(Name = nameof(Localize.AnalogSignalInterferenceVerticalDrift), Description = nameof(Localize.AnalogSignalInterferenceVerticalDriftDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "", 0, 20)]
     public Animation VerticalDrift { get; set; } = new(3, 0, 20);
 
-    [Display(Name = "ノイズの帯域", Description = "干渉ノイズに含まれる周波数成分の広がりです。")]
+    [Display(Name = nameof(Localize.AnalogSignalInterferenceBandwidth), Description = nameof(Localize.AnalogSignalInterferenceBandwidthDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation Bandwidth { get; set; } = new(45, 0, 100);
 
-    [Display(Name = "色信号への干渉", Description = "明るさだけでなく色にも干渉が現れる度合いです。")]
+    [Display(Name = nameof(Localize.AnalogSignalInterferenceChromaInterference), Description = nameof(Localize.AnalogSignalInterferenceChromaInterferenceDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
     public Animation ChromaInterference { get; set; } = new(30, 0, 100);
 
-    [Display(Name = "干渉パターンの移動速度", Description = "正値で右方向、負値で左方向へ干渉波形が移動します。")]
+    [Display(Name = nameof(Localize.AnalogSignalInterferenceSpeed), Description = nameof(Localize.AnalogSignalInterferenceSpeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F1", "px/frame", -20, 20)]
     public Animation Speed { get; set; } = new(1, -20, 20);
 
-    [Display(Name = "シード", Description = "走査線ごとのノイズパターンを決める値です。")]
+    [Display(Name = nameof(Localize.AnalogSignalInterferenceSeed), Description = nameof(Localize.AnalogSignalInterferenceSeedDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "", 0, 9999)]
     public Animation Seed { get; set; } = new(97, 0, 9999);
 

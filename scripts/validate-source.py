@@ -61,7 +61,14 @@ if shader_base_path.exists():
     shader_base = shader_base_path.read_text(encoding="utf-8-sig")
     if "D2D1CustomShaderEffectBase, ISignalShader" not in shader_base:
         fail("SignalShaderBase must derive from D2D1CustomShaderEffectBase and implement ISignalShader")
-    for required in ("Create<T>(devices)", "base.SetInput(0, input, true)", "SetValue(index, values[index])"):
+    for required in (
+        "Create<T>(devices)",
+        "base.SetInput(0, input, true)",
+        "GetImageLocalBounds(input, out var imageBounds)",
+        "GetDpi(out var dpiX, out var dpiY)",
+        "SignalSceneBounds.From(imageBounds, dpiX / 96f, dpiY / 96f)",
+        "SetValue(index, values[index])",
+    ):
         if required not in shader_base:
             fail(f"SignalShaderBase is missing required adapter operation: {required}")
 
@@ -85,13 +92,14 @@ for name in NAMES:
     )
     property_ids = [int(index) for index, _ in property_matches]
     property_names = [name for _, name in property_matches]
+    scene_fields = ["SceneLeft", "SceneTop", "SceneWidth", "SceneHeight"]
     if property_ids != list(range(len(property_ids))):
         fail(f"{name}: C# custom property IDs are not contiguous: {property_ids}")
 
     hlsl_names = re.findall(r"float\s+(\w+)\s*:\s*packoffset", hlsl)
-    scene_fields = ["SceneLeft", "SceneTop", "SceneWidth", "SceneHeight"]
     shader_property_names = [field for field in hlsl_names if field not in scene_fields]
-    if property_names != shader_property_names:
+    effect_property_names = [field for field in property_names if field not in scene_fields]
+    if effect_property_names != shader_property_names:
         fail(f"{name}: C# properties {property_names} do not match HLSL effect properties {shader_property_names}")
 
     struct_match = re.search(r"private struct Constants\s*\{([\s\S]*?)\n\s*\}", cs)
@@ -181,8 +189,11 @@ SCENE_RECT_EFFECTS = TILE_PATTERN_EFFECTS
 for name in SCENE_RECT_EFFECTS:
     cs = (ROOT / "AnalogSignalEffects" / f"{name}.cs").read_text(encoding="utf-8-sig")
     hlsl = (ROOT / "AnalogSignalEffects.Shader" / f"{name}.hlsl").read_text(encoding="utf-8-sig")
-    if "SignalSceneBounds.From(inputRects[0])" not in cs:
-        fail(f"{name}: full input image bounds are not captured for image-local coordinates")
+    if not re.search(r"sceneBoundsPropertyIndex:\s*\d+", cs):
+        fail(f"{name}: full-image scene-bound property indices are not configured")
+    for field in ("SceneLeft", "SceneTop", "SceneWidth", "SceneHeight"):
+        if f"public float {field} " not in cs:
+            fail(f"{name}: full-image scene-bound property {field} is missing")
     if not re.search(r"(?:scene|scenePosition)\.xy\s*-\s*float2\(SceneLeft,\s*SceneTop\)", hlsl):
         fail(f"{name}: absolute scene position is not converted to image-local coordinates")
     for field in ("SceneLeft", "SceneTop", "SceneWidth", "SceneHeight"):
@@ -203,6 +214,13 @@ head_switch_cs = (ROOT / "AnalogSignalEffects" / "HeadSwitchingNoise.cs").read_t
 head_switch_hlsl = (ROOT / "AnalogSignalEffects.Shader" / "HeadSwitchingNoise.hlsl").read_text(encoding="utf-8-sig")
 if "public Animation Speed" in head_switch_cs or "MotionOffset" in head_switch_hlsl:
     fail("HeadSwitchingNoise: nonphysical independent horizontal drift control remains")
+if '[AnimationSlider("F0", "px", 1, 500)]' not in head_switch_cs or "new(12, 1, 500)" not in head_switch_cs:
+    fail("HeadSwitchingNoise: band height must use the 1-500px range with a 12px default")
+if "SceneHeight-bandHeight" not in head_switch_hlsl:
+    fail("HeadSwitchingNoise: lower band is not positioned from the full image bottom")
+ghosting_hlsl = (ROOT / "AnalogSignalEffects.Shader" / "SignalGhosting.hlsl").read_text(encoding="utf-8-sig")
+if "weightedRgb / max(weightedAlpha" not in ghosting_hlsl:
+    fail("SignalGhosting: echo mixture is not alpha-weight normalized")
 
 # Pixel velocity is a signed spatial displacement, not a temporal rate multiplier.
 MOTION_SPEED_EFFECTS = {

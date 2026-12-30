@@ -46,6 +46,11 @@ public sealed class FilmDamage : VideoEffectBase
     [AnimationSlider("F0", "px", 0, 12)]
     public Animation FrameJitter { get; set; } = new(0.8, 0, 12);
 
+    [Display(Name = nameof(Localize.FilmDamageFrameJitterSpeed),
+        Description = nameof(Localize.FilmDamageFrameJitterSpeedDescription), ResourceType = typeof(Localize))]
+    [AnimationSlider("F1", "×", 0, 10)]
+    public Animation FrameJitterSpeed { get; set; } = new(1, 0, 10);
+
     [Display(Name = nameof(Localize.FilmDamageExposureFlicker),
         Description = nameof(Localize.FilmDamageExposureFlickerDescription), ResourceType = typeof(Localize))]
     [AnimationSlider("F0", "%", 0, 100)]
@@ -76,7 +81,7 @@ public sealed class FilmDamage : VideoEffectBase
             [
                 V(ScratchDensity) / 100f, V(DustDensity) / 100f, V(ScratchContrast) / 100f, V(FrameJitter),
                 V(ScratchWidth), V(DustSize), V(ExposureFlicker) / 100f, Math.Max(V(Speed), 0f),
-                V(Seed), (float)(frame / Math.Max(fps, 1.0))
+                V(Seed), (float)(frame / Math.Max(fps, 1.0)), V(FrameJitterSpeed)
             ];
         });
     }
@@ -85,7 +90,7 @@ public sealed class FilmDamage : VideoEffectBase
     {
         return
         [
-            ScratchDensity, DustDensity, ScratchContrast, FrameJitter, ScratchWidth, DustSize, ExposureFlicker, Speed,
+            ScratchDensity, DustDensity, ScratchContrast, FrameJitter, FrameJitterSpeed, ScratchWidth, DustSize, ExposureFlicker, Speed,
             Seed
         ];
     }
@@ -93,7 +98,7 @@ public sealed class FilmDamage : VideoEffectBase
 
 internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.EffectImpl>
 {
-    public FilmDamageShader(IGraphicsDevicesAndContext devices) : base(devices, 10)
+    public FilmDamageShader(IGraphicsDevicesAndContext devices) : base(devices, 11)
     {
     }
 
@@ -195,6 +200,16 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
         }
 
         [CustomEffectProperty(PropertyType.Float, 8)]
+        public float FrameJitterSpeed
+        {
+            get => constants.FrameJitterSpeed;
+            set
+            {
+                constants.FrameJitterSpeed = value;
+                UpdateConstants();
+            }
+        }
+
         public float Seed
         {
             get => constants.Seed;
@@ -217,6 +232,17 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
         }
 
         [CustomEffectProperty(PropertyType.Float, 10)]
+        public float FrameJitterSpeedProperty
+        {
+            get => constants.FrameJitterSpeed;
+            set
+            {
+                constants.FrameJitterSpeed = value;
+                UpdateConstants();
+            }
+        }
+
+        [CustomEffectProperty(PropertyType.Float, 11)]
         public float SceneLeft
         {
             get => constants.SceneBounds.Left;
@@ -227,7 +253,7 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
             }
         }
 
-        [CustomEffectProperty(PropertyType.Float, 11)]
+        [CustomEffectProperty(PropertyType.Float, 12)]
         public float SceneTop
         {
             get => constants.SceneBounds.Top;
@@ -238,7 +264,7 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
             }
         }
 
-        [CustomEffectProperty(PropertyType.Float, 12)]
+        [CustomEffectProperty(PropertyType.Float, 13)]
         public float SceneWidth
         {
             get => constants.SceneBounds.Width;
@@ -249,7 +275,7 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
             }
         }
 
-        [CustomEffectProperty(PropertyType.Float, 13)]
+        [CustomEffectProperty(PropertyType.Float, 14)]
         public float SceneHeight
         {
             get => constants.SceneBounds.Height;
@@ -281,9 +307,10 @@ internal sealed class FilmDamageShader : SignalShaderBase<FilmDamageShader.Effec
             public float VariationSpeed;
             public float Seed;
             public float TimeSeconds;
+            public float FrameJitterSpeed;
 
             public SignalSceneBounds SceneBounds;
-            public float Padding0, Padding1;
+            public float Padding0;
         }
     }
 }
